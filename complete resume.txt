@@ -1,0 +1,698 @@
+==================================================
+PHASE 9: RESUME-BASED PREPARATION
+==================================================
+
+PART 1: DATABASES
+==================================================
+
+1. MYSQL
+
+Q1. What is MySQL?
+
+Ans. MySQL is an open-source relational database
+management system (RDBMS) used to store and manage
+structured data using SQL.
+
+Q2. What is RDBMS?
+
+Ans. RDBMS stores data in tables consisting of rows
+and columns and establishes relationships between tables.
+
+2. POSTGRESQL
+
+Q1. What is PostgreSQL?
+
+Ans. PostgreSQL is an open-source object-relational
+database management system that supports advanced SQL,
+complex queries and multiple data types.
+
+Q2. Why use PostgreSQL?
+
+Ans. PostgreSQL supports complex relational data,
+transactions, constraints and advanced database features.
+
+3. MONGODB
+
+Q1. What is MongoDB?
+
+Ans. MongoDB is a NoSQL document-oriented database
+that stores data in flexible BSON documents instead
+of traditional relational tables.
+
+Q2. What is BSON?
+
+Ans. BSON stands for Binary JSON. It is a binary
+representation used by MongoDB to store documents.
+
+Q3. What is Collection?
+
+Ans. A Collection is a group of MongoDB documents,
+similar to a table in a relational database.
+
+Q4. What is Document?
+
+Ans. A Document is an individual record stored
+in BSON format using field-value pairs.
+
+Q5. Difference between SQL and MongoDB?
+
+Ans. SQL databases generally organize data into
+relational tables, whereas MongoDB stores data
+in flexible document structures.
+
+4. MONGODB TRANSACTIONS
+
+Q1. What is a Transaction?
+
+Ans. A Transaction is a group of database operations
+that are executed as a single logical unit.
+
+Q2. What are ACID properties?
+
+Ans.
+Atomicity – All operations succeed or none.
+Consistency – Data remains valid.
+Isolation – Concurrent transactions are isolated.
+Durability – Committed changes are permanent.
+
+Q3. What is a MongoDB Transaction?
+
+Ans. It allows multiple database operations to execute
+together while maintaining transactional consistency.
+
+
+==================================================
+PART 2: PROGRAMMING AND DEVELOPMENT
+==================================================
+
+5. JAVASCRIPT
+
+Q1. What is JavaScript?
+
+Ans. JavaScript is a programming language used to create
+dynamic and interactive web applications.
+
+Q2. Difference between var, let and const?
+
+Ans.
+var – Function-scoped and can be redeclared.
+let – Block-scoped and can be reassigned.
+const – Block-scoped and cannot be reassigned.
+
+Q3. What is a Promise?
+
+Ans. A Promise represents the eventual completion
+or failure of an asynchronous operation.
+
+Q4. What is async/await?
+
+Ans. Async/await provides a cleaner way to work
+with asynchronous JavaScript operations.
+
+6. TYPESCRIPT
+
+Q1. What is TypeScript?
+
+Ans. TypeScript is a superset of JavaScript that adds
+static type checking and other development features.
+
+Q2. Difference between JavaScript and TypeScript?
+
+Ans. JavaScript is dynamically typed, whereas TypeScript
+adds static type checking and compiles into JavaScript.
+
+7. REACT.JS
+
+Q1. What is React?
+
+Ans. React is a JavaScript library used to build
+interactive user interfaces through reusable components.
+
+Q2. What is a Component?
+
+Ans. A Component is an independent and reusable part
+of a user interface.
+
+Q3. What are Props?
+
+Ans. Props are read-only inputs used to pass data
+from a parent component to a child component.
+
+Q4. What is State?
+
+Ans. State is data managed within a component that
+can change and trigger UI updates.
+
+Q5. What is useState?
+
+Ans. useState is a React Hook used to manage
+state in functional components.
+
+Q6. What is useEffect?
+
+Ans. useEffect is a React Hook used to synchronize
+components with external systems and handle side effects.
+
+8. NEXT.JS
+
+Q1. What is Next.js?
+
+Ans. Next.js is a React framework used to build
+full-stack web applications with routing,
+rendering and server-side capabilities.
+
+Q2. Difference between React and Next.js?
+
+Ans. React is a UI library, whereas Next.js is a framework
+built on React that provides additional application features.
+
+Q3. What is Server-Side Rendering?
+
+Ans. SSR generates HTML on the server for a request
+before sending the result to the browser.
+
+Q4. What is App Router?
+
+Ans. App Router is Next.js's file-system-based routing
+system built around the app directory.
+
+9. NODE.JS
+
+Q1. What is Node.js?
+
+Ans. Node.js is a JavaScript runtime environment
+that allows JavaScript code to run outside the browser.
+
+Q2. What is Event Loop?
+
+Ans. Event Loop coordinates asynchronous operations
+and allows Node.js to handle non-blocking tasks.
+
+10. EXPRESS.JS
+
+Q1. What is Express.js?
+
+Ans. Express.js is a lightweight Node.js framework
+used to build web servers and REST APIs.
+
+Q2. What is Middleware?
+
+Ans. Middleware is a function that executes during
+the request-response cycle and can access request,
+response and next().
+
+Q3. What is REST API?
+
+Ans. REST API is an architectural approach for
+communication between systems using HTTP methods
+and resource-based endpoints.
+
+Q4. What is HTTP?
+
+Ans. HTTP is a communication protocol used for
+transferring information between clients and servers.
+
+IMPORTANT HTTP METHODS:
+
+GET – Retrieve data.
+POST – Create data.
+PUT – Replace a resource.
+PATCH – Partially update a resource.
+DELETE – Delete a resource.
+
+
+==================================================
+PART 3: AI AND INTEGRATIONS
+==================================================
+
+11. GENERATIVE AI
+
+Q1. What is Generative AI?
+
+Ans. Generative AI is a type of artificial intelligence
+that generates new content such as text, images,
+audio and code based on learned patterns.
+
+12. LLM
+
+Q1. What is an LLM?
+
+Ans. Large Language Model is an AI model trained on
+large amounts of text data to understand and generate
+human-like language.
+
+Examples:
+GPT, Gemini, Llama.
+
+13. GEMINI API
+
+Q1. What is Gemini API?
+
+Ans. Gemini API allows applications to communicate
+with Google's Gemini AI models to generate content
+and perform AI-related tasks.
+
+Q2. How does an API call work?
+
+Ans.
+1. Application sends a request.
+2. API receives the request.
+3. AI model processes the input.
+4. API returns a response.
+5. Application displays the result.
+
+Q3. What is API Key?
+
+Ans. An API Key is a credential used to identify
+and authorize an application accessing an API.
+
+Q4. Why should API keys be kept secret?
+
+Ans. Exposed API keys can be misused by unauthorized
+users, potentially causing security and financial risks.
+
+14. CLERK AUTHENTICATION
+
+Q1. What is Clerk?
+
+Ans. Clerk is an authentication and user management
+platform used to implement secure user sign-in,
+registration and session management.
+
+Q2. What is Authentication?
+
+Ans. Authentication verifies the identity of a user.
+
+Q3. What is Authorization?
+
+Ans. Authorization determines what an authenticated
+user is allowed to access.
+
+15. CONVEX
+
+Q1. What is Convex?
+
+Ans. Convex is a backend platform providing database,
+server functions and reactive data synchronization
+for application development.
+
+Q2. What is the use of Convex?
+
+Ans. It helps developers manage application data
+and backend operations using database queries
+and server-side functions.
+
+
+==================================================
+PART 4: YOUR PROJECTS
+==================================================
+
+16. READER'S HUB
+==================================================
+
+Project Introduction:
+
+Reader's HUB is a digital reading library and reader
+application designed to provide an interactive reading
+experience with study and reading habit features.
+
+Technologies:
+Next.js, TypeScript, React, PDF.js, Tailwind CSS,
+Gemini API.
+
+IMPORTANT FEATURES:
+
+1. Digital Reading Library:
+Provides a digital library and reading interface.
+
+2. Two-Page Book Spreads:
+Displays two pages together for an improved reading experience.
+
+3. 3D Page Turns:
+Provides an interactive page-turning experience.
+
+4. Focus Mode:
+Provides a focused reading interface.
+
+5. Study Tools:
+Supports highlights, freehand drawing, geometric shapes
+and sticky notes.
+
+6. Contextual Translation:
+Uses Gemini API for Hindi, Hinglish and English translation.
+
+7. Reading Habit System:
+Includes 15-minute active streaks and Reading Memory heatmaps.
+
+IMPORTANT QUESTIONS:
+
+Q1. Explain your Reader's HUB project.
+
+Ans. Reader's HUB is a digital reading platform where
+users can access books and use interactive reading tools.
+It includes two-page reading spreads, study tools,
+contextual translation and reading habit tracking.
+
+Q2. What is PDF.js?
+
+Ans. PDF.js is a JavaScript library developed by Mozilla
+for parsing and rendering PDF documents in web applications.
+
+Q3. What is TypeScript used for?
+
+Ans. TypeScript adds static typing to JavaScript,
+helping detect type-related errors during development.
+
+Q4. How did you use Gemini API?
+
+Ans. I integrated Gemini API to provide contextual
+translation of reading content into Hindi, Hinglish
+and English.
+
+Q5. What is a Heatmap?
+
+Ans. A Heatmap represents data using different colors
+to show intensity or frequency across a visual grid.
+
+Q6. What are Highlights and Sticky Notes?
+
+Ans. Highlights mark important reading content,
+whereas Sticky Notes allow users to attach additional
+personal notes.
+
+Q7. What is the purpose of Focus Mode?
+
+Ans. Focus Mode provides a distraction-reduced
+reading environment.
+
+Q8. What was the main challenge?
+
+Ans. Explain the actual technical challenge you faced,
+how you investigated it and how you resolved it.
+
+IMPORTANT:
+Be prepared to explain the actual implementation
+of reading progress, offline behavior and data storage.
+
+
+==================================================
+17. FITPILOT
+==================================================
+
+Project Introduction:
+
+FitPilot is an AI-powered fitness platform that generates
+personalized diet and workout plans based on user requirements.
+
+Technologies:
+Next.js, React, Gemini API, Convex, Clerk.
+
+IMPORTANT FEATURES:
+
+1. Personalized Diet Plans.
+2. Personalized Workout Plans.
+3. Gemini API Integration.
+4. User Authentication.
+5. Convex Database Integration.
+
+IMPORTANT QUESTIONS:
+
+Q1. Explain your FitPilot project.
+
+Ans. FitPilot is an AI-powered fitness platform
+that generates personalized diet and workout plans
+based on user requirements using Google's Gemini API.
+
+Q2. How is Generative AI used in FitPilot?
+
+Ans. Gemini API is integrated to generate personalized
+fitness and nutrition recommendations based on user inputs.
+
+Q3. Why did you use Clerk?
+
+Ans. Clerk was used to manage authentication
+and user identity in the application.
+
+Q4. What is the role of Convex?
+
+Ans. Convex was used as the application's backend
+database and data management platform.
+
+Q5. What is Personalized Recommendation?
+
+Ans. It generates suggestions based on individual
+user requirements, preferences and available information.
+
+Q6. What is the difference between Authentication
+and Authorization?
+
+Ans. Authentication verifies who the user is,
+whereas Authorization defines what the user can access.
+
+
+==================================================
+18. DENTIVA AI
+==================================================
+
+Project Introduction:
+
+Dentiva AI is a full-stack dental healthcare platform
+designed to manage patient scheduling and consultation records.
+
+Technologies:
+Next.js, TypeScript, PostgreSQL, Prisma, Express.js.
+
+IMPORTANT FEATURES:
+
+1. Patient Scheduling.
+2. Consultation Records.
+3. Patient and Doctor Portals.
+4. Booking Workflows.
+5. Service Catalogues.
+6. PostgreSQL Database Integration.
+7. Secure API Routes.
+
+IMPORTANT QUESTIONS:
+
+Q1. Explain your Dentiva AI project.
+
+Ans. Dentiva AI is a dental healthcare platform that
+supports patient scheduling, consultation records and
+separate patient and doctor portals. It uses PostgreSQL
+and Prisma for database operations.
+
+Q2. Why did you use PostgreSQL?
+
+Ans. PostgreSQL provides relational database capabilities
+for managing structured information such as patients,
+doctors, appointments and consultation records.
+
+Q3. What is Prisma?
+
+Ans. Prisma is a TypeScript-friendly ORM that helps
+applications interact with databases using a
+type-safe database client.
+
+Q4. What is ORM?
+
+Ans. Object Relational Mapping maps database tables
+and records to objects and models in application code.
+
+Q5. What is Prisma Schema?
+
+Ans. Prisma Schema defines database models,
+fields, relationships and database configuration.
+
+Q6. What is Data Isolation?
+
+Ans. Data Isolation ensures that users can access
+only the data they are authorized to access.
+
+Q7. Why are API routes protected?
+
+Ans. Protected API routes prevent unauthorized users
+from accessing sensitive application resources.
+
+Q8. What is Database Indexing?
+
+Ans. Indexing creates an additional lookup structure
+to improve data retrieval performance.
+
+Q9. Why is Data Security important in healthcare?
+
+Ans. Healthcare applications manage sensitive information,
+so access control and secure data handling are essential.
+
+Q10. What is CI/CD?
+
+Ans. CI/CD automates software integration, testing
+and deployment to improve development and release workflows.
+
+
+==================================================
+PART 5: DEVELOPMENT TOOLS
+==================================================
+
+19. GIT AND GITHUB
+
+Q1. What is Git?
+
+Ans. Git is a distributed version control system
+used to track changes in source code.
+
+Q2. What is GitHub?
+
+Ans. GitHub is a cloud-based platform used to host,
+manage and collaborate on Git repositories.
+
+Q3. Difference between Git and GitHub?
+
+Ans. Git is a version control tool, whereas GitHub
+is an online platform for hosting and collaborating
+on Git repositories.
+
+IMPORTANT COMMANDS:
+
+git init       – Initialize repository.
+git add .      – Stage changes.
+git commit     – Save staged changes.
+git push       – Upload commits.
+git pull       – Fetch and integrate remote changes.
+git clone      – Copy a repository.
+git status     – Check repository status.
+
+20. POSTMAN
+
+Q1. What is Postman?
+
+Ans. Postman is an API development and testing tool
+used to send HTTP requests and inspect server responses.
+
+Q2. What is API Testing?
+
+Ans. API Testing checks whether an API works correctly
+by validating responses, status codes and behavior.
+
+21. VS CODE
+
+Q1. What is VS Code?
+
+Ans. Visual Studio Code is a lightweight source code editor
+used for software development with extensions and debugging support.
+
+22. NETLIFY
+
+Q1. What is Netlify?
+
+Ans. Netlify is a cloud platform used to deploy and host
+web applications with deployment automation capabilities.
+
+23. VERCEL
+
+Q1. What is Vercel?
+
+Ans. Vercel is a cloud platform used to deploy frontend
+and full-stack applications, including Next.js projects.
+
+
+==================================================
+PART 6: ACHIEVEMENTS AND CERTIFICATIONS
+==================================================
+
+24. SMART INDIA HACKATHON (SIH)
+
+Q1. What is Smart India Hackathon?
+
+Ans. Smart India Hackathon is a national-level initiative
+that encourages students to develop innovative solutions
+to real-world problems.
+
+RESUME DETAILS:
+Cleared three rounds in SIH 2023-24.
+
+INTERVIEW TIP:
+Be prepared to explain the problem statement,
+your solution, team contribution and learning.
+
+25. LEETCODE 365 DAYS BADGE
+
+Q1. What is LeetCode?
+
+Ans. LeetCode is a coding practice platform used
+to improve problem-solving and programming skills.
+
+Q2. What does your 365 Days Badge represent?
+
+Ans. It represents consistency in solving coding problems
+over the platform's qualifying daily challenge period.
+
+26. MONGODB TRANSACTIONS CERTIFICATION
+
+Q1. What is a MongoDB Transaction?
+
+Ans. A transaction executes multiple database operations
+as a single logical unit while maintaining ACID properties.
+
+27. MERN STACK SUMMER TRAINING
+
+Q1. What is MERN Stack?
+
+Ans. MERN is a full-stack JavaScript technology combination
+consisting of MongoDB, Express.js, React.js and Node.js.
+
+COMPONENTS:
+
+MongoDB – Database.
+Express.js – Backend framework.
+React.js – Frontend library.
+Node.js – JavaScript runtime.
+
+
+==================================================
+PART 7: RESUME-BASED HR QUESTIONS
+==================================================
+
+Q1. Tell me about yourself.
+
+Ans. I am an Information Technology undergraduate
+at Chandigarh Group of Colleges, Landran.
+My technical interests include SQL, Python,
+database management and full-stack development.
+I have worked on projects such as Reader's HUB,
+FitPilot and Dentiva AI, where I explored application
+development, database integration and AI APIs.
+
+Q2. Explain your strongest project.
+
+Ans. Choose the project you personally understand
+and can explain in detail. Describe its problem,
+technology, implementation and outcome.
+
+Q3. What was your biggest technical challenge?
+
+Ans. Explain one genuine problem you encountered,
+the debugging approach you followed and the solution.
+
+Q4. Why should we hire you?
+
+Ans. I have a foundation in programming, SQL,
+Python and database concepts. I am willing to learn,
+adapt to new technologies and contribute to analytical
+and technical tasks.
+
+Q5. What are your strengths?
+
+Ans. My strengths include analytical thinking,
+problem-solving, technical learning and consistency
+in improving my programming skills.
+
+Q6. Why are you interested in Data Analytics?
+
+Ans. I am interested in working with data,
+understanding patterns and using SQL and Python
+to extract meaningful information for business decisions.
+
+
+==================================================
+END OF PHASE 9
+==================================================
