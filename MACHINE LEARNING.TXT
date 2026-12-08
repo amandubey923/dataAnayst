@@ -1,0 +1,1225 @@
+==================================================
+PHASE 6: MACHINE LEARNING (ML)
+==================================================
+
+1. INTRODUCTION TO AI, ML AND DL
+2. TYPES OF MACHINE LEARNING
+3. SUPERVISED LEARNING
+4. UNSUPERVISED LEARNING
+5. REGRESSION
+6. LINEAR REGRESSION
+7. LOGISTIC REGRESSION
+8. DECISION TREE
+9. RANDOM FOREST
+10. K-NEAREST NEIGHBORS (KNN)
+11. K-MEANS CLUSTERING
+12. CLASSIFICATION VS CLUSTERING
+13. TRAINING AND TESTING DATA
+14. OVERFITTING AND UNDERFITTING
+15. MODEL EVALUATION METRICS
+16. ML WORKFLOW
+17. IMPORTANT INTERVIEW QUESTIONS
+
+
+==================================================
+1. INTRODUCTION TO AI, ML AND DL
+==================================================
+
+Q1. What is Artificial Intelligence (AI)?
+
+Ans. Artificial Intelligence is a branch of computer science
+that enables machines to perform tasks requiring human-like
+intelligence, such as reasoning, learning and decision-making.
+
+Examples:
+- Chatbots
+- Voice assistants
+- Self-driving systems
+- Recommendation systems
+
+Q2. What is Machine Learning (ML)?
+
+Ans. Machine Learning is a subset of AI that allows computers
+to learn patterns from data and make predictions or decisions
+without being explicitly programmed for every task.
+
+Examples:
+- Spam email detection
+- Sales prediction
+- Fraud detection
+- Product recommendations
+
+Q3. What is Deep Learning (DL)?
+
+Ans. Deep Learning is a subset of Machine Learning that uses
+multi-layered artificial neural networks to learn complex
+patterns from large amounts of data.
+
+Examples:
+- Image recognition
+- Speech recognition
+- Face detection
+- Language models
+
+--------------------------------------------------
+AI VS ML VS DL
+--------------------------------------------------
+
+AI:
+Broad field of making machines intelligent.
+
+ML:
+A subset of AI that learns from data.
+
+DL:
+A subset of ML that uses deep neural networks.
+
+DIAGRAM:
+
+           ARTIFICIAL INTELLIGENCE
+                    |
+                    |
+             MACHINE LEARNING
+                    |
+                    |
+              DEEP LEARNING
+
+Q4. Difference between AI, ML and DL?
+
+Ans. AI is the broad concept of intelligent machines,
+ML enables machines to learn from data, and DL uses
+multi-layered neural networks for complex learning tasks.
+
+
+==================================================
+2. TYPES OF MACHINE LEARNING
+==================================================
+
+Q1. What are the main types of Machine Learning?
+
+Ans. Machine Learning is mainly classified into four types:
+Supervised Learning, Unsupervised Learning, Semi-Supervised
+Learning and Reinforcement Learning.
+
+1. SUPERVISED LEARNING
+
+Definition:
+Supervised Learning trains a model using labelled data,
+where input data is provided along with correct outputs.
+
+Example:
+Predicting house prices using historical house data.
+
+2. UNSUPERVISED LEARNING
+
+Definition:
+Unsupervised Learning uses unlabelled data to identify
+hidden patterns, structures and groups.
+
+Example:
+Grouping customers based on purchasing behavior.
+
+3. SEMI-SUPERVISED LEARNING
+
+Definition:
+Semi-Supervised Learning uses a small amount of labelled data
+along with a large amount of unlabelled data.
+
+Example:
+Image classification with only some images labelled.
+
+4. REINFORCEMENT LEARNING
+
+Definition:
+Reinforcement Learning trains an agent through interactions
+with an environment using rewards and penalties.
+
+Example:
+Training a robot to navigate an environment.
+
+DIAGRAM:
+
+             MACHINE LEARNING
+                    |
+       +------------+-------------+
+       |            |             |
+   Supervised  Unsupervised  Reinforcement
+       |
+  +----+-----+
+  |          |
+Regression Classification
+
+Semi-Supervised Learning is another category
+that uses both labelled and unlabelled data.
+
+IMPORTANT DIFFERENCE:
+
+Supervised:
+Uses labelled data.
+
+Unsupervised:
+Uses unlabelled data.
+
+Semi-Supervised:
+Uses labelled and unlabelled data.
+
+Reinforcement:
+Learns through rewards and penalties.
+
+Q2. What is Labelled Data?
+
+Ans. Labelled Data contains input features along with
+their corresponding correct output or target values.
+
+Q3. What is Unlabelled Data?
+
+Ans. Unlabelled Data contains input information without
+predefined target labels.
+
+
+==================================================
+3. SUPERVISED LEARNING
+==================================================
+
+Definition:
+Supervised Learning is a machine learning technique in which
+a model learns from labelled training data to predict outputs
+for new and unseen inputs.
+
+MAIN TYPES:
+
+1. Regression
+2. Classification
+
+Example:
+Given historical information about houses, a model learns
+to predict the price of a new house.
+
+WORKING FLOW:
+
+     LABELLED DATA
+           |
+           |
+      TRAINING DATA
+           |
+           |
+       ML MODEL
+           |
+           |
+     LEARN PATTERNS
+           |
+           |
+      NEW INPUT DATA
+           |
+           |
+       PREDICTION
+
+Applications:
+- Sales prediction
+- House price prediction
+- Spam detection
+- Customer churn prediction
+
+Q1. What is Supervised Learning?
+
+Ans. It trains a model using labelled data to predict
+outputs for new observations.
+
+Q2. What is the difference between Regression and Classification?
+
+Ans. Regression predicts continuous numerical values,
+whereas Classification predicts discrete categories or classes.
+
+
+==================================================
+4. UNSUPERVISED LEARNING
+==================================================
+
+Definition:
+Unsupervised Learning is a machine learning technique
+that identifies patterns and structures in unlabelled data
+without predefined output values.
+
+MAIN TECHNIQUES:
+
+1. Clustering:
+Groups similar data points together.
+
+2. Association:
+Identifies relationships and frequently occurring patterns
+between items.
+
+3. Dimensionality Reduction:
+Reduces the number of features while preserving useful
+information as much as possible.
+
+EXAMPLE:
+
+An online shopping company groups customers based on
+their purchasing behavior without predefined customer labels.
+
+WORKING FLOW:
+
+       UNLABELLED DATA
+              |
+              |
+        ML ALGORITHM
+              |
+              |
+       PATTERN DETECTION
+              |
+              |
+         DATA GROUPS
+              |
+              |
+          ANALYSIS
+
+Applications:
+- Customer segmentation
+- Market basket analysis
+- Anomaly detection
+- Data exploration
+
+Q1. What is Unsupervised Learning?
+
+Ans. It identifies hidden patterns and structures in
+unlabelled data without predefined target outputs.
+
+Q2. What is Clustering?
+
+Ans. Clustering groups similar data points based on
+their features or characteristics.
+
+
+==================================================
+5. REGRESSION
+==================================================
+
+Q1. What is Regression?
+
+Ans. Regression is a supervised machine learning technique
+used to predict continuous numerical values based on
+relationships between input and output variables.
+
+Examples:
+- House price prediction.
+- Salary prediction.
+- Sales forecasting.
+- Temperature prediction.
+
+TYPES:
+
+1. Linear Regression
+2. Multiple Linear Regression
+3. Polynomial Regression
+4. Ridge Regression
+5. Lasso Regression
+
+IMPORTANT TERMS:
+
+Independent Variable:
+The input variable used for prediction.
+
+Dependent Variable:
+The target variable being predicted.
+
+Example:
+House size = Independent Variable.
+House price = Dependent Variable.
+
+Q2. What is Multiple Linear Regression?
+
+Ans. Multiple Linear Regression predicts a continuous target
+using two or more independent variables.
+
+Example:
+Predicting house prices using area, bedrooms and location.
+
+
+==================================================
+6. LINEAR REGRESSION
+==================================================
+
+Q1. What is Linear Regression?
+
+Ans. Linear Regression is a supervised learning algorithm
+that models the relationship between input and output
+variables using a linear equation.
+
+FORMULA:
+
+        Y = mX + C
+
+Where:
+Y = Predicted output
+X = Input variable
+m = Slope
+C = Intercept
+
+EXAMPLE:
+
+Predicting salary based on years of experience.
+
+As experience increases, salary may increase according
+to the learned relationship.
+
+DIAGRAM:
+
+Salary
+  |
+  |                 *
+  |             *
+  |          *
+  |      *
+  |   *
+  |________________________
+          Experience
+
+      Best Fit Line
+
+IMPORTANT STEPS:
+
+1. Collect training data.
+2. Identify input and target variables.
+3. Train the regression model.
+4. Find the best-fitting relationship.
+5. Predict numerical values.
+6. Evaluate prediction errors.
+
+Q2. What is a Best Fit Line?
+
+Ans. It is a line that represents the relationship between
+input and output variables by minimizing prediction errors
+according to the chosen loss function.
+
+Q3. What is the use of Linear Regression?
+
+Ans. It is used to predict continuous values such as
+sales, salary, price and demand.
+
+
+==================================================
+7. LOGISTIC REGRESSION
+==================================================
+
+Q1. What is Logistic Regression?
+
+Ans. Logistic Regression is a supervised learning algorithm
+primarily used for classification problems.
+It estimates the probability of an observation belonging
+to a particular class.
+
+IMPORTANT POINT:
+
+Although its name contains Regression, it is mainly used
+for Classification.
+
+SIGMOID FUNCTION:
+
+It converts a model score into a probability between 0 and 1.
+
+Formula:
+
+             1
+P = -----------------
+    1 + e^(-z)
+
+Where:
+P = Predicted probability
+z = Model's linear score
+
+EXAMPLE:
+
+Email Classification:
+
+Probability >= chosen threshold:
+Spam
+
+Probability < chosen threshold:
+Not Spam
+
+WORKING FLOW:
+
+       INPUT DATA
+           |
+           |
+      MODEL SCORE
+           |
+           |
+     SIGMOID FUNCTION
+           |
+           |
+      PROBABILITY
+           |
+           |
+       CLASS LABEL
+
+APPLICATIONS:
+- Spam detection.
+- Fraud detection.
+- Customer churn prediction.
+- Disease classification.
+
+Q2. Difference between Linear and Logistic Regression?
+
+Ans. Linear Regression predicts continuous numerical values,
+whereas Logistic Regression estimates class probabilities
+for classification tasks.
+
+
+==================================================
+8. DECISION TREE
+==================================================
+
+Q1. What is a Decision Tree?
+
+Ans. A Decision Tree is a supervised learning algorithm
+that makes predictions using a tree-like structure of
+conditions and decisions.
+
+It can be used for both classification and regression.
+
+MAIN COMPONENTS:
+
+1. Root Node:
+Represents the starting point of the tree.
+
+2. Decision Node:
+Represents a condition or test.
+
+3. Branch:
+Represents the outcome of a condition.
+
+4. Leaf Node:
+Represents the final prediction.
+
+DIAGRAM:
+
+             Age > 25?
+             /       \
+           Yes        No
+            |          |
+       Income High?   Reject
+         /    \
+       Yes     No
+        |       |
+      Accept  Reject
+
+IMPORTANT TERMS:
+
+Gini Impurity:
+Measures the impurity of a node in classification.
+
+Entropy:
+Measures uncertainty or impurity in a dataset.
+
+Information Gain:
+Measures the reduction in entropy after a split.
+
+Pruning:
+Removes unnecessary branches to reduce overfitting.
+
+Q2. What are the advantages of Decision Trees?
+
+Ans.
+- Easy to understand and interpret.
+- Handles numerical and categorical features.
+- Can model non-linear decision boundaries.
+
+Q3. What is Pruning?
+
+Ans. Pruning removes unnecessary branches from a Decision Tree
+to reduce complexity and help prevent overfitting.
+
+
+==================================================
+9. RANDOM FOREST
+==================================================
+
+Q1. What is Random Forest?
+
+Ans. Random Forest is an ensemble learning algorithm that
+combines multiple Decision Trees to improve prediction
+performance and reduce overfitting compared with a single tree.
+
+WORKING:
+
+1. Select random samples from training data using bootstrapping.
+2. Train multiple Decision Trees.
+3. Use random subsets of features for splits.
+4. Combine predictions from all trees.
+
+DIAGRAM:
+
+            TRAINING DATA
+                  |
+          +-------+-------+
+          |       |       |
+        Tree 1  Tree 2  Tree 3
+          |       |       |
+       Result  Result  Result
+          \       |      /
+           \      |     /
+            COMBINE
+               |
+           FINAL RESULT
+
+For Classification:
+Uses majority voting or averaged class probabilities.
+
+For Regression:
+Uses the average of tree predictions.
+
+Q2. Difference between Decision Tree and Random Forest?
+
+Ans. Decision Tree uses a single tree for prediction,
+whereas Random Forest combines multiple trees to improve
+generalization and reduce variance.
+
+Q3. What is Ensemble Learning?
+
+Ans. Ensemble Learning combines multiple machine learning
+models to produce a stronger overall prediction.
+
+
+==================================================
+10. K-NEAREST NEIGHBORS (KNN)
+==================================================
+
+Q1. What is KNN?
+
+Ans. K-Nearest Neighbors is a supervised learning algorithm
+that predicts an observation using the closest K training
+data points.
+
+It can be used for classification and regression.
+
+WORKING STEPS:
+
+1. Choose the value of K.
+2. Calculate distance from the new data point to training points.
+3. Find the K nearest neighbors.
+4. Predict based on their values.
+
+For Classification:
+Uses majority voting.
+
+For Regression:
+Uses the average of neighboring target values.
+
+DIAGRAM:
+
+      O   X
+   X     O
+       ? 
+   O     X
+      X
+
+? = New Data Point
+K = Number of nearest neighbors considered.
+
+DISTANCE FORMULA:
+
+Euclidean Distance:
+
+d = sqrt((x2-x1)^2 + (y2-y1)^2)
+
+IMPORTANT:
+Feature scaling is generally important for KNN because
+distance calculations are affected by feature magnitudes.
+
+Q2. What happens when K is very small?
+
+Ans. A very small K can make the model sensitive to noise
+and lead to overfitting.
+
+Q3. What happens when K is very large?
+
+Ans. A very large K may oversimplify the model and lead
+to underfitting.
+
+
+==================================================
+11. K-MEANS CLUSTERING
+==================================================
+
+Q1. What is K-Means?
+
+Ans. K-Means is an unsupervised clustering algorithm
+that divides data into K groups based on similarity.
+It assigns each point to the nearest cluster centroid.
+
+WORKING STEPS:
+
+1. Choose the number of clusters (K).
+2. Initialize K centroids.
+3. Assign each data point to the nearest centroid.
+4. Recalculate the centroid of each cluster.
+5. Repeat assignment and recalculation until convergence.
+
+DIAGRAM:
+
+       DATA POINTS
+            |
+            |
+       CHOOSE K
+            |
+            |
+     INITIALIZE CENTROIDS
+            |
+            |
+      ASSIGN DATA POINTS
+            |
+            |
+      RECALCULATE CENTROIDS
+            |
+            |
+       REPEAT PROCESS
+            |
+            |
+       FINAL CLUSTERS
+
+EXAMPLE:
+
+A retail company divides customers into three groups:
+
+Cluster 1: High spending customers.
+Cluster 2: Medium spending customers.
+Cluster 3: Low spending customers.
+
+IMPORTANT POINTS:
+
+- K represents the number of clusters.
+- Centroid represents the cluster center.
+- K-Means is sensitive to initial centroids and feature scaling.
+- Outliers can affect centroid positions.
+
+Q2. What is a Centroid?
+
+Ans. A Centroid is the mean position of all data points
+assigned to a particular cluster.
+
+Q3. Difference between KNN and K-Means?
+
+Ans. KNN is a supervised learning algorithm that uses labelled
+neighbors for prediction, whereas K-Means is an unsupervised
+algorithm used to create clusters.
+
+
+==================================================
+12. CLASSIFICATION VS CLUSTERING
+==================================================
+
+CLASSIFICATION:
+
+Definition:
+Classification is a supervised learning technique that
+assigns data observations to predefined categories.
+
+Example:
+Classifying emails as Spam or Not Spam.
+
+CLUSTERING:
+
+Definition:
+Clustering is an unsupervised learning technique that
+groups similar data points without predefined labels.
+
+Example:
+Grouping customers based on buying behavior.
+
+DIFFERENCE:
+
+Classification:
+- Supervised Learning.
+- Uses labelled data.
+- Predicts predefined classes.
+
+Clustering:
+- Unsupervised Learning.
+- Uses unlabelled data.
+- Discovers natural groups.
+
+Q1. Give an example of Classification.
+
+Ans. Spam email detection is an example of classification.
+
+Q2. Give an example of Clustering.
+
+Ans. Customer segmentation is an example of clustering.
+
+
+==================================================
+13. TRAINING AND TESTING DATA
+==================================================
+
+Q1. What is Training Data?
+
+Ans. Training Data is the portion of a dataset used
+to teach a machine learning model to identify patterns.
+
+Q2. What is Testing Data?
+
+Ans. Testing Data is a separate portion of data used
+to evaluate how well a trained model performs on unseen data.
+
+Q3. What is Validation Data?
+
+Ans. Validation Data is used during model development
+to compare models and tune hyperparameters.
+
+COMMON DATA SPLIT:
+
+70% Training Data
+15% Validation Data
+15% Testing Data
+
+Another common split:
+80% Training Data
+20% Testing Data
+
+DIAGRAM:
+
+            COMPLETE DATA
+                  |
+          +-------+-------+
+          |               |
+        TRAIN            TEST
+          |
+       TRAIN MODEL
+          |
+       VALIDATION
+          |
+     TUNE PARAMETERS
+          |
+       FINAL MODEL
+          |
+      TEST PERFORMANCE
+
+IMPORTANT TERMS:
+
+Feature:
+An input variable used for prediction.
+
+Target / Label:
+The output variable the model attempts to predict.
+
+Hyperparameter:
+A setting selected before or during model training,
+such as K in KNN or tree depth.
+
+Q4. Why do we split data?
+
+Ans. Data splitting helps evaluate whether a model
+can generalize to unseen observations.
+
+
+==================================================
+14. OVERFITTING AND UNDERFITTING
+==================================================
+
+Q1. What is Overfitting?
+
+Ans. Overfitting occurs when a model learns training data
+too closely, including noise and random patterns.
+It performs well on training data but poorly on unseen data.
+
+Q2. What is Underfitting?
+
+Ans. Underfitting occurs when a model is too simple to
+capture the underlying patterns in the data.
+It performs poorly on both training and testing data.
+
+DIAGRAM:
+
+MODEL PERFORMANCE
+
+Underfitting:
+High training error
+High testing error
+
+Good Fit:
+Low training error
+Low testing error
+
+Overfitting:
+Very low training error
+High testing error
+
+DIFFERENCE:
+
+Underfitting:
+Model is too simple.
+
+Good Fit:
+Model learns useful patterns and generalizes.
+
+Overfitting:
+Model memorizes training-specific details and noise.
+
+WAYS TO REDUCE OVERFITTING:
+
+1. Regularization.
+2. Cross-validation.
+3. Pruning Decision Trees.
+4. Collect more training data.
+5. Feature Selection.
+6. Reduce model complexity.
+
+WAYS TO REDUCE UNDERFITTING:
+
+1. Increase model complexity.
+2. Add useful features.
+3. Reduce excessive regularization.
+4. Train the model appropriately.
+
+Q3. What is Generalization?
+
+Ans. Generalization is the ability of a machine learning
+model to perform well on new, unseen data.
+
+
+==================================================
+15. MODEL EVALUATION METRICS
+==================================================
+
+Q1. What is Model Evaluation?
+
+Ans. Model Evaluation measures how effectively a machine
+learning model makes predictions on data.
+It helps compare models and identify prediction errors.
+
+--------------------------------------------------
+A. CLASSIFICATION METRICS
+--------------------------------------------------
+
+1. CONFUSION MATRIX
+
+Definition:
+A Confusion Matrix is a table used to evaluate a classification
+model by comparing actual and predicted classes.
+
+             PREDICTED
+              Yes   No
+ACTUAL Yes     TP    FN
+       No      FP    TN
+
+TP = True Positive
+Correctly predicted positive.
+
+TN = True Negative
+Correctly predicted negative.
+
+FP = False Positive
+Incorrectly predicted positive.
+
+FN = False Negative
+Incorrectly predicted negative.
+
+2. ACCURACY
+
+Definition:
+Accuracy measures the proportion of all predictions
+that are correct.
+
+Formula:
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+3. PRECISION
+
+Definition:
+Precision measures how many predicted positive cases
+are actually positive.
+
+Formula:
+
+Precision = TP / (TP + FP)
+
+4. RECALL
+
+Definition:
+Recall measures how many actual positive cases
+are correctly identified.
+
+Formula:
+
+Recall = TP / (TP + FN)
+
+5. F1-SCORE
+
+Definition:
+F1-Score is the harmonic mean of Precision and Recall.
+It balances both metrics.
+
+Formula:
+
+F1 = 2 * (Precision * Recall) /
+     (Precision + Recall)
+
+IMPORTANT DIFFERENCES:
+
+Accuracy:
+Overall correctness.
+
+Precision:
+Correctness of positive predictions.
+
+Recall:
+Ability to identify actual positive cases.
+
+F1-Score:
+Balance between Precision and Recall.
+
+--------------------------------------------------
+B. REGRESSION METRICS
+--------------------------------------------------
+
+1. MAE (Mean Absolute Error)
+
+Definition:
+MAE measures the average absolute difference between
+actual and predicted values.
+
+Formula:
+MAE = Mean(|Actual - Predicted|)
+
+2. MSE (Mean Squared Error)
+
+Definition:
+MSE calculates the average squared prediction error.
+It penalizes larger errors more heavily.
+
+Formula:
+MSE = Mean((Actual - Predicted)^2)
+
+3. RMSE (Root Mean Squared Error)
+
+Definition:
+RMSE is the square root of MSE and measures prediction
+error in the same unit as the target variable.
+
+Formula:
+RMSE = sqrt(MSE)
+
+4. R-SQUARED (R2)
+
+Definition:
+R2 measures how much of the variation in the target
+variable is explained by the regression model.
+
+General Interpretation:
+Closer to 1 indicates a better fit in terms of explained
+variance, but it does not guarantee good predictions.
+
+IMPORTANT DIFFERENCES:
+
+MAE:
+Average absolute error.
+
+MSE:
+Average squared error.
+
+RMSE:
+Square root of MSE.
+
+R2:
+Explained variation relative to a baseline model.
+
+Q2. Which metric is suitable for imbalanced classification?
+
+Ans. Accuracy alone can be misleading. Precision, Recall,
+F1-Score and Precision-Recall AUC can be more informative,
+depending on the business objective.
+
+Q3. When is Recall important?
+
+Ans. Recall is important when missing actual positive cases
+is costly, such as detecting serious fraud cases.
+
+Q4. When is Precision important?
+
+Ans. Precision is important when false positive predictions
+are costly, such as incorrectly flagging legitimate transactions.
+
+
+==================================================
+16. COMPLETE MACHINE LEARNING WORKFLOW
+==================================================
+
+Definition:
+Machine Learning Workflow is a sequence of steps used
+to develop, train, evaluate and deploy a machine learning model.
+
+FLOW DIAGRAM:
+
+       1. DATA COLLECTION
+                |
+                |
+       2. DATA PREPROCESSING
+                |
+                |
+       3. FEATURE SELECTION
+                |
+                |
+       4. TRAIN-TEST SPLIT
+                |
+                |
+       5. MODEL SELECTION
+                |
+                |
+       6. MODEL TRAINING
+                |
+                |
+       7. MODEL EVALUATION
+                |
+                |
+       8. MODEL TUNING
+                |
+                |
+       9. MODEL DEPLOYMENT
+                |
+                |
+       10. MONITORING
+
+IMPORTANT STEPS:
+
+Data Collection:
+Collect relevant information from different sources.
+
+Data Preprocessing:
+Clean missing values, duplicates and inconsistent data.
+
+Feature Selection:
+Choose useful input variables for prediction.
+
+Model Training:
+Train an algorithm using training data.
+
+Model Evaluation:
+Measure performance using suitable metrics.
+
+Model Deployment:
+Make the trained model available for real-world use.
+
+Model Monitoring:
+Track performance and detect changes over time.
+
+
+==================================================
+17. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is Machine Learning?
+Ans. ML enables computers to learn patterns from data
+and make predictions without explicitly coding every rule.
+
+Q2. What is Deep Learning?
+Ans. DL uses multiple layers of artificial neural networks
+to learn complex patterns from data.
+
+Q3. What is Supervised Learning?
+Ans. It learns from labelled training data.
+
+Q4. What is Unsupervised Learning?
+Ans. It discovers patterns in unlabelled data.
+
+Q5. What is Regression?
+Ans. It predicts continuous numerical values.
+
+Q6. What is Classification?
+Ans. It predicts predefined categories or classes.
+
+Q7. What is Linear Regression?
+Ans. It predicts continuous values using a linear relationship.
+
+Q8. What is Logistic Regression?
+Ans. It estimates class probabilities for classification.
+
+Q9. What is a Decision Tree?
+Ans. It makes predictions through a tree of decision rules.
+
+Q10. What is Random Forest?
+Ans. It combines multiple Decision Trees to improve prediction.
+
+Q11. What is KNN?
+Ans. It predicts using the nearest K training observations.
+
+Q12. What is K-Means?
+Ans. It groups unlabelled observations into K clusters.
+
+Q13. What is Overfitting?
+Ans. A model learns training data too closely and performs
+poorly on unseen data.
+
+Q14. What is Underfitting?
+Ans. A model fails to capture important patterns in data.
+
+Q15. What is Cross-Validation?
+Ans. It evaluates a model using multiple training and
+validation splits to estimate generalization performance.
+
+Q16. What is Feature Selection?
+Ans. It selects relevant input variables to improve model
+efficiency and reduce unnecessary complexity.
+
+Q17. What is a Confusion Matrix?
+Ans. It summarizes correct and incorrect classification
+predictions using TP, TN, FP and FN.
+
+Q18. What is Accuracy?
+Ans. It measures the proportion of correct predictions.
+
+Q19. What is Precision?
+Ans. It measures the proportion of predicted positives
+that are actually positive.
+
+Q20. What is Recall?
+Ans. It measures the proportion of actual positives
+that are correctly identified.
+
+
+==================================================
+18. QUICK REVISION – IMPORTANT DIFFERENCES
+==================================================
+
+AI vs ML vs DL:
+AI = Broad intelligent systems.
+ML = Learning from data.
+DL = Learning using deep neural networks.
+
+Supervised vs Unsupervised:
+Supervised = Labelled data.
+Unsupervised = Unlabelled data.
+
+Regression vs Classification:
+Regression = Continuous output.
+Classification = Class output.
+
+Linear vs Logistic Regression:
+Linear = Numerical prediction.
+Logistic = Classification probabilities.
+
+Decision Tree vs Random Forest:
+Decision Tree = Single tree.
+Random Forest = Multiple trees.
+
+KNN vs K-Means:
+KNN = Supervised prediction.
+K-Means = Unsupervised clustering.
+
+Overfitting vs Underfitting:
+Overfitting = Learns training data too closely.
+Underfitting = Fails to learn sufficient patterns.
+
+Precision vs Recall:
+Precision = Correctness of positive predictions.
+Recall = Identification of actual positive cases.
+
+MAE vs MSE:
+MAE = Average absolute error.
+MSE = Average squared error.
+
+==================================================
+END OF PHASE 6 – MACHINE LEARNING
+==================================================
