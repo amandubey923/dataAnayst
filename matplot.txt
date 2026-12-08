@@ -1,0 +1,529 @@
+PHASE 10: MATPLOTLIB + SEABORN + SCIKIT-LEARN
+Accenture Data Analyst Interview Preparation
+
+==================================================
+1. MATPLOTLIB
+==================================================
+
+Definition:
+Matplotlib is a Python library used for creating graphs and charts to visualize data.
+
+Installation:
+pip install matplotlib
+
+Import:
+import matplotlib.pyplot as plt
+
+IMPORTANT COMMANDS:
+
+1. Line Chart – Shows trends over time.
+plt.plot(x, y)
+plt.show()
+
+2. Bar Chart – Compares different categories.
+plt.bar(x, y)
+plt.show()
+
+3. Histogram – Shows frequency distribution.
+plt.hist(data, bins=5)
+plt.show()
+
+4. Scatter Plot – Shows relationship between two variables.
+plt.scatter(x, y)
+plt.show()
+
+5. Pie Chart – Shows percentage distribution.
+plt.pie(values, labels=labels, autopct='%1.1f%%')
+plt.show()
+
+6. Add Title and Labels:
+plt.title("Sales Report")
+plt.xlabel("Months")
+plt.ylabel("Sales")
+plt.show()
+
+7. Add Grid:
+plt.grid(True)
+
+8. Save Graph:
+plt.savefig("chart.png")
+
+9. Add Legend:
+plt.legend()
+
+10. Change Figure Size:
+plt.figure(figsize=(8, 5))
+
+IMPORTANT TERMS:
+
+Figure: Complete chart window.
+Axes: Area where graph is plotted.
+X-axis: Horizontal axis.
+Y-axis: Vertical axis.
+Legend: Identifies different data series.
+Bins: Intervals used in a histogram.
+Subplot: Multiple charts in one figure.
+
+EXAMPLE:
+
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr"]
+sales = [100, 150, 120, 200]
+
+plt.plot(months, sales, marker='o')
+plt.title("Monthly Sales")
+plt.xlabel("Months")
+plt.ylabel("Sales")
+plt.grid(True)
+plt.show()
+
+
+==================================================
+2. SEABORN
+==================================================
+
+Definition:
+Seaborn is a Python data visualization library built on Matplotlib. It creates attractive statistical graphs with less code.
+
+Installation:
+pip install seaborn
+
+Import:
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+IMPORTANT COMMANDS:
+
+1. Load Dataset:
+df = sns.load_dataset("tips")
+
+2. Scatter Plot – Shows relationship between two variables.
+sns.scatterplot(data=df, x="total_bill", y="tip")
+plt.show()
+
+3. Line Plot – Shows trends.
+sns.lineplot(data=df, x="size", y="total_bill")
+plt.show()
+
+4. Bar Plot – Compares aggregated values across categories.
+sns.barplot(data=df, x="day", y="total_bill")
+plt.show()
+
+5. Count Plot – Counts observations in each category.
+sns.countplot(data=df, x="day")
+plt.show()
+
+6. Histogram – Shows data distribution.
+sns.histplot(data=df, x="total_bill", bins=10)
+plt.show()
+
+7. Box Plot – Shows median, quartiles and outliers.
+sns.boxplot(data=df, x="day", y="total_bill")
+plt.show()
+
+8. Heatmap – Visualizes correlation using colors.
+sns.heatmap(df.corr(numeric_only=True), annot=True)
+plt.show()
+
+9. Pair Plot – Shows relationships between multiple variables.
+sns.pairplot(df)
+plt.show()
+
+10. Set Theme:
+sns.set_theme(style="darkgrid")
+
+IMPORTANT TERMS:
+
+Heatmap: Visual representation of values using colors.
+Correlation: Measures relationship between two variables.
+Outlier: An unusually high or low value.
+Distribution: How data values are spread.
+Pair Plot: Shows pairwise relationships.
+Box Plot: Shows data spread and possible outliers.
+
+
+==================================================
+3. SCIKIT-LEARN (SKLEARN)
+==================================================
+
+Definition:
+Scikit-learn is a Python machine learning library used for data preprocessing, model training, prediction and evaluation.
+
+Installation:
+pip install scikit-learn
+
+Import:
+import sklearn
+
+IMPORTANT MODULES:
+
+model_selection: Splitting data and model selection.
+preprocessing: Scaling and encoding data.
+linear_model: Linear and logistic regression.
+tree: Decision tree algorithms.
+ensemble: Random forest and other ensemble algorithms.
+neighbors: KNN algorithm.
+cluster: Clustering algorithms.
+metrics: Model evaluation.
+
+
+A. TRAIN-TEST SPLIT
+
+Definition:
+Used to divide data into training and testing sets.
+
+Command:
+
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+X = Input features.
+y = Target variable.
+test_size=0.2 = 20% testing data.
+random_state=42 = Reproducible split.
+
+
+B. DATA PREPROCESSING
+
+1. StandardScaler
+
+Definition:
+Converts features to a standard scale with mean 0 and standard deviation 1.
+
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+2. MinMaxScaler
+
+Definition:
+Scales values usually between 0 and 1.
+
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+X_scaled = scaler.fit_transform(X)
+
+3. Label Encoding
+
+Definition:
+Converts categorical labels into numerical values.
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+data = le.fit_transform(["Low", "Medium", "High"])
+
+4. One-Hot Encoding
+
+Definition:
+Converts categories into separate binary columns.
+
+from sklearn.preprocessing import OneHotEncoder
+
+encoder = OneHotEncoder()
+
+
+C. IMPORTANT MACHINE LEARNING ALGORITHMS
+
+1. Linear Regression
+
+Definition:
+Used to predict continuous numerical values.
+
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+
+2. Logistic Regression
+
+Definition:
+Used for classification problems.
+
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+
+3. Decision Tree
+
+Definition:
+Makes predictions using decision rules in a tree-like structure.
+
+from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+
+4. Random Forest
+
+Definition:
+Uses multiple decision trees to improve prediction performance.
+
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+
+5. KNN (K-Nearest Neighbors)
+
+Definition:
+Predicts based on the nearest data points.
+
+from sklearn.neighbors import KNeighborsClassifier
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+
+6. K-Means Clustering
+
+Definition:
+Groups similar data points into clusters.
+
+from sklearn.cluster import KMeans
+
+model = KMeans(n_clusters=3, random_state=42)
+clusters = model.fit_predict(X)
+
+
+D. MODEL EVALUATION COMMANDS
+
+1. Accuracy Score
+
+Definition:
+Measures the percentage of correct predictions.
+
+from sklearn.metrics import accuracy_score
+
+accuracy_score(y_test, predictions)
+
+
+2. Confusion Matrix
+
+Definition:
+Shows correct and incorrect classification results.
+
+from sklearn.metrics import confusion_matrix
+
+confusion_matrix(y_test, predictions)
+
+
+3. Classification Report
+
+Definition:
+Provides precision, recall, F1-score and support.
+
+from sklearn.metrics import classification_report
+
+print(classification_report(y_test, predictions))
+
+
+4. Mean Absolute Error (MAE)
+
+Definition:
+Calculates the average absolute prediction error.
+
+from sklearn.metrics import mean_absolute_error
+
+mean_absolute_error(y_test, predictions)
+
+
+5. Mean Squared Error (MSE)
+
+Definition:
+Calculates the average squared prediction error.
+
+from sklearn.metrics import mean_squared_error
+
+mean_squared_error(y_test, predictions)
+
+
+6. R2 Score
+
+Definition:
+Measures how well a regression model explains variation in the target.
+
+from sklearn.metrics import r2_score
+
+r2_score(y_test, predictions)
+
+
+==================================================
+4. COMPLETE MACHINE LEARNING WORKFLOW
+==================================================
+
+1. Data Collection
+        |
+2. Data Cleaning and Preprocessing
+        |
+3. Train-Test Split
+        |
+4. Model Training
+        |
+5. Prediction
+        |
+6. Model Evaluation
+
+
+==================================================
+5. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. Difference between Matplotlib and Seaborn?
+
+Matplotlib:
+Used for basic plotting and customization.
+
+Seaborn:
+Built on Matplotlib and provides attractive statistical visualizations.
+
+Q2. Difference between Seaborn and Scikit-learn?
+
+Seaborn:
+Used for data visualization.
+
+Scikit-learn:
+Used for machine learning, preprocessing and model evaluation.
+
+Q3. Difference between fit(), transform() and fit_transform()?
+
+fit():
+Learns parameters from data.
+
+transform():
+Applies the learned transformation.
+
+fit_transform():
+Performs both operations together.
+
+Q4. Difference between fit() and predict()?
+
+fit():
+Trains the model.
+
+predict():
+Generates predictions using the trained model.
+
+Q5. What is random_state?
+
+It ensures reproducible random results during operations such as splitting data.
+
+Q6. Difference between Classification and Regression?
+
+Classification:
+Predicts categories or classes.
+
+Regression:
+Predicts continuous numerical values.
+
+Q7. What is Overfitting?
+
+When a model performs very well on training data but poorly on unseen data.
+
+Q8. What is a Confusion Matrix?
+
+A table that compares actual and predicted classification results using:
+TP = True Positive
+TN = True Negative
+FP = False Positive
+FN = False Negative
+
+Q9. What is Correlation?
+
+It measures the strength and direction of the relationship between two variables.
+
+Q10. Why is Data Visualization important?
+
+It helps identify trends, patterns, relationships and outliers in data.
+
+
+==================================================
+6. QUICK COMMAND REVISION
+==================================================
+
+MATPLOTLIB:
+
+plt.plot()       = Line chart
+plt.bar()        = Bar chart
+plt.hist()       = Histogram
+plt.scatter()    = Scatter plot
+plt.pie()        = Pie chart
+plt.title()      = Add title
+plt.xlabel()     = X-axis label
+plt.ylabel()     = Y-axis label
+plt.grid()       = Add grid
+plt.legend()     = Add legend
+plt.savefig()    = Save graph
+plt.show()       = Display graph
+
+
+SEABORN:
+
+sns.lineplot()   = Line chart
+sns.barplot()    = Bar chart
+sns.countplot()  = Count categories
+sns.scatterplot()= Scatter plot
+sns.histplot()   = Histogram
+sns.boxplot()    = Box plot
+sns.heatmap()    = Heatmap
+sns.pairplot()   = Pairwise relationships
+sns.set_theme()  = Set visualization theme
+
+
+SCIKIT-LEARN:
+
+train_test_split()        = Split data
+StandardScaler()          = Standardize data
+MinMaxScaler()            = Scale data
+LabelEncoder()            = Encode labels
+OneHotEncoder()           = One-hot encoding
+LinearRegression()        = Regression
+LogisticRegression()      = Classification
+DecisionTreeClassifier()  = Decision tree
+RandomForestClassifier()  = Random forest
+KNeighborsClassifier()    = KNN
+KMeans()                  = Clustering
+accuracy_score()          = Calculate accuracy
+confusion_matrix()        = Classification evaluation
+classification_report()   = Precision, recall, F1
+mean_absolute_error()     = MAE
+mean_squared_error()      = MSE
+r2_score()                = Regression evaluation
+
+
+==================================================
+7. PREPARATION PRIORITY
+==================================================
+
+1. Scikit-learn:
+   Train-test split, preprocessing, algorithms and evaluation metrics.
+
+2. Matplotlib:
+   Line, bar, histogram, scatter and pie charts.
+
+3. Seaborn:
+   Heatmap, boxplot, countplot, pairplot and correlation.
+
+4. Practical Understanding:
+   Understand when and why to use each graph and algorithm.
+
+IMPORTANT:
+SQL, Python/Pandas, Excel and Power BI are higher-priority skills for a Data Analyst role.
+Matplotlib, Seaborn and Scikit-learn are supporting skills.
