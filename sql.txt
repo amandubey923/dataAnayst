@@ -1,0 +1,386 @@
+PHASE 1: SQL & DATABASE NOTES
+TOPICS 6–14
+
+========================================
+6. SUBQUERIES & NESTED QUERIES
+========================================
+
+Definition:
+A Subquery is a query written inside another SQL query.
+It is used to retrieve data that acts as input for the main query.
+
+Types:
+1. Single Row Subquery – Returns one row.
+2. Multiple Row Subquery – Returns multiple rows.
+3. Correlated Subquery – Depends on the outer query.
+4. Nested Subquery – A query inside another subquery.
+
+Important Operators:
+IN, NOT IN, EXISTS, ANY, ALL.
+
+Example:
+SELECT name FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+
+Q1. What is a Subquery?
+Ans. A query written inside another SQL query is called a Subquery.
+
+Q2. What is a Correlated Subquery?
+Ans. A subquery that depends on values from the outer query is called a Correlated Subquery.
+
+Q3. Difference between IN and EXISTS?
+Ans. IN checks whether a value matches a list of values.
+EXISTS checks whether the subquery returns at least one row.
+
+
+========================================
+7. CTE & VIEWS
+========================================
+
+A. CTE (Common Table Expression)
+
+Definition:
+A CTE is a temporary named result set defined using the WITH keyword.
+It improves query readability and allows complex queries to be divided into smaller parts.
+
+Syntax:
+WITH EmployeeData AS (
+    SELECT * FROM Employee
+)
+SELECT * FROM EmployeeData;
+
+Types:
+1. Non-Recursive CTE
+2. Recursive CTE
+
+B. VIEWS
+
+Definition:
+A View is a virtual table created using a SQL query.
+It provides simplified data access and helps restrict access to selected columns or rows.
+
+Syntax:
+CREATE VIEW EmployeeView AS
+SELECT name, salary FROM Employee;
+
+Q1. What is a CTE?
+Ans. CTE is a temporary named result set used within a single SQL statement.
+
+Q2. What is a View?
+Ans. A View is a virtual table based on the result of a SQL query.
+
+Q3. Difference between CTE and View?
+Ans. CTE exists only for the execution of a statement, whereas a View is stored in the database.
+
+Q4. What is a Recursive CTE?
+Ans. A CTE that references itself to process hierarchical or repeated data is called a Recursive CTE.
+
+
+========================================
+8. WINDOW FUNCTIONS
+========================================
+
+Definition:
+Window Functions perform calculations across a set of related rows without combining them into a single row.
+They use the OVER() clause to define the window of rows.
+
+Important Window Functions:
+
+1. ROW_NUMBER() – Assigns a unique sequential number.
+2. RANK() – Assigns ranks with gaps for ties.
+3. DENSE_RANK() – Assigns ranks without gaps.
+4. LAG() – Accesses the previous row's value.
+5. LEAD() – Accesses the next row's value.
+6. SUM() – Calculates a window-based total.
+7. AVG() – Calculates a window-based average.
+
+Example:
+SELECT name, salary,
+DENSE_RANK() OVER(ORDER BY salary DESC) AS Rank
+FROM Employee;
+
+Important Clauses:
+OVER() – Defines the window.
+PARTITION BY – Divides rows into groups.
+ORDER BY – Defines the order of rows.
+
+Q1. What is a Window Function?
+Ans. It performs calculations across related rows without reducing the number of output rows.
+
+Q2. Difference between RANK() and DENSE_RANK()?
+Ans. RANK() skips numbers after ties, whereas DENSE_RANK() does not skip numbers.
+
+Q3. What is PARTITION BY?
+Ans. It divides rows into groups for independent window calculations.
+
+Q4. Difference between GROUP BY and Window Functions?
+Ans. GROUP BY combines rows into groups, whereas Window Functions preserve individual rows.
+
+
+========================================
+9. SQL CONSTRAINTS & KEYS
+========================================
+
+A. SQL CONSTRAINTS
+
+Definition:
+Constraints are rules applied to database columns or tables to maintain data accuracy and integrity.
+
+Types:
+1. NOT NULL – Prevents NULL values.
+2. UNIQUE – Ensures unique values.
+3. PRIMARY KEY – Uniquely identifies each row.
+4. FOREIGN KEY – Maintains relationships between tables.
+5. CHECK – Validates specified conditions.
+6. DEFAULT – Provides a default value.
+
+B. SQL KEYS
+
+1. Primary Key – Uniquely identifies each record.
+2. Foreign Key – References a key in another table.
+3. Candidate Key – A minimal column set capable of uniquely identifying records.
+4. Super Key – Any column set that uniquely identifies records.
+5. Composite Key – A key consisting of multiple columns.
+6. Alternate Key – A candidate key not selected as the primary key.
+
+Q1. What is a Primary Key?
+Ans. A Primary Key uniquely identifies every record and cannot contain NULL values.
+
+Q2. What is a Foreign Key?
+Ans. A Foreign Key establishes a relationship between two tables by referencing a key in another table.
+
+Q3. Difference between Primary Key and UNIQUE?
+Ans. A Primary Key uniquely identifies records and cannot be NULL. UNIQUE prevents duplicate values, with NULL handling depending on the database.
+
+Q4. What is a Composite Key?
+Ans. A key formed using two or more columns to uniquely identify a record.
+
+
+========================================
+10. STORED FUNCTIONS & PROCEDURES
+========================================
+
+Definition:
+Stored Functions and Procedures are reusable database programs stored inside the database.
+They help execute business logic and repetitive operations efficiently.
+
+A. STORED FUNCTION
+- Returns a value.
+- Can be used inside SQL expressions, subject to database rules.
+
+B. STORED PROCEDURE
+- Performs one or more database operations.
+- Can accept IN, OUT and INOUT parameters depending on the database.
+
+Example Function (MySQL):
+CREATE FUNCTION AddNumbers(a INT, b INT)
+RETURNS INT
+DETERMINISTIC
+RETURN a + b;
+
+Example Procedure (MySQL):
+CREATE PROCEDURE GetEmployees()
+SELECT * FROM Employee;
+
+Q1. What is a Stored Procedure?
+Ans. A Stored Procedure is a reusable set of SQL statements stored in a database.
+
+Q2. What is a Stored Function?
+Ans. A Stored Function is a database program that returns a value.
+
+Q3. Difference between Function and Procedure?
+Ans. A Function must return a value, whereas a Procedure is primarily used to perform operations and may return results through parameters.
+
+Q4. What are Procedure Parameters?
+Ans. IN passes input, OUT returns output, and INOUT supports both input and output.
+
+
+========================================
+11. INDEXING & PARTITIONING
+========================================
+
+A. INDEXING
+
+Definition:
+An Index is a database structure that improves data retrieval speed.
+It reduces the need to scan every row but requires additional storage and can slow down data modifications.
+
+Types:
+1. Clustered Index – Organizes table data according to an index (implementation varies by DBMS).
+2. Non-Clustered Index – Maintains a separate index structure pointing to table records.
+3. Unique Index – Prevents duplicate indexed values.
+
+Example:
+CREATE INDEX idx_salary
+ON Employee(salary);
+
+B. PARTITIONING
+
+Definition:
+Partitioning divides a large table into smaller logical sections.
+It improves data management and can improve query performance when suitable partitions are accessed.
+
+Types:
+1. Range Partitioning – Divides data based on value ranges.
+2. List Partitioning – Divides data based on specified values.
+3. Hash Partitioning – Distributes data using a hash function.
+
+Q1. What is Indexing?
+Ans. Indexing improves data retrieval speed by creating an efficient lookup structure.
+
+Q2. What is Partitioning?
+Ans. Partitioning divides a large table into smaller manageable sections.
+
+Q3. Difference between Indexing and Partitioning?
+Ans. Indexing improves data lookup, whereas Partitioning divides table data into smaller sections.
+
+Q4. What is the disadvantage of Indexing?
+Ans. Indexes require extra storage and may slow down INSERT, UPDATE and DELETE operations.
+
+
+========================================
+12. NORMALIZATION & DATABASE DESIGN
+========================================
+
+Definition:
+Normalization is the process of organizing database tables to reduce data redundancy and improve data integrity.
+It divides large tables into smaller related tables using appropriate relationships.
+
+Normal Forms:
+
+1NF (First Normal Form):
+Each column contains atomic values, and each row is unique.
+
+2NF (Second Normal Form):
+It must satisfy 1NF and every non-key attribute must depend on the entire candidate key.
+
+3NF (Third Normal Form):
+It must satisfy 2NF and remove transitive dependencies of non-key attributes.
+
+BCNF (Boyce-Codd Normal Form):
+Every determinant must be a candidate key or a super key.
+
+Important Terms:
+- Data Redundancy – Unnecessary duplication of data.
+- Data Integrity – Accuracy and consistency of data.
+- Functional Dependency – Relationship between attributes.
+
+Q1. What is Normalization?
+Ans. Normalization organizes database tables to reduce redundancy and improve data integrity.
+
+Q2. What is Denormalization?
+Ans. Denormalization combines or duplicates data to improve read performance, often at the cost of additional redundancy.
+
+Q3. What is 1NF?
+Ans. A table is in 1NF when every column contains atomic values and each row is unique.
+
+Q4. Difference between 2NF and 3NF?
+Ans. 2NF removes partial dependency, whereas 3NF removes transitive dependency.
+
+Q5. What is BCNF?
+Ans. BCNF requires every determinant to be a candidate key or super key.
+
+
+========================================
+13. DATA WAREHOUSING & DIMENSION MODELLING
+========================================
+
+A. DATA WAREHOUSING
+
+Definition:
+A Data Warehouse is a centralized repository that stores integrated historical data from multiple sources.
+It is mainly used for reporting, business intelligence and analytical decision-making.
+
+Characteristics:
+1. Subject-Oriented
+2. Integrated
+3. Time-Variant
+4. Non-Volatile
+
+B. DIMENSION MODELLING
+
+Definition:
+Dimension Modelling organizes warehouse data into Fact Tables and Dimension Tables.
+It simplifies analytical queries and supports business reporting.
+
+1. Fact Table:
+Stores measurable business data such as sales, quantity and revenue.
+
+2. Dimension Table:
+Stores descriptive information such as customer, product, date and location.
+
+Types of Schema:
+
+1. Star Schema:
+A central fact table is directly connected to multiple dimension tables.
+
+2. Snowflake Schema:
+Dimension tables are further normalized into related tables.
+
+Q1. What is a Data Warehouse?
+Ans. A Data Warehouse stores integrated historical data for reporting and analysis.
+
+Q2. What is a Fact Table?
+Ans. A Fact Table stores measurable business values and foreign keys to dimensions.
+
+Q3. What is a Dimension Table?
+Ans. A Dimension Table stores descriptive information used to analyze facts.
+
+Q4. Difference between Star and Snowflake Schema?
+Ans. Star Schema uses denormalized dimension tables, whereas Snowflake Schema uses normalized dimension tables.
+
+Q5. What is ETL in Data Warehousing?
+Ans. ETL extracts data from sources, transforms it and loads it into a Data Warehouse.
+
+
+========================================
+14. MYSQL VS POSTGRESQL
+========================================
+
+MYSQL:
+MySQL is an open-source relational database management system.
+It is widely used in web applications and supports SQL queries and transactions.
+
+POSTGRESQL:
+PostgreSQL is an open-source object-relational database management system.
+It supports advanced SQL features, complex queries, custom data types and extensibility.
+
+Key Differences:
+
+1. Type:
+MySQL – Relational DBMS.
+PostgreSQL – Object-Relational DBMS.
+
+2. Data Types:
+MySQL – Supports common SQL data types.
+PostgreSQL – Offers advanced types such as ARRAY, JSONB and custom types.
+
+3. Auto Increment:
+MySQL – AUTO_INCREMENT.
+PostgreSQL – IDENTITY (and SERIAL in older/common syntax).
+
+4. JSON:
+MySQL – Supports JSON data type.
+PostgreSQL – Supports JSON and JSONB.
+
+5. Advanced SQL:
+MySQL – Supports CTEs and Window Functions in modern versions.
+PostgreSQL – Provides extensive support for advanced SQL features.
+
+6. Indexing:
+Both support multiple index types, with PostgreSQL offering additional specialized index types.
+
+Q1. What is MySQL?
+Ans. MySQL is an open-source relational database management system used to store and manage structured data.
+
+Q2. What is PostgreSQL?
+Ans. PostgreSQL is an open-source object-relational database management system with advanced SQL capabilities.
+
+Q3. Difference between MySQL and PostgreSQL?
+Ans. MySQL is commonly used for web applications, while PostgreSQL offers extensive advanced SQL features and extensibility.
+
+Q4. What is JSONB?
+Ans. JSONB is PostgreSQL's binary JSON storage format that supports efficient processing and indexing.
+
+Q5. Which database supports AUTO_INCREMENT?
+Ans. MySQL uses AUTO_INCREMENT, while PostgreSQL commonly uses IDENTITY columns.
