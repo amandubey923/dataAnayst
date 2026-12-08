@@ -1,0 +1,724 @@
+==================================================
+1. INTRODUCTION TO STATISTICS
+==================================================
+
+Q1. What is Statistics?
+
+Ans. Statistics is the branch of mathematics used to collect,
+organize, analyze, interpret and present data for decision-making.
+
+TYPES OF STATISTICS:
+
+1. Descriptive Statistics:
+Summarizes and describes the main features of a dataset.
+Example: Mean, Median, Mode and Standard Deviation.
+
+2. Inferential Statistics:
+Uses sample data to make predictions or conclusions about
+a larger population.
+Example: Estimating customer satisfaction from a sample survey.
+
+IMPORTANT TERMS:
+
+Population:
+The complete group of individuals or observations being studied.
+
+Sample:
+A smaller subset selected from a population for analysis.
+
+Variable:
+A characteristic that can take different values, such as age,
+salary or marks.
+
+Data:
+Collected facts, observations or information used for analysis.
+
+Q2. Difference between Population and Sample?
+
+Ans. Population includes the entire group being studied,
+whereas Sample represents a smaller part of that group.
+
+Q3. Difference between Descriptive and Inferential Statistics?
+
+Ans. Descriptive Statistics summarizes existing data,
+whereas Inferential Statistics draws conclusions about a population.
+
+
+==================================================
+2. MEAN, MEDIAN AND MODE
+==================================================
+
+Q1. What is Mean?
+
+Ans. Mean is the arithmetic average of all observations.
+It is calculated by dividing the sum of values by their count.
+
+Formula:
+Mean = Sum of all values / Number of values
+
+Example:
+10, 20, 30, 40, 50
+
+Mean = 150 / 5 = 30
+
+Q2. What is Median?
+
+Ans. Median is the middle value of a dataset after arranging
+the observations in ascending or descending order.
+
+Example:
+10, 20, 30, 40, 50
+
+Median = 30
+
+For an even number of observations:
+Median = Average of the two middle values.
+
+Q3. What is Mode?
+
+Ans. Mode is the value that occurs most frequently in a dataset.
+A dataset can have one or more modes or no mode.
+
+Example:
+10, 20, 20, 30, 40
+
+Mode = 20
+
+IMPORTANT DIFFERENCES:
+
+Mean:
+Affected by extreme values (outliers).
+
+Median:
+Less affected by extreme values.
+
+Mode:
+Identifies the most frequently occurring value.
+
+Q4. When should we use Mean, Median and Mode?
+
+Ans.
+Mean – For numerical data without strong outliers.
+Median – For skewed data or data containing outliers.
+Mode – For identifying the most frequent value.
+
+
+==================================================
+3. VARIANCE AND STANDARD DEVIATION
+==================================================
+
+Q1. What is Variance?
+
+Ans. Variance measures how far data values are spread out
+from their mean. Higher variance indicates greater dispersion.
+
+Formula (Population):
+Variance = Sum of (x - Mean)^2 / N
+
+Sample Variance:
+Variance = Sum of (x - Sample Mean)^2 / (n - 1)
+
+Q2. What is Standard Deviation?
+
+Ans. Standard Deviation measures the typical spread of data
+values around the mean. It is the square root of variance.
+
+Formula:
+Standard Deviation = Square Root of Variance
+
+IMPORTANT POINTS:
+- Low SD means data values are close to the mean.
+- High SD means data values are more spread out.
+- SD is expressed in the same unit as the original data.
+
+Q3. Difference between Variance and Standard Deviation?
+
+Ans. Variance measures average squared deviations from the mean,
+whereas Standard Deviation is its square root.
+
+Q4. What is Range?
+
+Ans. Range is the difference between the maximum and minimum
+values in a dataset.
+
+Formula:
+Range = Maximum Value - Minimum Value
+
+
+==================================================
+4. QUARTILES, IQR AND OUTLIERS
+==================================================
+
+Q1. What are Quartiles?
+
+Ans. Quartiles divide an ordered dataset into four equal parts.
+They are used to understand data distribution.
+
+Q1 = First Quartile (25th percentile)
+Q2 = Second Quartile (50th percentile / Median)
+Q3 = Third Quartile (75th percentile)
+
+Q2. What is IQR?
+
+Ans. Interquartile Range measures the spread of the middle
+50% of observations in a dataset.
+
+Formula:
+IQR = Q3 - Q1
+
+Q3. What are Outliers?
+
+Ans. Outliers are observations that are unusually high or low
+compared to the other values in a dataset.
+
+IQR METHOD:
+
+Lower Bound = Q1 - 1.5 * IQR
+Upper Bound = Q3 + 1.5 * IQR
+
+Values outside these bounds are potential outliers.
+
+Q4. How can Outliers be detected?
+
+Ans.
+1. IQR Method
+2. Box Plot
+3. Z-Score Method
+
+IMPORTANT:
+Outliers should not be removed without investigating their cause.
+
+
+==================================================
+5. PROBABILITY
+==================================================
+
+Q1. What is Probability?
+
+Ans. Probability measures the likelihood of an event occurring.
+Its value ranges from 0 to 1.
+
+Formula:
+P(A) = Favorable Outcomes / Total Equally Likely Outcomes
+
+Example:
+Probability of getting a 4 on a fair six-sided dice:
+
+P(4) = 1/6
+
+IMPORTANT TYPES:
+
+1. Certain Event:
+Probability = 1
+
+2. Impossible Event:
+Probability = 0
+
+3. Independent Events:
+The occurrence of one event does not affect another.
+
+4. Dependent Events:
+The occurrence of one event affects the probability of another.
+
+5. Mutually Exclusive Events:
+Two events cannot occur simultaneously.
+
+IMPORTANT FORMULAS:
+
+Complement:
+P(Not A) = 1 - P(A)
+
+Addition Rule:
+P(A or B) = P(A) + P(B) - P(A and B)
+
+For Independent Events:
+P(A and B) = P(A) * P(B)
+
+Conditional Probability:
+P(A | B) = P(A and B) / P(B), when P(B) > 0.
+
+Q2. What is Conditional Probability?
+
+Ans. Conditional Probability measures the probability of an event
+occurring when another event has already occurred.
+
+Q3. Difference between Independent and Dependent Events?
+
+Ans. Independent events do not affect each other's probabilities,
+whereas dependent events influence each other's probabilities.
+
+Q4. What is Mutually Exclusive?
+
+Ans. Two events are mutually exclusive when they cannot occur
+at the same time.
+
+
+==================================================
+6. NORMAL DISTRIBUTION
+==================================================
+
+Q1. What is Normal Distribution?
+
+Ans. Normal Distribution is a continuous probability distribution
+that is symmetric and bell-shaped around its mean.
+
+KEY CHARACTERISTICS:
+
+1. Mean = Median = Mode.
+2. It is symmetric around the mean.
+3. Total area under the curve equals 1.
+4. The two tails extend indefinitely.
+
+68-95-99.7 RULE:
+
+68% – Data lies within 1 Standard Deviation of the mean.
+95% – Data lies within 2 Standard Deviations.
+99.7% – Data lies within 3 Standard Deviations.
+
+IMPORTANT TERMS:
+
+Symmetric Distribution:
+Both sides of the distribution are mirror images.
+
+Skewness:
+Measures the asymmetry of a distribution.
+
+Positive Skew:
+Longer tail on the right side.
+
+Negative Skew:
+Longer tail on the left side.
+
+Q2. What is a Z-Score?
+
+Ans. A Z-Score measures how many standard deviations
+an observation is away from the mean.
+
+Formula:
+Z = (X - Mean) / Standard Deviation
+
+Q3. What does Z = 0 mean?
+
+Ans. It means the observation is equal to the mean.
+
+Q4. What does Z = 2 mean?
+
+Ans. It means the observation is two standard deviations
+above the mean.
+
+
+==================================================
+7. CORRELATION AND COVARIANCE
+==================================================
+
+Q1. What is Correlation?
+
+Ans. Correlation measures the strength and direction of the
+relationship between two variables.
+
+Correlation Coefficient:
+Ranges from -1 to +1.
+
++1 = Perfect Positive Correlation
+-1 = Perfect Negative Correlation
+ 0 = No Linear Correlation
+
+TYPES:
+
+1. Positive Correlation:
+Both variables move in the same direction.
+
+2. Negative Correlation:
+One variable increases while the other decreases.
+
+3. Zero Correlation:
+No linear relationship is observed.
+
+Q2. What is Covariance?
+
+Ans. Covariance measures how two variables change together.
+A positive value indicates same-direction movement, while
+a negative value indicates opposite-direction movement.
+
+Q3. Difference between Correlation and Covariance?
+
+Ans. Covariance indicates the direction of the relationship
+and depends on measurement units. Correlation is standardized
+between -1 and +1 and indicates strength and direction.
+
+Q4. Does Correlation imply Causation?
+
+Ans. No. Correlation indicates an association between variables,
+but it does not prove that one variable causes the other.
+
+EXAMPLE:
+Ice cream sales and cold drink sales may increase together.
+This does not mean one causes the other.
+
+
+==================================================
+8. HYPOTHESIS TESTING
+==================================================
+
+Q1. What is Hypothesis Testing?
+
+Ans. Hypothesis Testing is a statistical method used to evaluate
+a claim about a population using sample data.
+
+IMPORTANT TERMS:
+
+1. Null Hypothesis (H0):
+Assumes there is no significant effect or difference.
+
+2. Alternative Hypothesis (H1):
+Suggests that a significant effect or difference exists.
+
+3. Significance Level (Alpha):
+The threshold used to decide whether evidence is statistically
+significant. A common value is 0.05.
+
+4. P-Value:
+The probability, assuming the null hypothesis is true,
+of obtaining results at least as extreme as those observed.
+
+DECISION RULE:
+
+If P-value <= 0.05:
+Reject the Null Hypothesis at the 5% significance level.
+
+If P-value > 0.05:
+Fail to reject the Null Hypothesis.
+
+IMPORTANT:
+Failing to reject H0 does not prove that H0 is true.
+
+TYPES OF ERRORS:
+
+Type I Error:
+Rejecting a true Null Hypothesis (False Positive).
+
+Type II Error:
+Failing to reject a false Null Hypothesis (False Negative).
+
+COMMON TESTS:
+
+1. T-Test:
+Compares means, commonly between two groups.
+
+2. ANOVA:
+Compares means across three or more groups.
+
+3. Chi-Square Test:
+Tests association between categorical variables.
+
+4. Z-Test:
+Used for certain hypothesis tests involving means or proportions,
+typically under suitable large-sample or known-variance conditions.
+
+Q2. What is P-Value?
+
+Ans. P-Value measures how unusual the observed result would be
+if the Null Hypothesis were true.
+
+Q3. What is Significance Level?
+
+Ans. It is the preselected probability threshold for a Type I Error,
+commonly set at 0.05.
+
+Q4. Difference between Type I and Type II Error?
+
+Ans. Type I is a false positive, whereas Type II is a false negative.
+
+
+==================================================
+9. SAMPLING
+==================================================
+
+Q1. What is Sampling?
+
+Ans. Sampling is the process of selecting a subset of observations
+from a population to draw conclusions about the entire population.
+
+TYPES OF SAMPLING:
+
+1. Simple Random Sampling:
+Every population member has an equal chance of selection.
+
+2. Systematic Sampling:
+Selects observations at regular intervals.
+
+3. Stratified Sampling:
+Divides a population into groups (strata) and samples from each.
+
+4. Cluster Sampling:
+Divides the population into clusters and selects entire clusters
+or samples within selected clusters.
+
+5. Convenience Sampling:
+Selects participants based on easy availability.
+
+Q2. Difference between Stratified and Cluster Sampling?
+
+Ans. Stratified Sampling selects samples from every stratum,
+whereas Cluster Sampling selects some clusters for study.
+
+Q3. What is Sampling Bias?
+
+Ans. Sampling Bias occurs when the selection process
+systematically favors certain members of a population.
+
+Q4. Why is Sampling used?
+
+Ans. Sampling reduces the time, cost and effort required
+to study a large population.
+
+
+==================================================
+10. DATA ANALYTICS PROCESS
+==================================================
+
+Q1. What is Data Analytics?
+
+Ans. Data Analytics is the process of examining data to discover
+patterns, identify trends and support business decisions.
+
+IMPORTANT STEPS:
+
+1. Data Collection:
+Gather data from databases, files and other sources.
+
+2. Data Cleaning:
+Remove duplicates and handle missing or incorrect values.
+
+3. Data Processing:
+Transform data into a suitable format.
+
+4. Data Analysis:
+Apply statistical techniques to find patterns and insights.
+
+5. Data Visualization:
+Present findings using graphs, charts and dashboards.
+
+6. Decision Making:
+Use analytical findings to support business decisions.
+
+TYPES OF DATA ANALYTICS:
+
+1. Descriptive Analytics:
+What happened?
+Example: Monthly sales report.
+
+2. Diagnostic Analytics:
+Why did it happen?
+Example: Identifying reasons for declining sales.
+
+3. Predictive Analytics:
+What is likely to happen?
+Example: Forecasting future sales.
+
+4. Prescriptive Analytics:
+What should be done?
+Example: Recommending actions to improve sales.
+
+Q2. Difference between Descriptive and Predictive Analytics?
+
+Ans. Descriptive Analytics explains past performance,
+whereas Predictive Analytics estimates future outcomes.
+
+
+==================================================
+11. ETL AND DATA INTEGRATION
+==================================================
+
+Q1. What is ETL?
+
+Ans. ETL stands for Extract, Transform and Load.
+It is a process used to collect, clean and transfer data
+from different sources into a destination.
+
+STEPS:
+
+1. Extract:
+Collect data from databases, Excel, CSV and other sources.
+
+2. Transform:
+Clean, validate, filter and modify the extracted data.
+
+3. Load:
+Store transformed data in a database or data warehouse.
+
+Q2. What is Data Integration?
+
+Ans. Data Integration combines data from multiple sources
+into a unified and consistent view for analysis.
+
+Q3. Difference between ETL and Data Integration?
+
+Ans. ETL is a specific process of extracting, transforming
+and loading data, whereas Data Integration is the broader process
+of combining information from multiple sources.
+
+Q4. What is Data Validation?
+
+Ans. Data Validation checks whether data is accurate, complete
+and follows predefined rules before processing or storage.
+
+IMPORTANT POINT:
+ETL = Extract -> Transform -> Load.
+
+ELT = Extract -> Load -> Transform.
+
+
+==================================================
+12. BUSINESS ANALYTICS AND KPIs
+==================================================
+
+Q1. What is Business Analytics?
+
+Ans. Business Analytics uses data, statistical methods and
+analytical techniques to understand business performance
+and support better decisions.
+
+Q2. What is KPI?
+
+Ans. KPI stands for Key Performance Indicator. It is a measurable
+value used to evaluate progress toward a specific business objective.
+
+EXAMPLES OF KPIs:
+
+1. Revenue:
+Total money generated from sales.
+
+2. Profit:
+Revenue remaining after expenses.
+
+3. Customer Retention Rate:
+Percentage of customers retained over a period.
+
+4. Customer Acquisition Cost (CAC):
+Average cost of acquiring a new customer.
+
+5. Conversion Rate:
+Percentage of users who complete a desired action.
+
+6. Churn Rate:
+Percentage of customers who stop using a service.
+
+IMPORTANT FORMULAS:
+
+Profit:
+Profit = Revenue - Total Cost
+
+Profit Margin:
+Profit Margin = (Profit / Revenue) * 100
+
+Conversion Rate:
+Conversion Rate = (Conversions / Total Visitors) * 100
+
+Customer Retention Rate:
+Retention Rate =
+((Ending Customers - New Customers) / Starting Customers) * 100
+
+Customer Acquisition Cost:
+CAC = Total Acquisition Cost / New Customers
+
+Q3. Difference between Revenue and Profit?
+
+Ans. Revenue is the total income generated from sales,
+whereas Profit is the amount remaining after expenses.
+
+Q4. What is Dashboard?
+
+Ans. A Dashboard is a visual representation of important business
+metrics and KPIs used to monitor performance.
+
+Q5. Why are KPIs important?
+
+Ans. KPIs measure business performance, track objectives
+and help identify areas that require improvement.
+
+
+==================================================
+13. IMPORTANT FORMULAS – QUICK REVISION
+==================================================
+
+Mean = Sum of Values / Number of Values
+
+Range = Maximum - Minimum
+
+Population Variance = Sum of Squared Deviations / N
+
+Sample Variance = Sum of Squared Deviations / (n - 1)
+
+Standard Deviation = Square Root of Variance
+
+IQR = Q3 - Q1
+
+Z-Score = (X - Mean) / Standard Deviation
+
+Probability = Favorable Outcomes / Total Outcomes
+
+P(Not A) = 1 - P(A)
+
+Correlation Coefficient = Between -1 and +1
+
+Profit = Revenue - Cost
+
+Profit Margin = (Profit / Revenue) * 100
+
+Conversion Rate = (Conversions / Visitors) * 100
+
+
+==================================================
+14. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is Statistics?
+Ans. Statistics is used to collect, organize, analyze and interpret data.
+
+Q2. What is the difference between Mean and Median?
+Ans. Mean is the average, whereas Median is the middle value.
+
+Q3. What is Standard Deviation?
+Ans. It measures the spread of values around the mean.
+
+Q4. What is Probability?
+Ans. It measures the likelihood of an event occurring.
+
+Q5. What is Normal Distribution?
+Ans. It is a symmetric, bell-shaped probability distribution.
+
+Q6. What is Correlation?
+Ans. It measures the strength and direction of a relationship.
+
+Q7. What is Hypothesis Testing?
+Ans. It evaluates a population claim using sample data.
+
+Q8. What is a P-Value?
+Ans. It measures how extreme the observed result is under H0.
+
+Q9. What is Sampling?
+Ans. It selects a subset of a population for analysis.
+
+Q10. What is EDA?
+Ans. EDA examines datasets to understand patterns, quality and relationships.
+
+Q11. What is ETL?
+Ans. ETL means Extract, Transform and Load.
+
+Q12. What is KPI?
+Ans. KPI is a measurable indicator of business performance.
+
+Q13. What is Predictive Analytics?
+Ans. It uses historical data and analytical models to estimate future outcomes.
+
+Q14. What is Data Integration?
+Ans. It combines data from multiple sources into a unified view.
+
+Q15. Does Correlation mean Causation?
+Ans. No. Correlation does not prove a cause-and-effect relationship.
+
+
+==================================================
+END OF PHASE 4
+==================================================
