@@ -1,0 +1,64 @@
+SQL Practice Set – 30 Questions
+Part A – Medium (1–16)
+Medium
+#	Question	Main concept	Practice
+1	User's Third Transaction	ROW_NUMBER, CTE	Solve
+2	Second Highest Salary	Subquery, MAX	Solve
+3	Sending vs. Opening Snaps	CASE, GROUP BY, Percentage	Solve
+4	Tweets' Rolling Averages	Window Functions	Solve
+5	Highest-Grossing Items	GROUP BY, Ranking	Solve
+6	Top Three Salaries	DENSE_RANK, PARTITION BY	Solve
+7	Signup Activation Rate	JOIN, Date, Percentage	Solve
+8	Supercloud Customer	JOIN, COUNT DISTINCT	Solve
+9	Odd and Even Measurements	CASE, Aggregation	Solve
+10	Swapped Food Delivery	CASE, Date Logic	Solve
+11	User Shopping Sprees	Consecutive Dates	Solve
+12	Histogram of Users and Purchases	GROUP BY, COUNT	Solve
+13	Card Launch Success	Date Functions, Aggregation	Solve
+14	International Call Percentage	JOIN, Percentage	Solve
+15	Fill Missing Client Data	NULL Handling, Window Functions	Solve
+16	Compensation Outliers	Aggregation, Statistical Analysis	Solve
+
+Part B – Hard (17–30)
+Hard
+#	Question	Main concept	Practice
+17	Active User Retention	Date Analysis, CTE	Solve
+18	Y-on-Y Growth Rate	LAG, Window Functions	Solve
+19	Maximize Prime Item Inventory	Date Intervals, Aggregation	Solve
+20	Median Google Search Frequency	Median, Window Functions	Solve
+21	Advertiser Status	CASE, Aggregation	Solve
+22	Consecutive Filing Years	CTE, Consecutive Records	Solve
+23	Marketing Touch Streak	Date Gaps, Window Functions	Solve
+24	3-Topping Pizzas	Self JOIN, Combinations	Solve
+25	Patient Support Analysis (Part 3)	Complex JOIN, Aggregation	Solve
+26	Patient Support Analysis (Part 4)	Date/Time Analysis	Solve
+27	Repeated Payments	Self JOIN, Time Difference	Solve
+28	Reactivated Users	CTE, User Activity	Solve
+29	Senior Managers	Hierarchical Queries	Solve
+30	Uniquely Staffed Consultants	JOIN, COUNT DISTINCT	Solve
+
+Important: Questions 15, 16 and 30 are specifically tagged as Accenture SQL interview problems on DataLemur. They require Premium access. 
+datalemur.com+2
+
+How I want you to practise
+Don't just open a question, see its solution and move on.
+
+For every question:
+1. Understand the given table structure.
+2. Identify the expected output.
+3. Decide which SQL concepts are needed.
+4. Write the query yourself.
+5. Test edge cases, especially NULL, duplicate values and ties.
+6. Check the solution only after attempting it.
+Priority order for your preparation
+These 8 problems deserve extra attention.
+1. User's Third Transaction
+2. Top Three Salaries
+3. Tweets' Rolling Averages
+4. Signup Activation Rate
+5. Active User Retention
+6. Y-on-Y Growth Rate
+7. Consecutive Filing Years
+8. Repeated Payments
+
+One honest clarification: I cannot guarantee that these exact 30 questions will appear in your Accenture assessment. They're selected to cover difficult SQL patterns relevant to the Analytics Associate role, not presented as a leaked or verified Accenture paper.
