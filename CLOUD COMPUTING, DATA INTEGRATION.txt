@@ -1,0 +1,777 @@
+==================================================
+PHASE 8: CLOUD COMPUTING & OTHER JD REQUIREMENTS
+==================================================
+
+1. INTRODUCTION TO CLOUD COMPUTING
+==================================================
+
+Q1. What is Cloud Computing?
+
+Ans. Cloud Computing is the delivery of computing services
+such as storage, databases, servers and networking over
+the internet instead of maintaining local infrastructure.
+
+KEY FEATURES:
+- On-demand resources.
+- Scalability and flexibility.
+- Pay-as-you-go pricing.
+- Remote access.
+- High availability options.
+
+EXAMPLES:
+AWS, Microsoft Azure and Google Cloud Platform (GCP).
+
+--------------------------------------------------
+1.1 CLOUD SERVICE MODELS
+--------------------------------------------------
+
+1. IaaS (Infrastructure as a Service):
+
+Provides virtual machines, storage and networking.
+Users manage operating systems and applications.
+
+Example: AWS EC2, Azure Virtual Machines.
+
+2. PaaS (Platform as a Service):
+
+Provides a platform to develop, run and deploy applications
+without managing the underlying infrastructure.
+
+Example: Azure App Service, Google App Engine.
+
+3. SaaS (Software as a Service):
+
+Provides ready-to-use software over the internet.
+Users access applications without managing infrastructure.
+
+Example: Microsoft 365, Google Workspace.
+
+DIAGRAM:
+
+       CLOUD COMPUTING
+              |
+       +------+------+
+       |      |      |
+      IaaS   PaaS   SaaS
+       |      |      |
+    Virtual  App   Ready-to-use
+    Machines Platform Software
+
+Q2. Difference between IaaS, PaaS and SaaS?
+
+Ans. IaaS provides infrastructure, PaaS provides an
+application development platform, and SaaS provides
+ready-to-use software.
+
+--------------------------------------------------
+1.2 TYPES OF CLOUD DEPLOYMENT
+--------------------------------------------------
+
+1. Public Cloud:
+Cloud infrastructure shared across multiple customers.
+
+2. Private Cloud:
+Cloud infrastructure dedicated to a single organization.
+
+3. Hybrid Cloud:
+Combination of public and private cloud environments.
+
+4. Community Cloud:
+Infrastructure shared by organizations with common
+requirements.
+
+Q3. What is Hybrid Cloud?
+
+Ans. Hybrid Cloud combines public and private cloud
+environments to provide flexibility and control.
+
+Q4. What is Scalability?
+
+Ans. Scalability is the ability of a system to handle
+increased workload by adding computing resources.
+
+Q5. What is Elasticity?
+
+Ans. Elasticity is the ability to automatically increase
+or decrease resources according to workload demand.
+
+
+==================================================
+2. AWS – AMAZON WEB SERVICES
+==================================================
+
+Q1. What is AWS?
+
+Ans. Amazon Web Services is a cloud computing platform
+provided by Amazon. It offers services for computing,
+storage, databases, networking and analytics.
+
+IMPORTANT AWS SERVICES:
+
+1. EC2:
+Provides virtual servers for running applications.
+
+2. S3:
+Provides scalable object storage for files and data.
+
+3. RDS:
+Provides managed relational database services.
+
+4. Lambda:
+Runs code without managing servers.
+
+5. Redshift:
+Provides a cloud data warehouse for analytics.
+
+6. IAM:
+Manages user identities and access permissions.
+
+7. CloudWatch:
+Monitors cloud resources and applications.
+
+IMPORTANT DATA ANALYTICS USES:
+
+S3 – Store files and datasets.
+RDS – Store structured relational data.
+Redshift – Perform data warehousing and analytics.
+
+Q2. What is Amazon S3?
+
+Ans. S3 is an object storage service used to store
+and retrieve files, datasets, backups and other objects.
+
+Q3. What is EC2?
+
+Ans. EC2 provides scalable virtual computing instances
+for running applications and workloads.
+
+Q4. What is AWS Redshift?
+
+Ans. Redshift is a cloud data warehouse used for
+large-scale data analytics and reporting.
+
+
+==================================================
+3. MICROSOFT AZURE
+==================================================
+
+Q1. What is Microsoft Azure?
+
+Ans. Microsoft Azure is Microsoft's cloud computing
+platform that provides services for computing,
+storage, databases, networking and analytics.
+
+IMPORTANT AZURE SERVICES:
+
+1. Azure Virtual Machines:
+Provides virtual computing resources.
+
+2. Azure Blob Storage:
+Stores unstructured data such as files and images.
+
+3. Azure SQL Database:
+Provides a managed relational database service.
+
+4. Azure Functions:
+Runs event-driven serverless code.
+
+5. Azure Data Factory:
+Used to build data integration and ETL/ELT pipelines.
+
+6. Azure Synapse Analytics:
+Provides integrated analytics and data warehousing
+capabilities.
+
+7. Microsoft Entra ID:
+Provides identity and access management.
+
+Q2. What is Azure Blob Storage?
+
+Ans. Azure Blob Storage is an object storage service
+used to store large amounts of unstructured data.
+
+Q3. What is Azure Data Factory?
+
+Ans. Azure Data Factory is a cloud-based data integration
+service used to create and manage data pipelines.
+
+Q4. What is Azure SQL Database?
+
+Ans. It is a managed relational database service
+provided by Microsoft Azure.
+
+
+==================================================
+4. GOOGLE CLOUD PLATFORM (GCP)
+==================================================
+
+Q1. What is GCP?
+
+Ans. Google Cloud Platform is a cloud computing platform
+provided by Google. It offers services for storage,
+computing, databases and data analytics.
+
+IMPORTANT GCP SERVICES:
+
+1. Compute Engine:
+Provides virtual machines.
+
+2. Cloud Storage:
+Provides object storage for files and datasets.
+
+3. BigQuery:
+Provides a serverless data warehouse for large-scale analytics.
+
+4. Cloud SQL:
+Provides managed relational database services.
+
+5. Cloud Functions:
+Runs event-driven serverless functions.
+
+6. Vertex AI:
+Provides tools and infrastructure for building and
+deploying AI and Machine Learning models.
+
+Q2. What is BigQuery?
+
+Ans. BigQuery is Google's serverless data warehouse
+used for large-scale SQL analytics.
+
+Q3. What is Cloud Storage?
+
+Ans. Cloud Storage is an object storage service used
+to store and retrieve files and unstructured data.
+
+Q4. What is Compute Engine?
+
+Ans. Compute Engine provides virtual machines
+for running applications and workloads.
+
+--------------------------------------------------
+4.1 AWS VS AZURE VS GCP
+--------------------------------------------------
+
+AWS:
+Provider – Amazon.
+Analytics Example – Redshift.
+Storage Example – S3.
+
+AZURE:
+Provider – Microsoft.
+Analytics Example – Synapse Analytics.
+Storage Example – Blob Storage.
+
+GCP:
+Provider – Google.
+Analytics Example – BigQuery.
+Storage Example – Cloud Storage.
+
+IMPORTANT:
+All three platforms provide cloud computing,
+storage, database and analytics services.
+
+
+==================================================
+5. DATA INTEGRATION
+==================================================
+
+Q1. What is Data Integration?
+
+Ans. Data Integration is the process of combining data
+from multiple sources into a unified and consistent view
+for analysis and business reporting.
+
+EXAMPLE:
+Combining customer data from Excel, sales data from SQL
+and product data from another database.
+
+IMPORTANT STEPS:
+
+1. Data Collection:
+Collect data from different sources.
+
+2. Data Extraction:
+Retrieve required information.
+
+3. Data Transformation:
+Clean and convert data into a suitable format.
+
+4. Data Loading:
+Transfer processed data into the destination.
+
+FLOWCHART:
+
+ EXCEL       SQL       CSV
+   |          |         |
+   +----------+---------+
+              |
+        DATA EXTRACTION
+              |
+              |
+       TRANSFORMATION
+              |
+              |
+          DATA LOAD
+              |
+              |
+       DATA WAREHOUSE
+              |
+              |
+       REPORT / ANALYSIS
+
+--------------------------------------------------
+5.1 ETL VS ELT
+--------------------------------------------------
+
+ETL:
+Extract, Transform, Load.
+Data is transformed before loading into the destination.
+
+ELT:
+Extract, Load, Transform.
+Raw data is loaded first and transformed within
+the destination system.
+
+Q2. Difference between ETL and ELT?
+
+Ans. ETL transforms data before loading, whereas ELT
+loads data first and performs transformations afterward.
+
+--------------------------------------------------
+5.2 DATA PIPELINE
+--------------------------------------------------
+
+Definition:
+A Data Pipeline is a sequence of processes that moves
+and processes data from source systems to destinations.
+
+IMPORTANT COMPONENTS:
+- Data Sources.
+- Data Extraction.
+- Data Transformation.
+- Data Storage.
+- Data Analysis.
+
+Q3. What is Batch Processing?
+
+Ans. Batch Processing processes a collection of data
+at scheduled intervals rather than continuously.
+
+Example: Daily sales report generation.
+
+Q4. What is Stream Processing?
+
+Ans. Stream Processing processes data continuously
+as it arrives.
+
+Example: Real-time fraud detection.
+
+Q5. Difference between Batch and Stream Processing?
+
+Ans. Batch Processing handles accumulated data at intervals,
+whereas Stream Processing handles incoming data continuously.
+
+--------------------------------------------------
+5.3 DATA LAKE VS DATA WAREHOUSE
+--------------------------------------------------
+
+DATA LAKE:
+
+Stores large amounts of raw structured,
+semi-structured and unstructured data.
+
+DATA WAREHOUSE:
+
+Stores integrated and organized data prepared
+mainly for reporting and analytical queries.
+
+DIFFERENCE:
+
+Data Lake:
+- Stores raw data.
+- Supports multiple data formats.
+- Flexible storage.
+
+Data Warehouse:
+- Stores structured, processed data.
+- Optimized for analytical queries.
+- Used for business reporting.
+
+Q6. What is Data Validation?
+
+Ans. Data Validation checks whether data is accurate,
+complete and follows predefined rules.
+
+
+==================================================
+6. DATABASE INDEXING
+==================================================
+
+Q1. What is Indexing?
+
+Ans. Indexing is a database technique that creates
+an additional lookup structure to speed up data retrieval.
+It reduces the need to scan every row in a table.
+
+EXAMPLE:
+
+CREATE INDEX idx_salary
+ON Employee(Salary);
+
+IMPORTANT TYPES:
+
+1. Clustered Index:
+Determines how table records are organized according
+to an index in database systems that support it.
+
+2. Non-Clustered Index:
+Maintains a separate index structure that references
+the corresponding table records.
+
+3. Unique Index:
+Ensures that indexed values are unique.
+
+ADVANTAGES:
+- Faster data retrieval.
+- Improves search operations.
+- Can improve query performance.
+
+DISADVANTAGES:
+- Requires additional storage.
+- Can slow down INSERT, UPDATE and DELETE operations.
+- Needs maintenance.
+
+Q2. What is the disadvantage of Indexing?
+
+Ans. Indexes consume extra storage and may increase
+the time required for data modification operations.
+
+Q3. Why is Indexing used?
+
+Ans. It improves the speed of retrieving records
+using indexed columns.
+
+
+==================================================
+7. DATABASE PARTITIONING
+==================================================
+
+Q1. What is Partitioning?
+
+Ans. Partitioning divides a large database table into
+smaller logical sections called partitions.
+It improves data management and can improve query
+performance when relevant partitions are accessed.
+
+TYPES:
+
+1. Range Partitioning:
+Divides data based on specified value ranges.
+
+Example:
+Sales records divided by year.
+
+2. List Partitioning:
+Divides records based on predefined values.
+
+Example:
+Customers divided by region.
+
+3. Hash Partitioning:
+Distributes records using a hash function.
+
+Example:
+Customer records distributed using CustomerID.
+
+DIAGRAM:
+
+          SALES TABLE
+               |
+       +-------+-------+
+       |       |       |
+      2024    2025    2026
+     DATA    DATA    DATA
+
+Q2. Difference between Indexing and Partitioning?
+
+Ans. Indexing creates a lookup structure to improve
+data retrieval, whereas Partitioning divides a large table
+into smaller manageable sections.
+
+Q3. What is Range Partitioning?
+
+Ans. It divides table records according to predefined
+value ranges, such as dates or numerical values.
+
+
+==================================================
+8. POWER BI COPILOT
+==================================================
+
+Q1. What is Power BI Copilot?
+
+Ans. Power BI Copilot is an AI-powered capability
+that assists users in creating reports, understanding data
+and generating summaries using natural-language prompts.
+
+IMPORTANT USES:
+
+1. Generates report pages.
+2. Summarizes report information.
+3. Answers questions about data.
+4. Assists with DAX-related tasks.
+5. Helps explore business insights.
+
+EXAMPLE PROMPT:
+
+"Show total sales by region for the current year."
+
+Copilot can assist in generating relevant visualizations
+or answering questions using the available semantic model.
+
+Q2. What is Natural Language Query?
+
+Ans. It allows users to interact with data using ordinary
+human language rather than writing SQL or DAX manually.
+
+IMPORTANT:
+Copilot access depends on supported licensing,
+organizational capacity, administrator settings
+and feature availability.
+
+
+==================================================
+9. IMPORTANT DATA SCIENCE TOOLS
+==================================================
+
+1. NUMPY
+
+Definition:
+NumPy is a Python library used for numerical computing
+and multidimensional array operations.
+
+2. PANDAS
+
+Definition:
+Pandas is a Python library used for data manipulation,
+cleaning and analysis.
+
+3. MATPLOTLIB
+
+Definition:
+Matplotlib is a Python library used to create charts,
+graphs and other visualizations.
+
+4. SEABORN
+
+Definition:
+Seaborn is a Python visualization library built on Matplotlib
+that simplifies statistical data visualization.
+
+5. SCIKIT-LEARN
+
+Definition:
+Scikit-learn is a Python library used for Machine Learning,
+including classification, regression, clustering and preprocessing.
+
+6. JUPYTER NOTEBOOK
+
+Definition:
+Jupyter Notebook is an interactive environment used
+to write and execute code, display results and document analysis.
+
+7. SQL
+
+Definition:
+SQL is used to retrieve, manipulate and manage data
+stored in relational databases.
+
+IMPORTANT DIFFERENCES:
+
+NumPy – Numerical computation.
+Pandas – Data manipulation.
+Matplotlib – Data visualization.
+Seaborn – Statistical visualization.
+Scikit-learn – Machine Learning.
+Jupyter – Interactive coding environment.
+SQL – Database querying.
+
+
+==================================================
+10. IMPORTANT DATA SCIENCE CONCEPTS
+==================================================
+
+Q1. What is Feature Engineering?
+
+Ans. Feature Engineering is the process of creating,
+transforming or selecting useful input variables
+to improve machine learning model performance.
+
+Q2. What is Feature Selection?
+
+Ans. Feature Selection identifies the most relevant
+input variables and removes unnecessary features.
+
+Q3. What is Data Preprocessing?
+
+Ans. Data Preprocessing prepares raw data for analysis
+by handling missing values, duplicates, inconsistent
+formats and other data quality issues.
+
+Q4. What is Model Deployment?
+
+Ans. Model Deployment makes a trained machine learning
+model available for practical use in applications or systems.
+
+Q5. What is Data Visualization?
+
+Ans. It represents information using charts, graphs
+and visual elements to communicate insights clearly.
+
+
+==================================================
+11. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is Cloud Computing?
+Ans. Delivery of computing services over the internet.
+
+Q2. What is AWS?
+Ans. Amazon's cloud computing platform.
+
+Q3. What is Microsoft Azure?
+Ans. Microsoft's cloud computing platform.
+
+Q4. What is GCP?
+Ans. Google's cloud computing platform.
+
+Q5. What is IaaS?
+Ans. Cloud infrastructure delivered as a service.
+
+Q6. What is PaaS?
+Ans. A managed platform for application development.
+
+Q7. What is SaaS?
+Ans. Ready-to-use software delivered over the internet.
+
+Q8. What is BigQuery?
+Ans. Google's serverless cloud data warehouse.
+
+Q9. What is Amazon S3?
+Ans. AWS object storage service.
+
+Q10. What is Azure Data Factory?
+Ans. A cloud service for data integration and pipelines.
+
+Q11. What is Data Integration?
+Ans. Combining data from multiple sources into a unified view.
+
+Q12. What is ETL?
+Ans. Extract, Transform and Load.
+
+Q13. What is ELT?
+Ans. Extract, Load and Transform.
+
+Q14. What is a Data Pipeline?
+Ans. A sequence of processes that moves and transforms data.
+
+Q15. What is Data Lake?
+Ans. A repository for storing large amounts of raw data.
+
+Q16. What is Indexing?
+Ans. A technique used to improve data retrieval performance.
+
+Q17. What is Partitioning?
+Ans. Dividing large tables into smaller manageable sections.
+
+Q18. Difference between Indexing and Partitioning?
+Ans. Indexing improves record lookup, while Partitioning
+divides table data into smaller sections.
+
+Q19. What is Power BI Copilot?
+Ans. An AI capability that helps users create reports
+and understand data using natural language.
+
+Q20. What is Scikit-learn?
+Ans. A Python library used to develop Machine Learning models.
+
+
+==================================================
+12. QUICK REVISION
+==================================================
+
+Cloud Computing:
+Computing services delivered over the internet.
+
+IaaS:
+Infrastructure as a Service.
+
+PaaS:
+Platform as a Service.
+
+SaaS:
+Software as a Service.
+
+AWS:
+Amazon cloud platform.
+
+Azure:
+Microsoft cloud platform.
+
+GCP:
+Google cloud platform.
+
+EC2:
+Virtual computing instances in AWS.
+
+S3:
+AWS object storage.
+
+Redshift:
+AWS data warehouse.
+
+Azure Blob:
+Object storage in Azure.
+
+Azure Data Factory:
+Data integration and pipeline service.
+
+BigQuery:
+Google cloud data warehouse.
+
+Cloud Storage:
+Google object storage.
+
+ETL:
+Extract, Transform, Load.
+
+ELT:
+Extract, Load, Transform.
+
+Batch Processing:
+Processes data at intervals.
+
+Stream Processing:
+Processes incoming data continuously.
+
+Data Lake:
+Stores raw data.
+
+Data Warehouse:
+Stores organized analytical data.
+
+Indexing:
+Improves data lookup.
+
+Partitioning:
+Divides large tables.
+
+Feature Engineering:
+Creates or transforms useful features.
+
+Scikit-learn:
+Machine Learning library.
+
+==================================================
+END OF PHASE 8
+==================================================
