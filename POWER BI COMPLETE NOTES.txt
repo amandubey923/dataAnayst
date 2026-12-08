@@ -1,0 +1,784 @@
+==================================================
+PHASE 5: POWER BI
+==================================================
+
+1. INTRODUCTION TO POWER BI – QUICK REVISION
+--------------------------------------------------
+
+Q1. What is Power BI?
+
+Ans. Power BI is a Business Intelligence tool developed by
+Microsoft. It is used to connect, transform, analyze and
+visualize data through interactive reports and dashboards.
+
+Important Components:
+1. Power BI Desktop – Create reports and data models.
+2. Power BI Service – Publish and share reports.
+3. Power BI Mobile – Access reports on mobile devices.
+4. Power Query – Clean and transform data.
+5. Gateway – Connect local data sources with cloud services.
+
+Q2. What are the uses of Power BI?
+
+Ans.
+- Business performance analysis.
+- Sales and revenue reporting.
+- Data visualization.
+- Monitoring business KPIs.
+- Identifying trends and patterns.
+
+
+==================================================
+2. DATA SOURCES & CONNECTION MODES – REVISION
+==================================================
+
+Important Data Sources:
+1. Excel
+2. CSV
+3. SQL Server
+4. MySQL
+5. PostgreSQL
+6. Web APIs
+7. Cloud Databases
+
+CONNECTION MODES:
+
+1. Import Mode:
+Copies data into Power BI's model.
+Data needs refreshing to reflect source changes.
+
+2. DirectQuery Mode:
+Keeps data in the original source and sends queries
+to the source when users interact with reports.
+
+3. Live Connection:
+Connects to an existing semantic model or Analysis
+Services model.
+
+Q. Difference between Import and DirectQuery?
+
+Ans. Import stores data in the Power BI model, whereas
+DirectQuery retrieves data from the original source
+when queries are executed.
+
+
+==================================================
+3. DATA MODELLING
+==================================================
+
+Q1. What is Data Modelling?
+
+Ans. Data Modelling is the process of organizing data
+into related tables to create meaningful relationships.
+It improves data analysis and report performance.
+
+IMPORTANT COMPONENTS:
+
+1. Tables:
+Store data in rows and columns.
+
+2. Relationships:
+Connect two or more tables using common columns.
+
+3. Keys:
+Identify records and establish relationships.
+
+4. Cardinality:
+Defines how records in one table relate to another.
+
+--------------------------------------------------
+3.1 RELATIONSHIPS
+--------------------------------------------------
+
+Definition:
+Relationships connect tables through common columns
+to enable combined data analysis.
+
+TYPES OF RELATIONSHIPS:
+
+1. One-to-One (1:1):
+One record in the first table relates to one record
+in the second table.
+
+2. One-to-Many (1:*):
+One record in the first table relates to multiple
+records in the second table.
+
+3. Many-to-Many (*:*):
+Multiple records in one table relate to multiple
+records in another table.
+
+Example:
+One Customer can place multiple Orders.
+Therefore, Customer to Orders is One-to-Many.
+
+--------------------------------------------------
+3.2 CROSS FILTER DIRECTION
+--------------------------------------------------
+
+Definition:
+Cross Filter Direction determines how filters
+propagate between related tables.
+
+Types:
+
+1. Single Direction:
+Filters flow in one direction.
+
+2. Both Direction:
+Filters flow in both directions.
+
+Q. What is Cardinality?
+
+Ans. Cardinality defines the relationship between
+records in two tables, such as One-to-One or One-to-Many.
+
+Q. What is a One-to-Many Relationship?
+
+Ans. One record in a table can be associated with
+multiple records in another table.
+
+--------------------------------------------------
+3.3 STAR SCHEMA
+--------------------------------------------------
+
+Definition:
+Star Schema is a data warehouse model in which
+a central Fact Table connects directly to multiple
+Dimension Tables.
+
+Features:
+- Central Fact Table.
+- Multiple Dimension Tables.
+- Simple table relationships.
+- Commonly used in analytical reporting.
+
+Example:
+FactSales connected with:
+Customer, Product, Date and Location tables.
+
+--------------------------------------------------
+3.4 SNOWFLAKE SCHEMA
+--------------------------------------------------
+
+Definition:
+Snowflake Schema is a data model in which dimension
+tables are further divided into normalized related tables.
+
+Features:
+- Normalized dimension tables.
+- Multiple related tables.
+- Reduces repeated descriptive data.
+- More complex relationships.
+
+Q. Difference between Star and Snowflake Schema?
+
+Ans. Star Schema has directly connected, generally
+denormalized dimensions, whereas Snowflake Schema
+uses normalized dimension structures.
+
+--------------------------------------------------
+3.5 FACT TABLE VS DIMENSION TABLE
+--------------------------------------------------
+
+FACT TABLE:
+
+Definition:
+A Fact Table stores measurable business data and
+foreign keys referencing dimension tables.
+
+Examples:
+Sales Amount, Quantity, Profit, Order Count.
+
+DIMENSION TABLE:
+
+Definition:
+A Dimension Table stores descriptive information
+used to analyze facts.
+
+Examples:
+Customer Name, Product Name, Date, Location.
+
+Q. Difference between Fact and Dimension Table?
+
+Ans. Fact Tables store measurable business events,
+whereas Dimension Tables store descriptive information.
+
+
+==================================================
+4. DAX – DATA ANALYSIS EXPRESSIONS
+==================================================
+
+Q1. What is DAX?
+
+Ans. DAX stands for Data Analysis Expressions.
+It is a formula language used in Power BI for calculations,
+measures and calculated columns.
+
+IMPORTANT FEATURES:
+- Performs calculations on data.
+- Supports aggregation.
+- Supports filter-based calculations.
+- Works with related tables.
+
+--------------------------------------------------
+4.1 IMPORTANT DAX FUNCTIONS
+--------------------------------------------------
+
+1. SUM():
+Calculates the total of a numeric column.
+
+Example:
+Total Sales = SUM(Sales[Amount])
+
+2. AVERAGE():
+Calculates the average of numeric values.
+
+Example:
+Average Sales = AVERAGE(Sales[Amount])
+
+3. COUNT():
+Counts non-blank values in a column.
+
+Example:
+Total Values = COUNT(Sales[Amount])
+
+4. COUNTROWS():
+Counts the number of rows in a table.
+
+Example:
+Total Orders = COUNTROWS(Sales)
+
+5. DISTINCTCOUNT():
+Counts unique values in a column.
+
+Example:
+Unique Customers = DISTINCTCOUNT(Sales[CustomerID])
+
+6. MIN():
+Returns the minimum value.
+
+Example:
+Minimum Price = MIN(Sales[Price])
+
+7. MAX():
+Returns the maximum value.
+
+Example:
+Maximum Price = MAX(Sales[Price])
+
+8. IF():
+Checks a condition and returns different results.
+
+Example:
+Status = IF(Sales[Amount] > 1000, "High", "Low")
+
+9. DIVIDE():
+Performs division safely with an optional alternate result.
+
+Example:
+Profit Margin =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+10. CALCULATE():
+Evaluates an expression after modifying its filter context.
+
+Example:
+Delhi Sales =
+CALCULATE(
+    SUM(Sales[Amount]),
+    Sales[City] = "Delhi"
+)
+
+11. FILTER():
+Returns a filtered table based on a condition.
+
+Example:
+FILTER(Sales, Sales[Amount] > 1000)
+
+12. SUMX():
+Evaluates an expression for each row and then sums the results.
+
+Example:
+Total Revenue =
+SUMX(Sales, Sales[Quantity] * Sales[Price])
+
+--------------------------------------------------
+4.2 MEASURE
+--------------------------------------------------
+
+Definition:
+A Measure is a dynamic calculation evaluated according
+to the current filter context of a report.
+
+Example:
+Total Sales = SUM(Sales[Amount])
+
+Features:
+- Calculated when required.
+- Responds to slicers and filters.
+- Does not store a calculated result for every row.
+
+--------------------------------------------------
+4.3 CALCULATED COLUMN
+--------------------------------------------------
+
+Definition:
+A Calculated Column creates a new column using a DAX
+expression for each row of a table.
+
+Example:
+Total = Sales[Quantity] * Sales[Price]
+
+Features:
+- Calculated row by row.
+- Stored in the model.
+- Uses model storage.
+
+--------------------------------------------------
+4.4 MEASURE VS CALCULATED COLUMN
+--------------------------------------------------
+
+Measure:
+- Evaluated based on filter context.
+- Usually used for aggregated calculations.
+- Not stored as a value for every row.
+
+Calculated Column:
+- Calculated for each row.
+- Stored in the data model.
+- Useful for grouping and filtering.
+
+Q. What is Filter Context?
+
+Ans. Filter Context is the set of filters that determines
+which rows are considered during a DAX calculation.
+
+Q. What is Row Context?
+
+Ans. Row Context refers to the current row being evaluated
+during a DAX calculation.
+
+Q. Difference between SUM and SUMX?
+
+Ans. SUM adds values from one column, whereas SUMX
+evaluates an expression row by row and then sums the results.
+
+
+==================================================
+5. DATA VISUALIZATION
+==================================================
+
+Q1. What is Data Visualization?
+
+Ans. Data Visualization is the representation of data
+through charts, graphs and visual elements.
+It helps identify patterns, trends and relationships.
+
+IMPORTANT VISUALS:
+
+1. Bar Chart:
+Used to compare different categories.
+
+2. Column Chart:
+Used to compare values across categories.
+
+3. Line Chart:
+Used to show trends over time.
+
+4. Pie Chart:
+Used to display proportions of a whole.
+
+5. Donut Chart:
+Displays proportions using a ring-shaped chart.
+
+6. Histogram:
+Used to show the distribution of numerical data.
+
+7. Scatter Plot:
+Used to identify relationships between two numerical variables.
+
+8. Table:
+Displays data in rows and columns.
+
+9. Matrix:
+Displays summarized data in a grouped row-column format.
+
+10. Card:
+Displays a single important value or KPI.
+
+11. Gauge:
+Shows progress toward a target.
+
+12. Map:
+Displays geographical data.
+
+Q2. Which chart is best for showing sales trends?
+
+Ans. A Line Chart is commonly used to display sales
+trends over time.
+
+Q3. Which chart is used to compare categories?
+
+Ans. Bar Charts and Column Charts are used to compare
+values across different categories.
+
+
+==================================================
+6. FILTERS AND SLICERS
+==================================================
+
+Q1. What is a Filter?
+
+Ans. A Filter restricts the data displayed in a visual
+or report based on specified conditions.
+
+TYPES OF FILTERS:
+
+1. Visual-Level Filter:
+Applies to a specific visual.
+
+2. Page-Level Filter:
+Applies to all visuals on a report page.
+
+3. Report-Level Filter:
+Applies across all pages of a report.
+
+4. Drillthrough Filter:
+Passes selected contextual information to another
+report page for detailed analysis.
+
+--------------------------------------------------
+6.1 SLICER
+--------------------------------------------------
+
+Definition:
+A Slicer is an interactive visual used to filter
+report data through selectable values.
+
+Example:
+A user selects the year 2026 to display only
+the sales data for that year.
+
+Common Slicer Types:
+- List Slicer.
+- Dropdown Slicer.
+- Date Range Slicer.
+- Numeric Range Slicer.
+
+Q. Difference between Filter and Slicer?
+
+Ans. Filters restrict data through the filter pane,
+whereas Slicers provide interactive filtering directly
+on the report canvas.
+
+
+==================================================
+7. REPORTS AND DASHBOARDS
+==================================================
+
+Q1. What is a Power BI Report?
+
+Ans. A Report is a multi-page interactive collection
+of visuals created from a semantic model.
+It helps users analyze detailed business information.
+
+Q2. What is a Dashboard?
+
+Ans. A Dashboard is a single-page visual collection
+of important tiles and KPIs in Power BI Service.
+It provides a quick summary of business performance.
+
+--------------------------------------------------
+REPORT VS DASHBOARD
+--------------------------------------------------
+
+REPORT:
+- Can contain multiple pages.
+- Supports detailed data analysis.
+- Offers interactive visuals and filtering.
+- Can be created using Power BI Desktop.
+
+DASHBOARD:
+- Single-page canvas.
+- Provides a summarized business view.
+- Created and managed in Power BI Service.
+- Can contain tiles from multiple reports.
+
+Q. Difference between Report and Dashboard?
+
+Ans. A Report provides detailed, interactive analysis
+across pages, whereas a Dashboard provides a summarized
+view of important business metrics on one page.
+
+
+==================================================
+8. POWER BI SERVICE
+==================================================
+
+Q1. What is Power BI Service?
+
+Ans. Power BI Service is a cloud-based platform
+used to publish, share, manage and collaborate on reports.
+
+IMPORTANT FEATURES:
+
+1. Publishing:
+Uploading reports from Power BI Desktop to the Service.
+
+2. Workspace:
+A collaborative environment for organizing reports,
+semantic models and other Power BI content.
+
+3. Sharing:
+Allows authorized users to access reports.
+
+4. Apps:
+Packages Power BI content for distribution to users.
+
+5. Data Refresh:
+Updates imported data from its source.
+
+--------------------------------------------------
+8.1 WORKSPACE
+--------------------------------------------------
+
+Definition:
+A Workspace is a collaborative area where users
+create, manage and share Power BI content.
+
+Common Workspace Roles:
+
+1. Admin – Manages workspace settings and access.
+2. Member – Can manage and publish workspace content.
+3. Contributor – Can create and edit content.
+4. Viewer – Can view workspace content.
+
+Q. What is Publishing?
+
+Ans. Publishing transfers a report from Power BI Desktop
+to the Power BI Service for online access and sharing.
+
+Q. What is a Semantic Model?
+
+Ans. A Semantic Model organizes tables, relationships,
+measures and business definitions for reporting and analysis.
+
+
+==================================================
+9. DATA REFRESH AND GATEWAY
+==================================================
+
+Q1. What is Data Refresh?
+
+Ans. Data Refresh updates imported data in a Power BI
+semantic model from its original source.
+
+TYPES:
+
+1. Manual Refresh:
+Refresh initiated by the user.
+
+2. Scheduled Refresh:
+Refresh configured to run automatically at specified times.
+
+3. Incremental Refresh:
+Refreshes only new or changed data partitions within
+the configured refresh policy.
+
+--------------------------------------------------
+9.1 DATA GATEWAY
+--------------------------------------------------
+
+Definition:
+On-premises Data Gateway acts as a secure bridge between
+local data sources and Power BI cloud services.
+
+USES:
+- Connects local databases to Power BI Service.
+- Supports scheduled refresh for imported data.
+- Supports DirectQuery access to compatible local sources.
+
+TYPES:
+
+1. Standard Gateway:
+Suitable for shared and organizational environments.
+
+2. Personal Mode Gateway:
+Designed for individual use and supported refresh scenarios.
+
+Q. Why is Gateway required?
+
+Ans. Gateway allows Power BI Service to access supported
+data sources located within an organization's local network.
+
+Q. What is Scheduled Refresh?
+
+Ans. Scheduled Refresh automatically updates imported
+data according to a configured timetable.
+
+
+==================================================
+10. POWER BI COPILOT
+==================================================
+
+Q1. What is Power BI Copilot?
+
+Ans. Power BI Copilot is an AI-powered capability that
+helps users interact with data and create or improve reports
+using natural-language prompts.
+
+IMPORTANT USES:
+
+1. Report Creation:
+Helps generate report pages using natural-language prompts.
+
+2. Data Questions:
+Allows users to ask questions about report data.
+
+3. Report Summaries:
+Generates natural-language summaries of reports.
+
+4. Visualization:
+Helps create relevant visuals based on user requests.
+
+5. DAX Assistance:
+Can assist with DAX-related tasks.
+
+EXAMPLE:
+
+Prompt:
+"Show total sales by region for the current year."
+
+Copilot can help generate a suitable report visual
+or answer using the available semantic model.
+
+Q2. What is Natural Language Query?
+
+Ans. It allows users to interact with data using normal
+human language instead of writing SQL or DAX manually.
+
+Q3. What is the benefit of Copilot in Power BI?
+
+Ans. It reduces manual report-building effort and helps
+users explore data and understand business insights.
+
+IMPORTANT:
+Copilot availability depends on supported organizational
+capacity, administrator settings and other prerequisites.
+A Power BI Pro or PPU license alone does not guarantee access.
+
+
+==================================================
+11. IMPORTANT POWER BI INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is Power BI?
+Ans. A Microsoft Business Intelligence tool used for data
+analysis, visualization and reporting.
+
+Q2. What is Power Query?
+Ans. A data preparation tool used to extract, clean and
+transform data before loading it.
+
+Q3. What is DAX?
+Ans. A formula language used for calculations in Power BI.
+
+Q4. What is Data Modelling?
+Ans. Organizing tables and defining relationships to
+support meaningful data analysis.
+
+Q5. What is Cardinality?
+Ans. It defines how records in two related tables are connected.
+
+Q6. What is Star Schema?
+Ans. A model with a central fact table connected
+to multiple dimension tables.
+
+Q7. What is a Fact Table?
+Ans. A table that stores measurable business events and values.
+
+Q8. What is a Dimension Table?
+Ans. A table that stores descriptive business information.
+
+Q9. Difference between Measure and Calculated Column?
+Ans. Measures are dynamically evaluated based on filter context,
+whereas calculated columns are evaluated row by row and stored.
+
+Q10. What is a Slicer?
+Ans. An interactive visual used to filter report data.
+
+Q11. Difference between Report and Dashboard?
+Ans. A Report supports detailed multi-page analysis,
+whereas a Dashboard provides a single-page summary.
+
+Q12. What is a Gateway?
+Ans. A secure bridge between on-premises data sources
+and Power BI cloud services.
+
+Q13. What is a Workspace?
+Ans. A collaborative environment for organizing Power BI content.
+
+Q14. What is Data Refresh?
+Ans. It updates imported data from its original source.
+
+Q15. What is Power BI Copilot?
+Ans. An AI capability that helps create reports,
+summarize data and answer natural-language questions.
+
+
+==================================================
+12. QUICK REVISION – MUST REMEMBER
+==================================================
+
+Power BI:
+Business Intelligence and visualization tool.
+
+Power Query:
+Data cleaning and transformation.
+
+DAX:
+Calculation and analysis language.
+
+Data Modelling:
+Organizing tables and relationships.
+
+Cardinality:
+Relationship between records in tables.
+
+Fact Table:
+Stores measurable business data.
+
+Dimension Table:
+Stores descriptive information.
+
+Star Schema:
+Central fact table with directly connected dimensions.
+
+Snowflake Schema:
+Normalized dimension tables.
+
+Measure:
+Dynamic calculation based on filter context.
+
+Calculated Column:
+Row-by-row calculated and stored column.
+
+Slicer:
+Interactive report filter.
+
+Report:
+Multi-page interactive analysis.
+
+Dashboard:
+Single-page summary in Power BI Service.
+
+Gateway:
+Connects local data sources with cloud services.
+
+Copilot:
+AI assistance for reports and data questions.
+
+==================================================
+END OF PHASE 5 – POWER BI
+==================================================
