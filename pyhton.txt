@@ -1,0 +1,644 @@
+========================================
+7. LISTS, TUPLES, SETS & DICTIONARIES
+========================================
+
+A. LIST
+
+Definition:
+A List is an ordered and mutable collection used to store multiple elements.
+It allows duplicate values and supports different data types.
+
+Example:
+numbers = [10, 20, 30, 20]
+
+Important Methods:
+append()  – Adds an element.
+insert()  – Inserts at a specific position.
+remove()  – Removes a specified element.
+pop()     – Removes an element by index.
+sort()    – Sorts the list.
+reverse() – Reverses the list.
+
+B. TUPLE
+
+Definition:
+A Tuple is an ordered and immutable collection of elements.
+It allows duplicate values but cannot be modified after creation.
+
+Example:
+data = (10, 20, 30, 20)
+
+Methods:
+count() – Counts occurrences.
+index() – Returns the position of an element.
+
+C. SET
+
+Definition:
+A Set is an unordered collection of unique elements.
+It automatically removes duplicate values.
+
+Example:
+numbers = {10, 20, 30, 20}
+Output: {10, 20, 30}
+
+Important Methods:
+add()        – Adds an element.
+remove()     – Removes an element.
+discard()    – Removes an element if present.
+union()      – Combines two sets.
+intersection() – Returns common elements.
+difference() – Returns elements present only in one set.
+
+D. DICTIONARY
+
+Definition:
+A Dictionary stores data in key-value pairs.
+It is mutable, and keys must be unique and hashable.
+
+Example:
+student = {
+    "name": "Aman",
+    "age": 21,
+    "marks": 85
+}
+
+Important Methods:
+keys()   – Returns all keys.
+values() – Returns all values.
+items()  – Returns key-value pairs.
+get()    – Retrieves a value.
+update() – Updates dictionary values.
+pop()    – Removes a key.
+
+IMPORTANT DIFFERENCES:
+
+List  – Ordered, Mutable, Allows duplicates.
+Tuple – Ordered, Immutable, Allows duplicates.
+Set   – Unordered, Mutable, Unique elements.
+Dict  – Key-value pairs, Mutable, Unique keys.
+
+Q1. Difference between List and Tuple?
+Ans. List is mutable, whereas Tuple is immutable.
+
+Q2. Why is Set used?
+Ans. Set is used to store unique elements and perform set operations.
+
+Q3. Can a Dictionary have duplicate keys?
+Ans. No, duplicate keys are not allowed. A repeated key overwrites its previous value.
+
+Q4. Which data structure stores key-value pairs?
+Ans. Dictionary stores data in key-value pairs.
+
+
+========================================
+8. SLICING & LIST COMPREHENSION
+========================================
+
+A. SLICING
+
+Definition:
+Slicing is used to extract a portion of a sequence such as a string, list or tuple.
+It uses start, stop and step values.
+
+Syntax:
+sequence[start:stop:step]
+
+Example:
+numbers = [10, 20, 30, 40, 50]
+
+print(numbers[1:4])
+Output: [20, 30, 40]
+
+Important Examples:
+
+numbers[:3]   – First three elements.
+numbers[2:]   – From index 2 to end.
+numbers[::-1] – Reverse sequence.
+numbers[::2]  – Every second element.
+numbers[-1]   – Last element.
+
+B. LIST COMPREHENSION
+
+Definition:
+List Comprehension provides a concise way to create a new list from an iterable.
+It can include conditions and expressions.
+
+Syntax:
+[expression for item in iterable if condition]
+
+Example:
+squares = [x*x for x in range(1, 6)]
+
+Output:
+[1, 4, 9, 16, 25]
+
+Example with Condition:
+even = [x for x in range(10) if x % 2 == 0]
+
+Output:
+[0, 2, 4, 6, 8]
+
+Q1. What is Slicing?
+Ans. Slicing extracts a specific portion of a sequence using start, stop and step.
+
+Q2. What does [::-1] do?
+Ans. It reverses a sequence using a negative step.
+
+Q3. What is List Comprehension?
+Ans. It is a concise way to create lists using expressions and loops.
+
+Q4. Difference between append() and extend()?
+Ans. append() adds one object, whereas extend() adds elements from an iterable.
+
+
+========================================
+9. FUNCTIONS, LAMBDA & RECURSION
+========================================
+
+A. FUNCTIONS
+
+Definition:
+A Function is a reusable block of code designed to perform a specific task.
+It improves code reusability, readability and modularity.
+
+Syntax:
+def function_name():
+    statements
+
+Example:
+def add(a, b):
+    return a + b
+
+print(add(10, 20))
+
+Types of Arguments:
+1. Positional Arguments
+2. Keyword Arguments
+3. Default Arguments
+4. Variable-Length Arguments (*args, **kwargs)
+
+B. LAMBDA FUNCTION
+
+Definition:
+A Lambda Function is an anonymous function defined using the lambda keyword.
+It can contain only one expression.
+
+Example:
+square = lambda x: x*x
+print(square(5))
+
+Output: 25
+
+C. RECURSION
+
+Definition:
+Recursion is a programming technique in which a function calls itself.
+A base condition is necessary to stop recursive calls.
+
+Example:
+def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n-1)
+
+print(factorial(5))
+
+Output: 120
+
+Q1. What is a Function?
+Ans. A function is a reusable block of code that performs a specific task.
+
+Q2. What is Lambda?
+Ans. Lambda is an anonymous function written using the lambda keyword.
+
+Q3. What is Recursion?
+Ans. Recursion occurs when a function calls itself to solve a problem.
+
+Q4. What is a Base Condition?
+Ans. A base condition stops recursion and prevents infinite function calls.
+
+Q5. Difference between return and print?
+Ans. return sends a value back to the caller, whereas print() displays output.
+
+
+========================================
+10. EXCEPTION HANDLING
+========================================
+
+Definition:
+Exception Handling is used to handle runtime errors without abruptly terminating a program.
+Python provides try, except, else and finally blocks.
+
+Important Keywords:
+
+1. try – Contains code that may generate an exception.
+2. except – Handles the exception.
+3. else – Executes when no exception occurs.
+4. finally – Executes whether an exception occurs or not.
+5. raise – Manually generates an exception.
+
+Example:
+
+try:
+    a = 10
+    b = 0
+    print(a / b)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+finally:
+    print("Program completed")
+
+Common Exceptions:
+
+ValueError – Invalid value.
+TypeError – Invalid operation between types.
+IndexError – Invalid sequence index.
+KeyError – Dictionary key not found.
+ZeroDivisionError – Division by zero.
+FileNotFoundError – File does not exist.
+
+Q1. What is Exception Handling?
+Ans. It handles runtime errors and allows a program to continue or terminate gracefully.
+
+Q2. Difference between Error and Exception?
+Ans. An error is a broader problem in a program, while an exception is a runtime event that can often be handled.
+
+Q3. What is finally?
+Ans. finally executes whether an exception occurs or not.
+
+Q4. What is raise?
+Ans. raise is used to explicitly generate an exception.
+
+
+========================================
+11. FILE HANDLING
+========================================
+
+Definition:
+File Handling allows Python programs to create, read, write and modify files.
+It helps store data permanently for future use.
+
+Important File Modes:
+
+r  – Read an existing file.
+w  – Write and overwrite a file.
+a  – Append data to a file.
+x  – Create a new file.
+r+ – Read and write.
+b  – Binary mode.
+
+Important Methods:
+
+open()   – Opens a file.
+read()   – Reads file content.
+readline() – Reads one line.
+write()  – Writes content.
+close()  – Closes a file.
+
+Example:
+
+with open("data.txt", "w") as file:
+    file.write("Hello Aman")
+
+Reading Example:
+
+with open("data.txt", "r") as file:
+    print(file.read())
+
+Important Point:
+The with statement automatically closes the file after execution.
+
+Q1. What is File Handling?
+Ans. File Handling is used to read, write and manage files through Python.
+
+Q2. Difference between w and a mode?
+Ans. w overwrites existing content, whereas a adds content at the end.
+
+Q3. Why use with open()?
+Ans. It automatically manages file closing, even when an exception occurs.
+
+Q4. What is FileNotFoundError?
+Ans. It occurs when Python tries to open a file that does not exist.
+
+
+========================================
+12. OOP CONCEPTS
+========================================
+
+Definition:
+Object-Oriented Programming (OOP) is a programming approach based on classes and objects.
+It improves code reusability, modularity and maintainability.
+
+IMPORTANT CONCEPTS:
+
+1. CLASS
+A Class is a blueprint used to create objects.
+
+2. OBJECT
+An Object is an instance of a class containing data and behavior.
+
+3. ENCAPSULATION
+Encapsulation combines data and methods inside a class.
+It controls access to data using access conventions and properties.
+
+4. INHERITANCE
+Inheritance allows one class to reuse properties and methods of another class.
+
+5. POLYMORPHISM
+Polymorphism allows the same interface or method name to behave differently in different contexts.
+
+6. ABSTRACTION
+Abstraction hides implementation details and exposes essential functionality.
+
+Example:
+
+class Animal:
+    def sound(self):
+        print("Animal makes sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+obj = Dog()
+obj.sound()
+
+Output:
+Dog barks
+
+Important Keywords:
+
+self – Refers to the current object.
+__init__() – Initializes an object's attributes.
+super() – Accesses parent class methods.
+class – Defines a class.
+
+Q1. What is OOP?
+Ans. OOP is a programming approach based on classes and objects.
+
+Q2. What is Inheritance?
+Ans. It allows one class to acquire properties and methods from another class.
+
+Q3. What is Polymorphism?
+Ans. It allows the same interface to represent different behaviors.
+
+Q4. What is Encapsulation?
+Ans. It combines data and methods within a class and controls access to data.
+
+Q5. What is Abstraction?
+Ans. It hides implementation details and exposes essential features.
+
+Q6. What is the use of self?
+Ans. self refers to the current instance of a class.
+
+Q7. What is __init__()?
+Ans. It is an initializer method called when an object is created.
+
+
+========================================
+13. MODULES & PACKAGES
+========================================
+
+A. MODULE
+
+Definition:
+A Module is a Python file containing functions, classes and variables.
+It helps organize and reuse code across different programs.
+
+Example:
+import math
+
+print(math.sqrt(25))
+
+Output: 5.0
+
+Types:
+1. Built-in Modules – math, os, random.
+2. User-defined Modules – Modules created by programmers.
+3. Third-party Modules – numpy, pandas, requests.
+
+B. PACKAGE
+
+Definition:
+A Package is a way to organize related Python modules into a directory.
+It helps structure large applications and improves code reusability.
+
+Example:
+import numpy as np
+
+Important Terms:
+
+import – Imports a module.
+from – Imports specific members.
+as – Provides an alias.
+pip – Installs Python packages.
+
+Q1. What is a Module?
+Ans. A module is a Python file containing reusable code.
+
+Q2. What is a Package?
+Ans. A package organizes related modules into a directory structure.
+
+Q3. Difference between Module and Package?
+Ans. A module is generally a Python file, whereas a package organizes multiple modules.
+
+Q4. What is pip?
+Ans. pip is Python's package installer used to install and manage packages.
+
+
+========================================
+14. ITERATORS & GENERATORS
+========================================
+
+A. ITERATORS
+
+Definition:
+An Iterator is an object used to access elements of an iterable one at a time.
+It uses __iter__() and __next__() methods.
+
+Example:
+
+numbers = iter([10, 20, 30])
+
+print(next(numbers))
+print(next(numbers))
+
+Output:
+10
+20
+
+Important Point:
+StopIteration is raised when no more elements are available.
+
+B. GENERATORS
+
+Definition:
+A Generator is a special type of iterator that produces values one at a time.
+It uses yield instead of return and preserves its execution state between values.
+
+Example:
+
+def count():
+    yield 1
+    yield 2
+    yield 3
+
+for x in count():
+    print(x)
+
+Output:
+1
+2
+3
+
+Advantages:
+- Memory efficient.
+- Generates values on demand.
+- Useful for large datasets.
+
+Q1. What is an Iterator?
+Ans. An Iterator returns elements one at a time using next().
+
+Q2. What is a Generator?
+Ans. A Generator is a function that produces values one at a time using yield.
+
+Q3. Difference between return and yield?
+Ans. return ends a function and sends back a value, whereas yield produces a value and pauses execution.
+
+Q4. What is StopIteration?
+Ans. It indicates that an iterator has no more elements to return.
+
+
+========================================
+15. IMPORTANT PYTHON CODING QUESTIONS
+========================================
+
+Q1. Reverse a String
+
+def reverse_string(s):
+    return s[::-1]
+
+print(reverse_string("python"))
+
+Output: nohtyp
+
+
+Q2. Check Palindrome
+
+def is_palindrome(s):
+    return s == s[::-1]
+
+print(is_palindrome("madam"))
+
+Output: True
+
+
+Q3. Find Factorial
+
+def factorial(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+print(factorial(5))
+
+Output: 120
+
+
+Q4. Check Prime Number
+
+def is_prime(n):
+    if n < 2:
+        return False
+
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+
+    return True
+
+print(is_prime(7))
+
+Output: True
+
+
+Q5. Find Second Largest Element
+
+def second_largest(arr):
+    unique = sorted(set(arr))
+    if len(unique) < 2:
+        return None
+    return unique[-2]
+
+print(second_largest([10, 20, 30, 40]))
+
+Output: 30
+
+
+Q6. Count Frequency of Elements
+
+def frequency(arr):
+    result = {}
+
+    for x in arr:
+        result[x] = result.get(x, 0) + 1
+
+    return result
+
+print(frequency([1, 2, 2, 3, 3, 3]))
+
+Output: {1: 1, 2: 2, 3: 3}
+
+
+Q7. Remove Duplicates from List
+
+def remove_duplicates(arr):
+    return list(dict.fromkeys(arr))
+
+print(remove_duplicates([1, 2, 2, 3, 1]))
+
+Output: [1, 2, 3]
+
+
+Q8. Find Largest Element
+
+def largest(arr):
+    return max(arr)
+
+print(largest([10, 50, 20, 40]))
+
+Output: 50
+
+
+Q9. Find Sum of Digits
+
+def digit_sum(n):
+    total = 0
+
+    while n > 0:
+        total += n % 10
+        n //= 10
+
+    return total
+
+print(digit_sum(1234))
+
+Output: 10
+
+
+Q10. Fibonacci Series
+
+def fibonacci(n):
+    a, b = 0, 1
+
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+
+fibonacci(6)
+
+Output: 0 1 1 2 3 5
