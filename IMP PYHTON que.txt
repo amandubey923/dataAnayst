@@ -1,0 +1,1692 @@
+============================================================
+PHASE 10 – PYTHON IMPORTANT QUESTIONS (50 TOTAL)
+10 THEORY + 40 LEETCODE-STYLE CODING QUESTIONS
+============================================================
+
+PART A – PYTHON THEORY (1–10)
+============================================================
+
+Q1. Difference between Mutable and Immutable Data Types?
+
+Ans:
+Mutable objects can be modified after creation.
+Immutable objects cannot be modified after creation.
+
+Mutable: List, Dictionary, Set
+Immutable: String, Tuple, Integer, Float
+
+
+Q2. Difference between List and Tuple?
+
+Ans:
+List is mutable and uses square brackets [].
+Tuple is immutable and uses parentheses ().
+
+Example:
+a = [1, 2, 3]
+b = (1, 2, 3)
+
+
+Q3. What is Dictionary and Set?
+
+Ans:
+Dictionary stores data in key-value pairs with unique keys.
+Set stores unique elements without maintaining positional order.
+
+Example:
+d = {"name": "Aman", "age": 21}
+s = {1, 2, 3, 3}
+
+Output:
+{1, 2, 3}
+
+
+Q4. What is Shallow Copy vs Deep Copy?
+
+Ans:
+Shallow Copy creates a new outer object but shares references
+to nested objects.
+Deep Copy recursively creates copies of nested objects.
+
+Example:
+import copy
+
+a = [[1, 2], [3, 4]]
+
+b = copy.copy(a)
+c = copy.deepcopy(a)
+
+
+Q5. What is Lambda Function?
+
+Ans:
+Lambda is an anonymous function defined using the lambda keyword.
+It can contain a single expression.
+
+Example:
+square = lambda x: x*x
+print(square(5))
+
+Output: 25
+
+
+Q6. Difference between map(), filter() and reduce()?
+
+Ans:
+map() transforms each element.
+filter() selects elements satisfying a condition.
+reduce() combines elements into a single result.
+
+Example:
+from functools import reduce
+
+nums = [1, 2, 3, 4]
+
+print(list(map(lambda x: x*2, nums)))
+print(list(filter(lambda x: x%2 == 0, nums)))
+print(reduce(lambda a,b: a+b, nums))
+
+Output:
+[2, 4, 6, 8]
+[2, 4]
+10
+
+
+Q7. What is Iterator vs Generator?
+
+Ans:
+Iterator accesses elements one at a time using next().
+Generator produces values using yield and maintains its state.
+
+Example:
+def numbers():
+    yield 1
+    yield 2
+
+for x in numbers():
+    print(x)
+
+
+Q8. What is List Comprehension?
+
+Ans:
+List Comprehension creates a list using a concise expression.
+It can include loops and conditional filters.
+
+Example:
+squares = [x*x for x in range(1, 6)]
+
+Output:
+[1, 4, 9, 16, 25]
+
+
+Q9. What is Exception Handling?
+
+Ans:
+Exception Handling manages runtime errors using try and except.
+finally executes whether an exception occurs or not.
+
+Example:
+try:
+    print(10/0)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+finally:
+    print("Completed")
+
+
+Q10. What is Time Complexity?
+
+Ans:
+Time Complexity describes how an algorithm's running time
+changes as the input size increases.
+
+Common Complexities:
+O(1)       – Constant
+O(log n)   – Logarithmic
+O(n)       – Linear
+O(n log n) – Linearithmic
+O(n²)      – Quadratic
+
+Important:
+List search = O(n)
+Dictionary lookup = O(1) average
+Binary Search = O(log n)
+Sorting = O(n log n) commonly
+
+
+============================================================
+PART B – PYTHON CODING QUESTIONS (11–50)
+============================================================
+
+ARRAYS AND HASHING
+============================================================
+
+Q11. TWO SUM
+
+Question:
+Given an array and a target, return the indices of two
+numbers whose sum equals the target.
+
+Approach:
+Use a dictionary to store previously visited numbers.
+Check whether target - current_number already exists.
+
+Solution:
+
+class Solution:
+    def twoSum(self, nums, target):
+        seen = {}
+
+        for i, num in enumerate(nums):
+            diff = target - num
+
+            if diff in seen:
+                return [seen[diff], i]
+
+            seen[num] = i
+
+        return []
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q12. BEST TIME TO BUY AND SELL STOCK
+
+Question:
+Find the maximum profit from one purchase and one later sale.
+
+Approach:
+Track the minimum price encountered and calculate profit
+for every subsequent price.
+
+Solution:
+
+class Solution:
+    def maxProfit(self, prices):
+        minimum = float('inf')
+        profit = 0
+
+        for price in prices:
+            minimum = min(minimum, price)
+            profit = max(profit, price - minimum)
+
+        return profit
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q13. CONTAINS DUPLICATE
+
+Question:
+Determine whether an array contains any repeated element.
+
+Approach:
+Convert the list into a Set because Sets store unique elements.
+
+Solution:
+
+class Solution:
+    def containsDuplicate(self, nums):
+        return len(nums) != len(set(nums))
+
+Time Complexity: O(n) average
+Space Complexity: O(n)
+
+
+Q14. PRODUCT OF ARRAY EXCEPT SELF
+
+Question:
+Return an array where each position contains the product
+of every other array element without using division.
+
+Approach:
+Calculate prefix products and suffix products.
+
+Solution:
+
+class Solution:
+    def productExceptSelf(self, nums):
+        n = len(nums)
+        result = [1] * n
+
+        prefix = 1
+
+        for i in range(n):
+            result[i] = prefix
+            prefix *= nums[i]
+
+        suffix = 1
+
+        for i in range(n-1, -1, -1):
+            result[i] *= suffix
+            suffix *= nums[i]
+
+        return result
+
+Time Complexity: O(n)
+Extra Space Complexity: O(1)
+(Output array excluded)
+
+
+Q15. MAXIMUM SUBARRAY
+
+Question:
+Find the contiguous subarray having the maximum sum.
+
+Approach:
+Use Kadane's Algorithm.
+At every element, decide whether to extend the previous
+subarray or start a new one.
+
+Solution:
+
+class Solution:
+    def maxSubArray(self, nums):
+        current = nums[0]
+        maximum = nums[0]
+
+        for num in nums[1:]:
+            current = max(num, current + num)
+            maximum = max(maximum, current)
+
+        return maximum
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q16. 3SUM
+
+Question:
+Find all unique triplets whose sum is equal to zero.
+
+Approach:
+Sort the array and use two pointers to find pairs
+that complete the required sum.
+
+Solution:
+
+class Solution:
+    def threeSum(self, nums):
+        nums.sort()
+        result = []
+
+        for i in range(len(nums)):
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+
+            left = i + 1
+            right = len(nums) - 1
+
+            while left < right:
+                total = nums[i] + nums[left] + nums[right]
+
+                if total == 0:
+                    result.append(
+                        [nums[i], nums[left], nums[right]]
+                    )
+
+                    left += 1
+                    right -= 1
+
+                    while left < right and nums[left] == nums[left-1]:
+                        left += 1
+
+                    while left < right and nums[right] == nums[right+1]:
+                        right -= 1
+
+                elif total < 0:
+                    left += 1
+                else:
+                    right -= 1
+
+        return result
+
+Time Complexity: O(n²)
+Space Complexity: O(1) auxiliary, excluding output
+(Note: Sorting may use additional implementation-dependent space.)
+
+
+Q17. CONTAINER WITH MOST WATER
+
+Question:
+Find two vertical lines that can hold the maximum amount of water.
+
+Approach:
+Use two pointers at both ends.
+Move the pointer with the smaller height inward.
+
+Solution:
+
+class Solution:
+    def maxArea(self, height):
+        left = 0
+        right = len(height) - 1
+        maximum = 0
+
+        while left < right:
+            width = right - left
+
+            area = width * min(
+                height[left], height[right]
+            )
+
+            maximum = max(maximum, area)
+
+            if height[left] < height[right]:
+                left += 1
+            else:
+                right -= 1
+
+        return maximum
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q18. TRAPPING RAIN WATER
+
+Question:
+Calculate how much rainwater can be trapped between
+the bars of different heights.
+
+Approach:
+Use two pointers and maintain the maximum heights
+seen from both directions.
+
+Solution:
+
+class Solution:
+    def trap(self, height):
+        left = 0
+        right = len(height) - 1
+
+        left_max = 0
+        right_max = 0
+        water = 0
+
+        while left < right:
+
+            if height[left] < height[right]:
+
+                if height[left] >= left_max:
+                    left_max = height[left]
+                else:
+                    water += left_max - height[left]
+
+                left += 1
+
+            else:
+
+                if height[right] >= right_max:
+                    right_max = height[right]
+                else:
+                    water += right_max - height[right]
+
+                right -= 1
+
+        return water
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+============================================================
+STRINGS AND SLIDING WINDOW
+============================================================
+
+Q19. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS
+
+Question:
+Find the length of the longest substring containing
+no repeated characters.
+
+Approach:
+Use Sliding Window and a dictionary to store the latest
+position of each character.
+
+Solution:
+
+class Solution:
+    def lengthOfLongestSubstring(self, s):
+        seen = {}
+        left = 0
+        maximum = 0
+
+        for right, char in enumerate(s):
+
+            if char in seen and seen[char] >= left:
+                left = seen[char] + 1
+
+            seen[char] = right
+
+            maximum = max(maximum, right-left+1)
+
+        return maximum
+
+Time Complexity: O(n)
+Space Complexity: O(min(n, character set size))
+
+
+Q20. LONGEST REPEATING CHARACTER REPLACEMENT
+
+Question:
+Find the longest substring that can be converted into
+one repeating character by replacing at most k characters.
+
+Approach:
+Use Sliding Window and track the highest character frequency
+inside the current window.
+
+Solution:
+
+class Solution:
+    def characterReplacement(self, s, k):
+        count = {}
+        left = 0
+        max_freq = 0
+        result = 0
+
+        for right, char in enumerate(s):
+
+            count[char] = count.get(char, 0) + 1
+
+            max_freq = max(max_freq, count[char])
+
+            while (right-left+1) - max_freq > k:
+                count[s[left]] -= 1
+                left += 1
+
+            result = max(result, right-left+1)
+
+        return result
+
+Time Complexity: O(n)
+Space Complexity: O(1) for fixed alphabet
+
+
+Q21. MINIMUM WINDOW SUBSTRING
+
+Question:
+Find the smallest substring of s containing every
+character of t, including their required frequencies.
+
+Approach:
+Use Sliding Window and character-frequency dictionaries.
+
+Solution:
+
+from collections import Counter
+
+class Solution:
+    def minWindow(self, s, t):
+        if not t or not s:
+            return ""
+
+        need = Counter(t)
+        window = {}
+
+        required = len(need)
+        formed = 0
+
+        left = 0
+        minimum = float('inf')
+        result = (-1, -1)
+
+        for right, char in enumerate(s):
+
+            window[char] = window.get(char, 0) + 1
+
+            if char in need and window[char] == need[char]:
+                formed += 1
+
+            while formed == required:
+
+                if right-left+1 < minimum:
+                    minimum = right-left+1
+                    result = (left, right)
+
+                left_char = s[left]
+                window[left_char] -= 1
+
+                if (left_char in need and
+                    window[left_char] < need[left_char]):
+                    formed -= 1
+
+                left += 1
+
+        if minimum == float('inf'):
+            return ""
+
+        start, end = result
+        return s[start:end+1]
+
+Time Complexity: O(n + m)
+Space Complexity: O(n + m)
+
+
+Q22. FIND ALL ANAGRAMS IN A STRING
+
+Question:
+Find all starting indices of substrings in s that
+are anagrams of p.
+
+Approach:
+Use a fixed-size sliding window and compare character
+frequencies.
+
+Solution:
+
+from collections import Counter
+
+class Solution:
+    def findAnagrams(self, s, p):
+        m = len(p)
+        n = len(s)
+
+        if m > n:
+            return []
+
+        need = Counter(p)
+        window = Counter(s[:m])
+
+        result = []
+
+        for i in range(n-m+1):
+
+            if window == need:
+                result.append(i)
+
+            if i + m < n:
+                old = s[i]
+                new = s[i+m]
+
+                window[old] -= 1
+
+                if window[old] == 0:
+                    del window[old]
+
+                window[new] += 1
+
+        return result
+
+Time Complexity: O(n * alphabet_size) approximately
+Space Complexity: O(alphabet_size)
+
+
+Q23. VALID ANAGRAM
+
+Question:
+Check whether two strings contain exactly the same
+characters with the same frequencies.
+
+Approach:
+Compare their character-frequency dictionaries.
+
+Solution:
+
+from collections import Counter
+
+class Solution:
+    def isAnagram(self, s, t):
+        return Counter(s) == Counter(t)
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q24. GROUP ANAGRAMS
+
+Question:
+Group strings that contain the same characters
+in different arrangements.
+
+Approach:
+Use sorted characters as a common dictionary key.
+
+Solution:
+
+from collections import defaultdict
+
+class Solution:
+    def groupAnagrams(self, strs):
+        groups = defaultdict(list)
+
+        for word in strs:
+            key = ''.join(sorted(word))
+            groups[key].append(word)
+
+        return list(groups.values())
+
+Time Complexity: O(n * k log k)
+Space Complexity: O(n * k)
+
+
+============================================================
+HASHMAP AND PREFIX SUM
+============================================================
+
+Q25. TOP K FREQUENT ELEMENTS
+
+Question:
+Return the k elements that appear most frequently
+in an array.
+
+Approach:
+Count element frequencies and select the k highest-frequency
+elements using a heap.
+
+Solution:
+
+from collections import Counter
+import heapq
+
+class Solution:
+    def topKFrequent(self, nums, k):
+        count = Counter(nums)
+
+        return heapq.nlargest(
+            k, count.keys(), key=count.get
+        )
+
+Time Complexity: O(n + u log k) approximately
+Space Complexity: O(u)
+
+(u = number of unique elements)
+
+
+Q26. SUBARRAY SUM EQUALS K
+
+Question:
+Count continuous subarrays whose sum equals k.
+
+Approach:
+Use Prefix Sum and a dictionary to count previously
+observed prefix sums.
+
+Solution:
+
+class Solution:
+    def subarraySum(self, nums, k):
+        prefix_count = {0: 1}
+
+        current = 0
+        result = 0
+
+        for num in nums:
+            current += num
+
+            result += prefix_count.get(current-k, 0)
+
+            prefix_count[current] = (
+                prefix_count.get(current, 0) + 1
+            )
+
+        return result
+
+Time Complexity: O(n) average
+Space Complexity: O(n)
+
+
+============================================================
+STACK AND QUEUE
+============================================================
+
+Q27. VALID PARENTHESES
+
+Question:
+Check whether brackets are correctly opened and closed
+in the correct order.
+
+Approach:
+Use a Stack to remember opening brackets.
+
+Solution:
+
+class Solution:
+    def isValid(self, s):
+        stack = []
+
+        pairs = {
+            ')': '(',
+            '}': '{',
+            ']': '['
+        }
+
+        for char in s:
+
+            if char in pairs:
+                if not stack or stack[-1] != pairs[char]:
+                    return False
+
+                stack.pop()
+
+            else:
+                stack.append(char)
+
+        return len(stack) == 0
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q28. DAILY TEMPERATURES
+
+Question:
+For every day, find how many days must pass until
+a warmer temperature occurs.
+
+Approach:
+Use a Monotonic Decreasing Stack containing indices.
+
+Solution:
+
+class Solution:
+    def dailyTemperatures(self, temperatures):
+        stack = []
+        result = [0] * len(temperatures)
+
+        for i, temp in enumerate(temperatures):
+
+            while stack and temperatures[stack[-1]] < temp:
+                previous = stack.pop()
+                result[previous] = i - previous
+
+            stack.append(i)
+
+        return result
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q29. LARGEST RECTANGLE IN HISTOGRAM
+
+Question:
+Find the largest rectangular area that can be formed
+using consecutive histogram bars.
+
+Approach:
+Use a monotonic increasing stack to find the boundaries
+of each rectangle.
+
+Solution:
+
+class Solution:
+    def largestRectangleArea(self, heights):
+        stack = []
+        maximum = 0
+
+        for i, height in enumerate(heights + [0]):
+
+            while stack and heights[stack[-1]] > height:
+                h = heights[stack.pop()]
+
+                width = (
+                    i if not stack
+                    else i - stack[-1] - 1
+                )
+
+                maximum = max(maximum, h * width)
+
+            stack.append(i)
+
+        return maximum
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q30. MIN STACK
+
+Question:
+Design a Stack supporting push, pop, top and minimum
+element retrieval in constant time.
+
+Approach:
+Maintain one normal stack and another stack storing
+the minimum value at each level.
+
+Solution:
+
+class MinStack:
+
+    def __init__(self):
+        self.stack = []
+        self.minimum = []
+
+    def push(self, val):
+        self.stack.append(val)
+
+        if not self.minimum:
+            self.minimum.append(val)
+        else:
+            self.minimum.append(
+                min(val, self.minimum[-1])
+            )
+
+    def pop(self):
+        self.stack.pop()
+        self.minimum.pop()
+
+    def top(self):
+        return self.stack[-1]
+
+    def getMin(self):
+        return self.minimum[-1]
+
+Time Complexity: O(1) per operation
+Space Complexity: O(n)
+
+
+============================================================
+BINARY SEARCH
+============================================================
+
+Q31. BINARY SEARCH
+
+Question:
+Find the target element in a sorted array.
+Return its index, or -1 if it does not exist.
+
+Approach:
+Repeatedly divide the search space into two halves.
+
+Solution:
+
+class Solution:
+    def search(self, nums, target):
+        left = 0
+        right = len(nums) - 1
+
+        while left <= right:
+
+            mid = left + (right-left)//2
+
+            if nums[mid] == target:
+                return mid
+
+            elif nums[mid] < target:
+                left = mid + 1
+
+            else:
+                right = mid - 1
+
+        return -1
+
+Time Complexity: O(log n)
+Space Complexity: O(1)
+
+
+Q32. SEARCH IN ROTATED SORTED ARRAY
+
+Question:
+Search for a target in a sorted array that has been
+rotated at an unknown position.
+
+Approach:
+At least one half of the array remains sorted.
+Identify the sorted half and eliminate the other half.
+
+Solution:
+
+class Solution:
+    def search(self, nums, target):
+        left = 0
+        right = len(nums) - 1
+
+        while left <= right:
+
+            mid = (left + right) // 2
+
+            if nums[mid] == target:
+                return mid
+
+            if nums[left] <= nums[mid]:
+
+                if nums[left] <= target < nums[mid]:
+                    right = mid - 1
+                else:
+                    left = mid + 1
+
+            else:
+
+                if nums[mid] < target <= nums[right]:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+
+        return -1
+
+Time Complexity: O(log n)
+Space Complexity: O(1)
+
+
+Q33. FIND MINIMUM IN ROTATED SORTED ARRAY
+
+Question:
+Find the minimum element in a rotated sorted array
+with distinct elements.
+
+Approach:
+Use Binary Search and compare the middle value
+with the rightmost value.
+
+Solution:
+
+class Solution:
+    def findMin(self, nums):
+        left = 0
+        right = len(nums) - 1
+
+        while left < right:
+
+            mid = (left + right) // 2
+
+            if nums[mid] > nums[right]:
+                left = mid + 1
+            else:
+                right = mid
+
+        return nums[left]
+
+Time Complexity: O(log n)
+Space Complexity: O(1)
+
+
+Q34. KOKO EATING BANANAS
+
+Question:
+Find the minimum eating speed required to finish
+all banana piles within h hours.
+
+Approach:
+Use Binary Search on the possible eating speeds.
+
+Solution:
+
+class Solution:
+    def minEatingSpeed(self, piles, h):
+        left = 1
+        right = max(piles)
+
+        while left < right:
+
+            mid = (left + right) // 2
+
+            hours = sum(
+                (pile + mid - 1) // mid
+                for pile in piles
+            )
+
+            if hours <= h:
+                right = mid
+            else:
+                left = mid + 1
+
+        return left
+
+Time Complexity: O(n log(max(piles)))
+Space Complexity: O(1)
+
+
+============================================================
+INTERVALS
+============================================================
+
+Q35. MERGE INTERVALS
+
+Question:
+Merge all overlapping intervals and return
+the combined intervals.
+
+Approach:
+Sort intervals by starting value.
+Merge intervals whenever they overlap.
+
+Solution:
+
+class Solution:
+    def merge(self, intervals):
+        intervals.sort()
+        result = []
+
+        for start, end in intervals:
+
+            if not result or start > result[-1][1]:
+                result.append([start, end])
+
+            else:
+                result[-1][1] = max(
+                    result[-1][1], end
+                )
+
+        return result
+
+Time Complexity: O(n log n)
+Space Complexity: O(n) for output
+
+
+Q36. INSERT INTERVAL
+
+Question:
+Insert a new interval into a sorted non-overlapping
+interval list and merge any overlapping intervals.
+
+Approach:
+Add intervals before the new interval, merge overlaps,
+and then append the remaining intervals.
+
+Solution:
+
+class Solution:
+    def insert(self, intervals, newInterval):
+        result = []
+        i = 0
+        n = len(intervals)
+
+        while i < n and intervals[i][1] < newInterval[0]:
+            result.append(intervals[i])
+            i += 1
+
+        while i < n and intervals[i][0] <= newInterval[1]:
+
+            newInterval[0] = min(
+                newInterval[0], intervals[i][0]
+            )
+
+            newInterval[1] = max(
+                newInterval[1], intervals[i][1]
+            )
+
+            i += 1
+
+        result.append(newInterval)
+
+        result.extend(intervals[i:])
+
+        return result
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+============================================================
+LINKED LIST
+============================================================
+
+NOTE:
+LeetCode provides ListNode for linked-list problems.
+
+Q37. REVERSE LINKED LIST
+
+Question:
+Reverse a singly linked list and return its new head.
+
+Approach:
+Use three pointers: previous, current and next.
+
+Solution:
+
+class Solution:
+    def reverseList(self, head):
+        previous = None
+        current = head
+
+        while current:
+
+            next_node = current.next
+
+            current.next = previous
+
+            previous = current
+            current = next_node
+
+        return previous
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q38. MERGE TWO SORTED LINKED LISTS
+
+Question:
+Merge two sorted linked lists into one sorted linked list.
+
+Approach:
+Use a dummy node and repeatedly attach the smaller node.
+
+Solution:
+
+class Solution:
+    def mergeTwoLists(self, list1, list2):
+        dummy = ListNode(0)
+        current = dummy
+
+        while list1 and list2:
+
+            if list1.val <= list2.val:
+                current.next = list1
+                list1 = list1.next
+            else:
+                current.next = list2
+                list2 = list2.next
+
+            current = current.next
+
+        current.next = list1 or list2
+
+        return dummy.next
+
+Time Complexity: O(n + m)
+Space Complexity: O(1) auxiliary
+
+
+Q39. LINKED LIST CYCLE
+
+Question:
+Determine whether a linked list contains a cycle.
+
+Approach:
+Use Floyd's Cycle Detection Algorithm with slow and fast
+pointers.
+
+Solution:
+
+class Solution:
+    def hasCycle(self, head):
+        slow = head
+        fast = head
+
+        while fast and fast.next:
+
+            slow = slow.next
+            fast = fast.next.next
+
+            if slow == fast:
+                return True
+
+        return False
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q40. REMOVE NTH NODE FROM END
+
+Question:
+Remove the nth node from the end of a linked list.
+
+Approach:
+Use two pointers separated by n nodes and a dummy node.
+
+Solution:
+
+class Solution:
+    def removeNthFromEnd(self, head, n):
+        dummy = ListNode(0)
+        dummy.next = head
+
+        slow = dummy
+        fast = dummy
+
+        for _ in range(n):
+            fast = fast.next
+
+        while fast.next:
+            slow = slow.next
+            fast = fast.next
+
+        slow.next = slow.next.next
+
+        return dummy.next
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+============================================================
+BINARY TREES
+============================================================
+
+NOTE:
+LeetCode provides TreeNode for tree problems.
+
+Q41. MAXIMUM DEPTH OF BINARY TREE
+
+Question:
+Find the maximum number of nodes along a path
+from the root to a leaf.
+
+Approach:
+Use recursion and calculate the maximum depth
+of the left and right subtrees.
+
+Solution:
+
+class Solution:
+    def maxDepth(self, root):
+        if not root:
+            return 0
+
+        left = self.maxDepth(root.left)
+        right = self.maxDepth(root.right)
+
+        return 1 + max(left, right)
+
+Time Complexity: O(n)
+Space Complexity: O(h) recursion stack
+
+
+Q42. BINARY TREE LEVEL ORDER TRAVERSAL
+
+Question:
+Return the values of a binary tree level by level.
+
+Approach:
+Use Breadth-First Search (BFS) with a queue.
+
+Solution:
+
+from collections import deque
+
+class Solution:
+    def levelOrder(self, root):
+        if not root:
+            return []
+
+        queue = deque([root])
+        result = []
+
+        while queue:
+
+            level = []
+
+            for _ in range(len(queue)):
+
+                node = queue.popleft()
+                level.append(node.val)
+
+                if node.left:
+                    queue.append(node.left)
+
+                if node.right:
+                    queue.append(node.right)
+
+            result.append(level)
+
+        return result
+
+Time Complexity: O(n)
+Space Complexity: O(n)
+
+
+Q43. VALIDATE BINARY SEARCH TREE
+
+Question:
+Determine whether a binary tree follows Binary Search
+Tree ordering rules.
+
+Approach:
+Use recursion with minimum and maximum allowed values
+for each subtree.
+
+Solution:
+
+class Solution:
+    def isValidBST(self, root):
+
+        def validate(node, low, high):
+
+            if not node:
+                return True
+
+            if not (low < node.val < high):
+                return False
+
+            return (
+                validate(node.left, low, node.val)
+                and
+                validate(node.right, node.val, high)
+            )
+
+        return validate(
+            root,
+            float('-inf'),
+            float('inf')
+        )
+
+Time Complexity: O(n)
+Space Complexity: O(h)
+
+
+Q44. LOWEST COMMON ANCESTOR OF BST
+
+Question:
+Find the lowest common ancestor of two nodes
+in a Binary Search Tree.
+
+Approach:
+Use BST ordering to move left or right until
+the current node lies between the two target values.
+
+Solution:
+
+class Solution:
+    def lowestCommonAncestor(self, root, p, q):
+
+        while root:
+
+            if p.val < root.val and q.val < root.val:
+                root = root.left
+
+            elif p.val > root.val and q.val > root.val:
+                root = root.right
+
+            else:
+                return root
+
+        return None
+
+Time Complexity: O(h)
+Space Complexity: O(1)
+
+
+============================================================
+GRAPH AND MATRIX QUESTIONS
+============================================================
+
+Q45. NUMBER OF ISLANDS
+
+Question:
+Count the number of connected groups of land in
+a grid containing '1' for land and '0' for water.
+
+Approach:
+Use DFS to visit all connected land cells.
+Mark visited land as water to avoid counting it again.
+
+Solution:
+
+class Solution:
+    def numIslands(self, grid):
+        if not grid:
+            return 0
+
+        rows = len(grid)
+        cols = len(grid[0])
+        count = 0
+
+        def dfs(r, c):
+
+            if (r < 0 or r >= rows or
+                c < 0 or c >= cols or
+                grid[r][c] != '1'):
+                return
+
+            grid[r][c] = '0'
+
+            dfs(r+1, c)
+            dfs(r-1, c)
+            dfs(r, c+1)
+            dfs(r, c-1)
+
+        for r in range(rows):
+            for c in range(cols):
+
+                if grid[r][c] == '1':
+                    count += 1
+                    dfs(r, c)
+
+        return count
+
+Time Complexity: O(rows * cols)
+Space Complexity: O(rows * cols) worst-case recursion
+
+
+Q46. FLOOD FILL
+
+Question:
+Change the color of a starting pixel and all
+connected pixels having the same original color.
+
+Approach:
+Use DFS to visit all connected pixels with the
+original color.
+
+Solution:
+
+class Solution:
+    def floodFill(self, image, sr, sc, color):
+        rows = len(image)
+        cols = len(image[0])
+
+        original = image[sr][sc]
+
+        if original == color:
+            return image
+
+        def dfs(r, c):
+
+            if (r < 0 or r >= rows or
+                c < 0 or c >= cols or
+                image[r][c] != original):
+                return
+
+            image[r][c] = color
+
+            dfs(r+1, c)
+            dfs(r-1, c)
+            dfs(r, c+1)
+            dfs(r, c-1)
+
+        dfs(sr, sc)
+
+        return image
+
+Time Complexity: O(rows * cols)
+Space Complexity: O(rows * cols) worst-case recursion
+
+
+Q47. COURSE SCHEDULE
+
+Question:
+Determine whether all courses can be completed
+given prerequisite relationships.
+
+Approach:
+Use Topological Sorting with Kahn's BFS algorithm.
+If all courses are processed, no cycle exists.
+
+Solution:
+
+from collections import deque
+
+class Solution:
+    def canFinish(self, numCourses, prerequisites):
+
+        graph = [[] for _ in range(numCourses)]
+        indegree = [0] * numCourses
+
+        for course, prerequisite in prerequisites:
+            graph[prerequisite].append(course)
+            indegree[course] += 1
+
+        queue = deque()
+
+        for i in range(numCourses):
+            if indegree[i] == 0:
+                queue.append(i)
+
+        completed = 0
+
+        while queue:
+
+            node = queue.popleft()
+            completed += 1
+
+            for neighbor in graph[node]:
+
+                indegree[neighbor] -= 1
+
+                if indegree[neighbor] == 0:
+                    queue.append(neighbor)
+
+        return completed == numCourses
+
+Time Complexity: O(V + E)
+Space Complexity: O(V + E)
+
+
+============================================================
+DYNAMIC PROGRAMMING
+============================================================
+
+Q48. CLIMBING STAIRS
+
+Question:
+You can climb either one or two steps at a time.
+Find the number of distinct ways to reach step n.
+
+Approach:
+Use Dynamic Programming.
+The number of ways to reach a step is the sum
+of ways to reach the previous two steps.
+
+Solution:
+
+class Solution:
+    def climbStairs(self, n):
+
+        if n <= 2:
+            return n
+
+        a = 1
+        b = 2
+
+        for i in range(3, n+1):
+            a, b = b, a+b
+
+        return b
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q49. HOUSE ROBBER
+
+Question:
+Find the maximum amount that can be robbed from houses
+without robbing two adjacent houses.
+
+Approach:
+At every house choose between robbing the current house
+or skipping it.
+
+Solution:
+
+class Solution:
+    def rob(self, nums):
+
+        previous2 = 0
+        previous1 = 0
+
+        for num in nums:
+
+            current = max(
+                previous1,
+                previous2 + num
+            )
+
+            previous2 = previous1
+            previous1 = current
+
+        return previous1
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+
+
+Q50. COIN CHANGE
+
+Question:
+Given coin denominations and an amount, find the minimum
+number of coins needed to make that amount.
+Return -1 if it is not possible.
+
+Approach:
+Use Dynamic Programming.
+For every amount, calculate the minimum coins required
+using each available denomination.
+
+Solution:
+
+class Solution:
+    def coinChange(self, coins, amount):
+
+        dp = [float('inf')] * (amount + 1)
+        dp[0] = 0
+
+        for current in range(1, amount + 1):
+
+            for coin in coins:
+
+                if coin <= current:
+
+                    dp[current] = min(
+                        dp[current],
+                        1 + dp[current-coin]
+                    )
+
+        if dp[amount] == float('inf'):
+            return -1
+
+        return dp[amount]
+
+Time Complexity: O(amount * len(coins))
+Space Complexity: O(amount)
+
+
+============================================================
+FINAL PYTHON CODING REVISION
+============================================================
+
+IMPORTANT TECHNIQUES:
+
+1. HashMap:
+Used for fast average lookup and frequency counting.
+
+2. Two Pointers:
+Used to solve array and string problems efficiently.
+
+3. Sliding Window:
+Used for contiguous subarray and substring problems.
+
+4. Prefix Sum:
+Used for cumulative sums and subarray calculations.
+
+5. Stack:
+Used for bracket matching and monotonic stack problems.
+
+6. Binary Search:
+Used to search efficiently in sorted search spaces.
+
+7. Recursion:
+Used to solve problems by breaking them into smaller subproblems.
+
+8. BFS:
+Explores graph or tree nodes level by level.
+
+9. DFS:
+Explores connected paths deeply before backtracking.
+
+10. Dynamic Programming:
+Stores results of repeated subproblems to avoid
+recalculating them.
+
+============================================================
+END OF 50 PYTHON QUESTIONS
+============================================================
