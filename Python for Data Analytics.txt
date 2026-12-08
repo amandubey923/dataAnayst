@@ -1,0 +1,1163 @@
+==================================================
+1. NUMPY FUNDAMENTALS
+==================================================
+
+Q1. What is NumPy?
+
+Ans. NumPy (Numerical Python) is a Python library used for numerical
+computing and mathematical operations. It provides fast and efficient
+multidimensional arrays.
+
+KEY POINTS:
+- Supports 1D, 2D and multidimensional arrays.
+- Performs mathematical and statistical operations.
+- Uses ndarray (N-dimensional array).
+- Generally faster than Python lists for numerical operations.
+
+Import:
+import numpy as np
+
+--------------------------------------------------
+1.1 NumPy Array
+--------------------------------------------------
+
+Definition:
+An Array is a collection of elements stored in a structured format.
+NumPy arrays generally contain elements of the same data type.
+
+Example:
+arr = np.array([10, 20, 30, 40])
+
+Output:
+[10 20 30 40]
+
+Types:
+1. 0D – Scalar
+2. 1D – One-dimensional array
+3. 2D – Rows and columns
+4. 3D – Collection of 2D arrays
+
+--------------------------------------------------
+1.2 Array Attributes
+--------------------------------------------------
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+
+arr.ndim   – Number of dimensions (2)
+arr.shape  – Number of rows and columns (2, 3)
+arr.size   – Total elements (6)
+arr.dtype  – Data type of elements
+
+Q. Difference between shape and size?
+Ans. Shape returns the dimensions of an array, whereas size
+returns the total number of elements.
+
+--------------------------------------------------
+1.3 Creating Arrays
+--------------------------------------------------
+
+np.array([1, 2, 3])    – Creates an array.
+np.zeros((2, 3))       – Creates an array of zeros.
+np.ones((2, 2))        – Creates an array of ones.
+np.arange(1, 10, 2)    – Creates values with a specified step.
+np.linspace(1, 10, 5)  – Creates evenly spaced values.
+np.eye(3)              – Creates an identity matrix.
+
+--------------------------------------------------
+1.4 Array Indexing and Slicing
+--------------------------------------------------
+
+Definition:
+Indexing accesses individual elements, while slicing extracts
+a specific portion of an array.
+
+Example:
+arr = np.array([10, 20, 30, 40, 50])
+
+arr[0]      = 10
+arr[-1]     = 50
+arr[1:4]    = [20 30 40]
+arr[::-1]   = [50 40 30 20 10]
+
+2D Array:
+arr = np.array([[10, 20], [30, 40]])
+
+arr[0, 1] = 20
+arr[1, 0] = 30
+
+--------------------------------------------------
+1.5 Array Operations
+--------------------------------------------------
+
+NumPy performs element-wise mathematical operations on arrays.
+
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+
+a + b = [11 22 33]
+a - b = [9 18 27]
+a * b = [10 40 90]
+a / b = [10. 10. 10.]
+
+--------------------------------------------------
+1.6 Reshaping Arrays
+--------------------------------------------------
+
+Definition:
+Reshaping changes the dimensions of an array without changing
+the total number of elements.
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+arr.reshape(2, 3)
+
+Output:
+[[1 2 3]
+ [4 5 6]]
+
+Important Functions:
+reshape()   – Changes array shape.
+flatten()   – Converts array into a 1D copy.
+ravel()     – Returns a flattened array, usually a view.
+transpose() – Exchanges rows and columns.
+
+--------------------------------------------------
+1.7 Broadcasting
+--------------------------------------------------
+
+Definition:
+Broadcasting allows NumPy to perform operations on arrays
+with different but compatible shapes.
+
+Example:
+arr = np.array([10, 20, 30])
+print(arr + 5)
+
+Output:
+[15 25 35]
+
+--------------------------------------------------
+1.8 Statistical Functions
+--------------------------------------------------
+
+arr = np.array([10, 20, 30, 40, 50])
+
+np.sum(arr)     – 150
+np.mean(arr)    – 30
+np.median(arr)  – 30
+np.min(arr)     – 10
+np.max(arr)     – 50
+np.std(arr)     – Standard deviation
+np.var(arr)     – Variance
+np.sort(arr)    – Sorts elements
+np.unique(arr)  – Returns unique elements
+
+NUMPY INTERVIEW QUESTIONS:
+
+Q1. What is ndarray?
+Ans. ndarray is the N-dimensional array object provided by NumPy.
+
+Q2. Difference between Python List and NumPy Array?
+Ans. Python lists can store different data types, whereas NumPy
+arrays generally store elements of the same data type. NumPy also
+provides faster numerical operations.
+
+Q3. What is Broadcasting?
+Ans. Broadcasting allows mathematical operations between arrays
+of compatible but different shapes.
+
+Q4. Difference between flatten() and ravel()?
+Ans. flatten() returns a copy, whereas ravel() returns a view
+whenever possible.
+
+==================================================
+2. PANDAS – SERIES AND DATAFRAME
+==================================================
+
+Q1. What is Pandas?
+
+Ans. Pandas is a Python library used for data manipulation,
+analysis and cleaning. It provides Series and DataFrame structures
+to work with structured data.
+
+Import:
+import pandas as pd
+
+KEY FEATURES:
+- Data cleaning and manipulation.
+- Handling missing values.
+- Reading and writing datasets.
+- Filtering and sorting records.
+- Data analysis and aggregation.
+
+--------------------------------------------------
+2.1 Series
+--------------------------------------------------
+
+Definition:
+A Series is a one-dimensional labelled array that stores data
+with an index.
+
+Example:
+s = pd.Series([10, 20, 30])
+
+Output:
+0    10
+1    20
+2    30
+
+--------------------------------------------------
+2.2 DataFrame
+--------------------------------------------------
+
+Definition:
+A DataFrame is a two-dimensional labelled data structure
+consisting of rows and columns.
+
+Example:
+data = {
+    'Name': ['Aman', 'Rahul', 'Ravi'],
+    'Age': [21, 22, 20]
+}
+
+df = pd.DataFrame(data)
+
+Output:
+    Name    Age
+0   Aman    21
+1   Rahul   22
+2   Ravi    20
+
+--------------------------------------------------
+2.3 Series vs DataFrame
+--------------------------------------------------
+
+Series:
+- One-dimensional.
+- Contains a single labelled data sequence.
+- Has an index.
+
+DataFrame:
+- Two-dimensional.
+- Contains rows and columns.
+- Can store multiple Series as columns.
+
+--------------------------------------------------
+2.4 Important Pandas Functions
+--------------------------------------------------
+
+df.head()       – Displays first 5 rows.
+df.tail()       – Displays last 5 rows.
+df.info()       – Displays column information.
+df.describe()   – Displays statistical summary.
+df.shape        – Returns rows and columns.
+df.columns      – Returns column names.
+df.dtypes       – Returns data types.
+df.index        – Returns row index.
+df.size         – Returns total number of elements.
+df.isnull()     – Checks missing values.
+df.duplicated() – Identifies duplicate rows.
+
+--------------------------------------------------
+2.5 loc[] and iloc[]
+--------------------------------------------------
+
+loc[]:
+Selects rows and columns using labels.
+
+iloc[]:
+Selects rows and columns using integer positions.
+
+Example:
+df.loc[0, 'Name']
+df.iloc[0, 0]
+
+Q. Difference between loc and iloc?
+Ans. loc uses labels, whereas iloc uses integer positions.
+
+PANDAS INTERVIEW QUESTIONS:
+
+Q1. What is a DataFrame?
+Ans. A DataFrame is a two-dimensional labelled data structure
+containing rows and columns.
+
+Q2. What is a Series?
+Ans. A Series is a one-dimensional labelled array in Pandas.
+
+Q3. What is df.describe()?
+Ans. It provides statistical information such as count, mean,
+standard deviation, minimum and maximum values.
+
+Q4. What is df.info()?
+Ans. It provides information about columns, data types,
+non-null values and memory usage.
+
+==================================================
+3. DATA IMPORT AND EXPORT
+==================================================
+
+Q1. What is Data Import?
+
+Ans. Data Import is the process of loading data from external
+sources such as CSV, Excel and databases into Python.
+
+Q2. What is Data Export?
+
+Ans. Data Export is the process of saving processed data into
+external files or databases.
+
+--------------------------------------------------
+3.1 Importing Data
+--------------------------------------------------
+
+CSV:
+df = pd.read_csv("data.csv")
+
+Excel:
+df = pd.read_excel("data.xlsx")
+
+JSON:
+df = pd.read_json("data.json")
+
+SQL:
+df = pd.read_sql(query, connection)
+
+--------------------------------------------------
+3.2 Exporting Data
+--------------------------------------------------
+
+CSV:
+df.to_csv("output.csv", index=False)
+
+Excel:
+df.to_excel("output.xlsx", index=False)
+
+JSON:
+df.to_json("output.json")
+
+SQL:
+df.to_sql("Employee", connection, if_exists="replace",
+          index=False)
+
+IMPORTANT POINTS:
+
+- read_csv() reads CSV files.
+- read_excel() reads Excel files.
+- to_csv() exports data to CSV.
+- to_excel() exports data to Excel.
+- index=False prevents exporting the DataFrame index.
+
+Q. Difference between read_csv() and to_csv()?
+Ans. read_csv() imports data from a CSV file, whereas to_csv()
+exports DataFrame data into a CSV file.
+
+==================================================
+4. DATA CLEANING
+==================================================
+
+Q1. What is Data Cleaning?
+
+Ans. Data Cleaning is the process of identifying and correcting
+inaccurate, incomplete, duplicate and inconsistent data.
+It improves data quality and reliability.
+
+IMPORTANT OPERATIONS:
+
+1. Handling Missing Values
+2. Removing Duplicates
+3. Correcting Data Types
+4. Handling Incorrect Values
+5. Renaming Columns
+6. Handling Outliers
+
+--------------------------------------------------
+4.1 Missing Values
+--------------------------------------------------
+
+Definition:
+Missing values represent unavailable or absent information
+in a dataset.
+
+Important Functions:
+
+df.isnull()       – Checks missing values.
+df.isnull().sum() – Counts missing values.
+df.notnull()      – Checks non-missing values.
+df.dropna()       – Removes missing records.
+df.fillna()       – Fills missing values.
+
+Example:
+df.isnull().sum()
+
+Remove missing rows:
+df.dropna()
+
+Fill missing values:
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+Fill with median:
+df['Salary'] = df['Salary'].fillna(df['Salary'].median())
+
+Fill with mode:
+df['City'] = df['City'].fillna(df['City'].mode()[0])
+
+IMPORTANT:
+Mean – Suitable for numerical data without extreme outliers.
+Median – Useful when numerical data contains outliers.
+Mode – Commonly used for categorical data.
+
+--------------------------------------------------
+4.2 Duplicate Values
+--------------------------------------------------
+
+Definition:
+Duplicate values are repeated records in a dataset.
+They can create incorrect results during data analysis.
+
+Functions:
+df.duplicated()       – Identifies duplicates.
+df.duplicated().sum() – Counts duplicates.
+df.drop_duplicates()  – Removes duplicate rows.
+
+Example:
+df = df.drop_duplicates()
+
+--------------------------------------------------
+4.3 Handling Incorrect Data
+--------------------------------------------------
+
+astype()    – Changes data type.
+replace()   – Replaces specified values.
+rename()    – Renames columns.
+to_datetime() – Converts values into date format.
+
+Examples:
+
+df['Age'] = df['Age'].astype(int)
+
+df['City'] = df['City'].replace('M0HALI', 'Mohali')
+
+df.rename(columns={'Name': 'Student_Name'}, inplace=True)
+
+df['Date'] = pd.to_datetime(df['Date'])
+
+--------------------------------------------------
+4.4 Outliers
+--------------------------------------------------
+
+Definition:
+Outliers are observations that differ significantly from
+other values in a dataset.
+
+Detection Methods:
+- Box Plot
+- IQR Method
+- Z-Score
+
+IQR:
+IQR = Q3 - Q1
+
+Lower Bound = Q1 - 1.5 * IQR
+Upper Bound = Q3 + 1.5 * IQR
+
+IMPORTANT:
+Outliers should not be removed blindly. They may represent
+genuine business events or data-entry errors.
+
+DATA CLEANING INTERVIEW QUESTIONS:
+
+Q1. What are Missing Values?
+Ans. Missing values are absent or unavailable data entries
+in a dataset.
+
+Q2. Difference between dropna() and fillna()?
+Ans. dropna() removes missing records, whereas fillna() replaces
+missing values with specified values.
+
+Q3. Difference between Mean and Median?
+Ans. Mean is the arithmetic average, whereas Median is the
+middle value of ordered data.
+
+Q4. What are Duplicates?
+Ans. Duplicate records are repeated entries that may affect
+the accuracy of data analysis.
+
+Q5. What are Outliers?
+Ans. Outliers are unusually high or low observations compared
+to the rest of a dataset.
+
+==================================================
+5. FILTERING AND SORTING
+==================================================
+
+Q1. What is Filtering?
+
+Ans. Filtering is the process of selecting records that satisfy
+specific conditions in a dataset.
+
+Example:
+df[df['Age'] > 20]
+
+Multiple Conditions:
+df[(df['Age'] > 20) & (df['Salary'] > 30000)]
+
+OR Condition:
+df[(df['Age'] > 20) | (df['Salary'] > 30000)]
+
+Using isin():
+df[df['City'].isin(['Mohali', 'Chandigarh'])]
+
+Using query():
+df.query("Age > 20")
+
+--------------------------------------------------
+5.1 Sorting
+--------------------------------------------------
+
+Definition:
+Sorting arranges records in ascending or descending order
+based on one or more columns.
+
+Ascending:
+df.sort_values('Salary')
+
+Descending:
+df.sort_values('Salary', ascending=False)
+
+Multiple Columns:
+df.sort_values(['City', 'Salary'])
+
+Important Functions:
+
+sort_values() – Sorts based on column values.
+sort_index()  – Sorts based on row or column index.
+reset_index() – Resets the index.
+
+FILTERING & SORTING QUESTIONS:
+
+Q1. What is Filtering?
+Ans. Filtering selects records based on specified conditions.
+
+Q2. What is Sorting?
+Ans. Sorting arranges records in ascending or descending order.
+
+Q3. Difference between sort_values() and sort_index()?
+Ans. sort_values() sorts based on data values, whereas
+sort_index() sorts based on index labels.
+
+Q4. What is Boolean Indexing?
+Ans. Boolean Indexing selects data using True and False conditions.
+
+==================================================
+6. GROUPBY AND AGGREGATION
+==================================================
+
+Q1. What is GroupBy?
+
+Ans. GroupBy is used to divide data into groups based on
+one or more columns and perform operations on each group.
+
+Example:
+df.groupby('Department')['Salary'].mean()
+
+It calculates average salary for each department.
+
+--------------------------------------------------
+6.1 Aggregation
+--------------------------------------------------
+
+Definition:
+Aggregation summarizes multiple values into a single
+result using mathematical or statistical functions.
+
+Important Functions:
+
+sum()    – Total.
+mean()   – Average.
+count()  – Number of non-missing values.
+min()    – Minimum value.
+max()    – Maximum value.
+median() – Middle value.
+std()    – Standard deviation.
+
+Example:
+df.groupby('Department')['Salary'].sum()
+
+Multiple Aggregations:
+df.groupby('Department')['Salary'].agg(
+    ['sum', 'mean', 'max', 'min']
+)
+
+--------------------------------------------------
+6.2 value_counts()
+--------------------------------------------------
+
+Definition:
+value_counts() counts the frequency of unique values
+in a Series.
+
+Example:
+df['City'].value_counts()
+
+Q. Difference between count() and value_counts()?
+Ans. count() returns the number of non-missing values,
+whereas value_counts() returns the frequency of each unique value.
+
+Q. What is GroupBy?
+Ans. GroupBy splits data into groups to perform separate
+calculations on each group.
+
+Q. What is Aggregation?
+Ans. Aggregation summarizes data using functions such as
+sum, mean, count, minimum and maximum.
+
+==================================================
+7. MERGE, JOIN AND CONCATENATION
+==================================================
+
+Q1. What is Data Combining?
+
+Ans. Data Combining is the process of combining multiple
+datasets to create a unified dataset for analysis.
+
+--------------------------------------------------
+7.1 MERGE
+--------------------------------------------------
+
+Definition:
+Merge combines two DataFrames using one or more common
+columns or keys.
+
+Example:
+pd.merge(df1, df2, on='ID', how='inner')
+
+Types of Merge:
+
+1. Inner Join:
+Returns only matching records from both tables.
+
+2. Left Join:
+Returns all records from the left table and matching
+records from the right table.
+
+3. Right Join:
+Returns all records from the right table and matching
+records from the left table.
+
+4. Outer Join:
+Returns all records from both tables, with missing
+values where no match exists.
+
+--------------------------------------------------
+7.2 JOIN
+--------------------------------------------------
+
+Definition:
+Join combines DataFrames using their indexes by default.
+It can also use columns through on, with suitable index setup.
+
+Example:
+df1.join(df2, how='left')
+
+--------------------------------------------------
+7.3 CONCATENATION
+--------------------------------------------------
+
+Definition:
+Concatenation combines DataFrames by stacking rows
+or placing columns side by side.
+
+Vertical Concatenation:
+pd.concat([df1, df2], axis=0)
+
+Horizontal Concatenation:
+pd.concat([df1, df2], axis=1)
+
+IMPORTANT DIFFERENCES:
+
+Merge:
+Combines DataFrames using common keys or columns.
+
+Join:
+Combines DataFrames using indexes by default.
+
+Concat:
+Combines DataFrames along rows or columns.
+
+Q1. Difference between Merge and Concat?
+Ans. Merge combines data using common keys, whereas Concat
+combines DataFrames along a specified axis.
+
+Q2. What is Inner Join?
+Ans. Inner Join returns only matching records from both tables.
+
+Q3. What is Left Join?
+Ans. Left Join returns every record from the left DataFrame
+and matching records from the right DataFrame.
+
+Q4. What is Outer Join?
+Ans. Outer Join returns all records from both DataFrames,
+including unmatched records.
+
+==================================================
+8. DATA MANIPULATION
+==================================================
+
+Q1. What is Data Manipulation?
+
+Ans. Data Manipulation is the process of modifying, organizing
+and transforming data into a suitable format for analysis.
+
+IMPORTANT OPERATIONS:
+
+1. Selecting Columns
+2. Adding New Columns
+3. Updating Values
+4. Removing Columns
+5. Renaming Columns
+6. Applying Functions
+7. Pivoting and Reshaping
+
+--------------------------------------------------
+8.1 Selecting Columns
+--------------------------------------------------
+
+df['Name']
+df[['Name', 'Age']]
+
+--------------------------------------------------
+8.2 Adding Columns
+--------------------------------------------------
+
+df['Total'] = df['Price'] * df['Quantity']
+
+--------------------------------------------------
+8.3 Updating Values
+--------------------------------------------------
+
+df.loc[df['Age'] < 18, 'Category'] = 'Minor'
+
+--------------------------------------------------
+8.4 Removing Columns
+--------------------------------------------------
+
+df.drop(columns=['Age'])
+
+--------------------------------------------------
+8.5 Applying Functions
+--------------------------------------------------
+
+Definition:
+apply() applies a function along a DataFrame axis
+or to elements of a Series.
+
+Example:
+df['Salary'].apply(lambda x: x * 2)
+
+--------------------------------------------------
+8.6 Pivot Table
+--------------------------------------------------
+
+Definition:
+A Pivot Table summarizes data by organizing values
+into rows, columns and aggregated results.
+
+Example:
+pd.pivot_table(
+    df,
+    values='Sales',
+    index='Region',
+    aggfunc='sum'
+)
+
+--------------------------------------------------
+8.7 Melt
+--------------------------------------------------
+
+Definition:
+melt() converts wide-format data into long-format data
+by unpivoting selected columns.
+
+Example:
+pd.melt(df, id_vars=['Name'])
+
+Q. What is apply()?
+Ans. apply() is used to apply a function to a Series
+or along an axis of a DataFrame.
+
+Q. What is a Pivot Table?
+Ans. A Pivot Table summarizes data using rows, columns
+and aggregation functions.
+
+==================================================
+9. EXPLORATORY DATA ANALYSIS (EDA)
+==================================================
+
+Q1. What is EDA?
+
+Ans. Exploratory Data Analysis is the process of examining
+and summarizing datasets to understand their structure,
+patterns, relationships and unusual observations.
+
+PURPOSES:
+- Understand the dataset.
+- Identify missing values.
+- Detect outliers.
+- Find relationships between variables.
+- Discover patterns and trends.
+
+--------------------------------------------------
+9.1 Steps of EDA
+--------------------------------------------------
+
+Step 1: Data Collection
+Collect data from CSV, Excel, SQL or other sources.
+
+Step 2: Data Understanding
+Check rows, columns, data types and dataset structure.
+
+Step 3: Data Cleaning
+Handle missing values, duplicates and incorrect data.
+
+Step 4: Data Analysis
+Calculate mean, median, count and other statistics.
+
+Step 5: Data Visualization
+Use charts and graphs to identify patterns and trends.
+
+Step 6: Interpretation
+Draw conclusions and communicate useful insights.
+
+--------------------------------------------------
+9.2 Important EDA Functions
+--------------------------------------------------
+
+df.head()          – First five records.
+df.tail()          – Last five records.
+df.shape           – Dataset dimensions.
+df.info()          – Column and data type information.
+df.describe()      – Statistical summary.
+df.isnull().sum()  – Missing value count.
+df.nunique()       – Number of unique values per column.
+df.value_counts()  – Frequency of values in a Series.
+df.corr()          – Correlation between numeric columns.
+
+--------------------------------------------------
+9.3 Data Visualization
+--------------------------------------------------
+
+1. Bar Chart:
+Used to compare different categories.
+
+2. Line Chart:
+Used to display trends over time.
+
+3. Histogram:
+Used to understand the distribution of numerical data.
+
+4. Pie Chart:
+Used to represent proportions of a whole.
+
+5. Scatter Plot:
+Used to identify relationships between two numerical variables.
+
+6. Box Plot:
+Used to understand data distribution and identify outliers.
+
+--------------------------------------------------
+9.4 Correlation
+--------------------------------------------------
+
+Definition:
+Correlation measures the strength and direction of the
+relationship between two numerical variables.
+
+Types:
+1. Positive Correlation – Both variables move in the same direction.
+2. Negative Correlation – Variables move in opposite directions.
+3. Zero Correlation – No linear relationship.
+
+Correlation Coefficient:
+Ranges from -1 to +1.
+
++1 = Perfect Positive Correlation.
+-1 = Perfect Negative Correlation.
+ 0 = No Linear Correlation.
+
+IMPORTANT:
+Correlation does not necessarily imply causation.
+
+EDA INTERVIEW QUESTIONS:
+
+Q1. What is EDA?
+Ans. EDA examines datasets to identify patterns, trends,
+relationships and unusual observations.
+
+Q2. Why is EDA important?
+Ans. It helps understand data quality, discover patterns
+and support better analytical decisions.
+
+Q3. What is Correlation?
+Ans. Correlation measures the strength and direction of
+a relationship between two variables.
+
+Q4. What is a Histogram?
+Ans. A Histogram displays the frequency distribution
+of numerical data.
+
+Q5. Difference between Bar Chart and Histogram?
+Ans. Bar Charts compare categorical data, whereas Histograms
+show the distribution of numerical data.
+
+Q6. What is a Box Plot?
+Ans. A Box Plot summarizes data distribution using quartiles,
+median and potential outliers.
+
+
+==================================================
+10. COMPLETE DATA ANALYTICS WORKFLOW
+==================================================
+
+Definition:
+Data Analytics is the process of collecting, cleaning,
+transforming and analyzing data to extract useful insights
+and support business decisions.
+
+WORKFLOW:
+
+1. Data Collection
+   Collect information from different sources.
+
+2. Data Extraction
+   Retrieve required data from files and databases.
+
+3. Data Cleaning
+   Remove duplicates and handle missing values.
+
+4. Data Transformation
+   Convert data into a suitable format.
+
+5. Data Analysis
+   Apply statistical and analytical techniques.
+
+6. Data Visualization
+   Represent insights through charts and dashboards.
+
+7. Decision Making
+   Use findings to support business decisions.
+
+IMPORTANT TERMS:
+
+Raw Data:
+Unprocessed data collected from different sources.
+
+Processed Data:
+Data that has been cleaned and transformed.
+
+ETL:
+Extract, Transform and Load.
+
+Data Visualization:
+Presenting information through charts and graphs.
+
+Business Insights:
+Useful findings derived from data analysis.
+
+
+==================================================
+MOST IMPORTANT DIFFERENCES – QUICK REVISION
+==================================================
+
+1. NumPy Array vs Python List
+
+NumPy Array:
+Optimized for numerical operations and generally stores
+elements of a common data type.
+
+Python List:
+Can store different data types and is a general-purpose
+collection.
+
+2. Series vs DataFrame
+
+Series:
+One-dimensional labelled structure.
+
+DataFrame:
+Two-dimensional labelled structure.
+
+3. loc[] vs iloc[]
+
+loc[]:
+Selects data using labels.
+
+iloc[]:
+Selects data using integer positions.
+
+4. dropna() vs fillna()
+
+dropna():
+Removes missing records.
+
+fillna():
+Replaces missing values.
+
+5. Merge vs Join vs Concat
+
+Merge:
+Combines using common keys.
+
+Join:
+Combines using indexes by default.
+
+Concat:
+Combines along rows or columns.
+
+6. GroupBy vs Aggregation
+
+GroupBy:
+Divides data into groups.
+
+Aggregation:
+Summarizes data using functions.
+
+7. Mean vs Median
+
+Mean:
+Arithmetic average.
+
+Median:
+Middle value in sorted data.
+
+8. apply() vs map()
+
+apply():
+Applies a function to a Series or DataFrame axis.
+
+map():
+Maps values in a Series using a function, dictionary
+or another Series.
+
+
+==================================================
+IMPORTANT PYTHON CODING QUESTIONS – DATA ANALYTICS
+==================================================
+
+Q1. Create a NumPy Array
+
+import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr)
+
+
+Q2. Find Mean and Median
+
+arr = np.array([10, 20, 30, 40, 50])
+
+print(np.mean(arr))
+print(np.median(arr))
+
+
+Q3. Create a Pandas DataFrame
+
+import pandas as pd
+
+data = {
+    'Name': ['Aman', 'Rahul', 'Ravi'],
+    'Salary': [30000, 40000, 35000]
+}
+
+df = pd.DataFrame(data)
+print(df)
+
+
+Q4. Find Missing Values
+
+print(df.isnull().sum())
+
+
+Q5. Remove Duplicate Records
+
+df = df.drop_duplicates()
+
+
+Q6. Fill Missing Values with Mean
+
+df['Salary'] = df['Salary'].fillna(df['Salary'].mean())
+
+
+Q7. Filter Salary Greater Than 30000
+
+result = df[df['Salary'] > 30000]
+
+
+Q8. Sort Salary in Descending Order
+
+result = df.sort_values('Salary', ascending=False)
+
+
+Q9. Calculate Department-wise Average Salary
+
+result = df.groupby('Department')['Salary'].mean()
+
+
+Q10. Merge Two DataFrames
+
+result = pd.merge(df1, df2, on='ID', how='inner')
+
+
+Q11. Count Unique Values
+
+print(df['City'].value_counts())
+
+
+Q12. Select Specific Columns
+
+result = df[['Name', 'Salary']]
+
+
+Q13. Create a New Column
+
+df['Bonus'] = df['Salary'] * 0.10
+
+
+Q14. Find Dataset Information
+
+print(df.info())
+print(df.describe())
+
+
+==================================================
+FINAL INTERVIEW REVISION – PHASE 3
+==================================================
+
+1. What is NumPy?
+2. What is ndarray?
+3. Difference between List and NumPy Array?
+4. What is Broadcasting?
+5. What is Pandas?
+6. Difference between Series and DataFrame?
+7. Difference between loc and iloc?
+8. What is Data Cleaning?
+9. How do you handle missing values?
+10. Difference between dropna and fillna?
+11. How do you remove duplicates?
+12. What is Data Import and Export?
+13. What is GroupBy?
+14. What is Aggregation?
+15. Difference between Merge and Concat?
+16. What is Data Manipulation?
+17. What is EDA?
+18. What is Correlation?
+19. What is an Outlier?
+20. What is ETL?
+21. Difference between Mean and Median?
+22. What is a Pivot Table?
+23. Difference between Bar Chart and Histogram?
+24. What is Broadcasting in NumPy?
+25. What is the purpose of df.describe()?
+
+==================================================
+END OF PHASE 3
+==================================================
