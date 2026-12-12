@@ -1,0 +1,1779 @@
+============================================================
+JAVASCRIPT COMPLETE NOTES
+Advanced Concepts + Important Code + Interview Revision
+============================================================
+
+------------------------------------------------------------
+1. BASIC CONCEPTS (QUICK REVISION)
+------------------------------------------------------------
+
+1. var, let, const
+
+var   = Function scoped, can be redeclared and updated.
+let   = Block scoped, can be updated but not redeclared
+        in the same scope.
+const = Block scoped, cannot be reassigned.
+
+Example:
+
+var a = 10;
+let b = 20;
+const c = 30;
+
+2. Data Types
+
+Primitive:
+String, Number, Boolean, Undefined, Null, BigInt, Symbol.
+
+Non-Primitive:
+Object, Array, Function.
+
+3. == vs ===
+
+==  : Compares values after type conversion.
+=== : Compares value and type (strict equality).
+
+5 == "5"   // true
+5 === "5"  // false
+
+4. null vs undefined
+
+null      = Intentionally empty value.
+undefined = Variable declared but not assigned.
+
+5. Truthy and Falsy Values
+
+Falsy values:
+false, 0, -0, 0n, "", null, undefined, NaN.
+
+All other values are generally truthy.
+[] and {} are truthy.
+
+6. Type Conversion
+
+Number("123")  // 123
+String(123)    // "123"
+Boolean(1)     // true
+parseInt("25") // 25
+parseFloat("2.5") // 2.5
+
+
+============================================================
+2. SCOPE AND HOISTING
+============================================================
+
+A. Scope
+
+Definition:
+Scope determines where a variable can be accessed.
+
+Types:
+
+1. Global Scope
+   Accessible throughout the program.
+
+2. Function Scope
+   Variables declared inside a function.
+
+3. Block Scope
+   Variables declared inside {} using let or const.
+
+Example:
+
+let global = 100;
+
+function test() {
+    let local = 20;
+
+    if (true) {
+        let block = 10;
+        console.log(block);
+    }
+
+    console.log(local);
+}
+
+test();
+
+B. Hoisting
+
+Definition:
+Hoisting is JavaScript's behavior of processing declarations
+before executing code in their scope.
+
+Example:
+
+console.log(a); // undefined
+var a = 10;
+
+Internally behaves approximately like:
+
+var a;
+console.log(a);
+a = 10;
+
+With let and const:
+
+console.log(b); // ReferenceError
+let b = 20;
+
+C. Temporal Dead Zone (TDZ)
+
+Definition:
+The time between entering a scope and initializing a let/const
+variable is called the Temporal Dead Zone.
+
+Example:
+
+{
+    // TDZ starts
+    console.log(x); // ReferenceError
+    let x = 10;
+    // TDZ ends
+}
+
+IMPORTANT:
+var is initialized with undefined during declaration processing.
+let and const remain uninitialized until their declaration executes.
+
+
+============================================================
+3. CLOSURES
+============================================================
+
+Definition:
+A closure is created when an inner function remembers and
+accesses variables from its outer function's lexical scope,
+even after the outer function has finished executing.
+
+Example:
+
+function outer() {
+    let count = 0;
+
+    function inner() {
+        count++;
+        console.log(count);
+    }
+
+    return inner;
+}
+
+const counter = outer();
+
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+Explanation:
+
+1. outer() executes.
+2. count is initialized to 0.
+3. inner() is returned.
+4. outer() finishes execution.
+5. inner() still remembers count.
+6. Every call updates the same count.
+
+Real Use Cases:
+
+- Data privacy
+- Counters
+- Function factories
+- Event handlers
+- Maintaining state
+
+Data Privacy Example:
+
+function bankAccount() {
+    let balance = 1000;
+
+    return {
+        deposit(amount) {
+            balance += amount;
+        },
+
+        getBalance() {
+            return balance;
+        }
+    };
+}
+
+const account = bankAccount();
+
+account.deposit(500);
+console.log(account.getBalance()); // 1500
+
+// balance cannot be accessed directly.
+
+
+============================================================
+4. CALLBACK FUNCTIONS
+============================================================
+
+Definition:
+A callback is a function passed as an argument to another
+function and executed by that function.
+
+Example:
+
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function message() {
+    console.log("Welcome!");
+}
+
+greet("Rahul", message);
+
+Output:
+Hello Rahul
+Welcome!
+
+Real Use:
+- Event handling
+- Asynchronous operations
+- Array methods
+- API responses
+
+Callback Hell:
+
+Definition:
+Nested callbacks that make code difficult to read and maintain.
+
+Example:
+
+login(function() {
+    getUser(function() {
+        getOrders(function() {
+            getPayment(function() {
+                console.log("Completed");
+            });
+        });
+    });
+});
+
+Solution:
+Promises and async/await.
+
+
+============================================================
+5. HIGHER ORDER FUNCTIONS
+============================================================
+
+Definition:
+A Higher Order Function is a function that either:
+1. Accepts another function as an argument.
+2. Returns another function.
+
+Example:
+
+function calculate(a, b, operation) {
+    return operation(a, b);
+}
+
+function add(x, y) {
+    return x + y;
+}
+
+console.log(calculate(10, 20, add)); // 30
+
+IMPORTANT ARRAY METHODS:
+
+A. map()
+
+Definition:
+Creates a new array by transforming every element.
+
+const nums = [1, 2, 3, 4];
+
+const result = nums.map(n => n * 2);
+
+console.log(result);
+// [2, 4, 6, 8]
+
+B. filter()
+
+Definition:
+Creates a new array containing elements that satisfy a condition.
+
+const nums = [1, 2, 3, 4, 5];
+
+const result = nums.filter(n => n % 2 === 0);
+
+console.log(result);
+// [2, 4]
+
+C. reduce()
+
+Definition:
+Reduces an array to a single accumulated value.
+
+const nums = [1, 2, 3, 4];
+
+const sum = nums.reduce((acc, curr) => {
+    return acc + curr;
+}, 0);
+
+console.log(sum); // 10
+
+Explanation:
+
+acc  = Accumulator.
+curr = Current element.
+0    = Initial accumulator value.
+
+D. find()
+
+Returns the first element satisfying the condition.
+
+const nums = [10, 20, 30];
+
+console.log(nums.find(n => n > 15));
+// 20
+
+E. findIndex()
+
+Returns the index of the first matching element.
+
+console.log(nums.findIndex(n => n > 15));
+// 1
+
+F. some()
+
+Returns true if at least one element satisfies the condition.
+
+console.log(nums.some(n => n > 25));
+// true
+
+G. every()
+
+Returns true if all elements satisfy the condition.
+
+console.log(nums.every(n => n > 5));
+// true
+
+H. forEach()
+
+Executes a function for every array element.
+Returns undefined.
+
+nums.forEach(n => console.log(n));
+
+IMPORTANT DIFFERENCE:
+
+map()     = Transforms and returns a new array.
+filter()  = Selects matching elements.
+reduce()  = Produces one accumulated result.
+find()    = Returns first matching element.
+some()    = At least one condition is true.
+every()   = All conditions are true.
+forEach() = Executes function; does not return a new array.
+
+
+============================================================
+6. THIS KEYWORD
+============================================================
+
+Definition:
+The value of 'this' depends on how a function is called.
+In regular functions, it is determined by the calling context.
+
+Example 1: Object Method
+
+const user = {
+    name: "Aman",
+
+    show() {
+        console.log(this.name);
+    }
+};
+
+user.show(); // Aman
+
+Example 2: Regular Function
+
+function show() {
+    console.log(this);
+}
+
+show();
+
+In strict mode, this is undefined in a regular function call.
+
+Example 3: Arrow Function
+
+const user = {
+    name: "Aman",
+
+    show: () => {
+        console.log(this.name);
+    }
+};
+
+Arrow functions do not have their own this.
+They inherit this from the surrounding lexical scope.
+
+IMPORTANT:
+Arrow functions should not be used as object methods when
+you need this to refer to that object.
+
+Example 4: call(), apply(), bind()
+
+Definition:
+These methods explicitly set the this value of a function.
+
+const person = {
+    name: "Aman"
+};
+
+function greet(city) {
+    console.log(this.name, city);
+}
+
+A. call()
+
+greet.call(person, "Mohali");
+
+B. apply()
+
+greet.apply(person, ["Mohali"]);
+
+C. bind()
+
+const newFunc = greet.bind(person, "Mohali");
+newFunc();
+
+Difference:
+
+call()  = Calls function immediately with arguments separately.
+apply() = Calls function immediately with arguments as an array.
+bind()  = Returns a new function with bound this.
+
+
+============================================================
+7. PROMISES
+============================================================
+
+Definition:
+A Promise represents the eventual completion or failure
+of an asynchronous operation.
+
+Promise States:
+
+1. Pending   = Operation not completed.
+2. Fulfilled = Operation completed successfully.
+3. Rejected  = Operation failed.
+
+Example:
+
+const promise = new Promise((resolve, reject) => {
+
+    let success = true;
+
+    if (success) {
+        resolve("Data received");
+    } else {
+        reject("Something went wrong");
+    }
+
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error))
+    .finally(() => console.log("Completed"));
+
+IMPORTANT METHODS:
+
+1. then()     = Handles successful result.
+2. catch()    = Handles rejection/errors.
+3. finally()  = Executes after settlement.
+4. Promise.all() = Waits for all promises to fulfill;
+                   rejects if any input rejects.
+5. Promise.allSettled() = Waits for all promises to settle.
+6. Promise.race() = Settles with the first settled promise.
+7. Promise.any() = Fulfills with the first fulfilled promise;
+                   rejects if all inputs reject.
+
+Promise.all Example:
+
+const p1 = Promise.resolve(10);
+const p2 = Promise.resolve(20);
+const p3 = Promise.resolve(30);
+
+Promise.all([p1, p2, p3])
+    .then(result => console.log(result));
+
+// [10, 20, 30]
+
+Promise.allSettled Example:
+
+Promise.allSettled([p1, p2, p3])
+    .then(result => console.log(result));
+
+IMPORTANT:
+Promise.all() fails fast on rejection.
+Promise.allSettled() gives the outcome of every promise.
+
+
+============================================================
+8. ASYNC AND AWAIT
+============================================================
+
+Definition:
+async/await provides a cleaner way to write asynchronous
+code using Promises.
+
+Rules:
+- async function always returns a Promise.
+- await pauses execution inside the async function until
+  the awaited Promise settles.
+- await does not block the entire JavaScript thread.
+
+Example:
+
+function getData() {
+    return new Promise(resolve => {
+        setTimeout(() => {
+            resolve("Data received");
+        }, 2000);
+    });
+}
+
+async function fetchData() {
+
+    try {
+        const result = await getData();
+        console.log(result);
+
+    } catch (error) {
+        console.log(error);
+    }
+
+}
+
+fetchData();
+
+IMPORTANT:
+try/catch is used for handling errors in async/await code.
+
+Sequential vs Parallel Execution:
+
+Sequential:
+
+const a = await fetch(url1);
+const b = await fetch(url2);
+
+Second request starts after first completes.
+
+Parallel:
+
+const [a, b] = await Promise.all([
+    fetch(url1),
+    fetch(url2)
+]);
+
+Both requests are started without waiting for each other.
+
+
+============================================================
+9. EVENT LOOP
+============================================================
+
+Definition:
+The Event Loop coordinates synchronous code, asynchronous
+callbacks, the call stack and task queues in JavaScript.
+
+IMPORTANT COMPONENTS:
+
+1. Call Stack:
+   Executes synchronous code.
+
+2. Web APIs / Runtime APIs:
+   Handle timers, network requests and browser events.
+
+3. Microtask Queue:
+   Handles Promise callbacks and queueMicrotask callbacks.
+
+4. Task Queue:
+   Handles tasks such as setTimeout and setInterval callbacks.
+
+5. Event Loop:
+   Coordinates when queued callbacks can execute.
+
+Execution Priority:
+
+Synchronous Code
+       |
+       v
+Microtasks
+       |
+       v
+Next Task (Macrotask)
+       |
+       v
+Microtasks Again
+
+Example:
+
+console.log("A");
+
+setTimeout(() => {
+    console.log("B");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("C");
+});
+
+console.log("D");
+
+Output:
+A
+D
+C
+B
+
+Explanation:
+
+1. A executes synchronously.
+2. setTimeout callback is scheduled as a task.
+3. Promise callback enters microtask queue.
+4. D executes synchronously.
+5. Microtask C executes.
+6. Timer callback B executes later.
+
+IMPORTANT:
+Microtasks are processed before the next task.
+A zero-millisecond timer does not execute immediately.
+
+
+============================================================
+10. PROTOTYPES AND PROTOTYPAL INHERITANCE
+============================================================
+
+Definition:
+Every ordinary JavaScript object has an internal prototype
+link (or null). JavaScript searches this prototype chain
+when a property is not found directly on the object.
+
+Example:
+
+const person = {
+    greet() {
+        console.log("Hello");
+    }
+};
+
+const student = Object.create(person);
+
+student.name = "Aman";
+
+student.greet(); // Hello
+
+Explanation:
+
+1. person contains greet().
+2. student is created with person as its prototype.
+3. student does not have its own greet().
+4. JavaScript searches its prototype.
+5. greet() is found and executed.
+
+Prototype Chain:
+
+student
+   |
+   v
+person
+   |
+   v
+Object.prototype
+   |
+   v
+null
+
+Constructor Function Example:
+
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.greet = function() {
+    console.log("Hello " + this.name);
+};
+
+const p1 = new Person("Aman");
+p1.greet();
+
+IMPORTANT:
+Prototype inheritance allows objects to share methods
+without duplicating those methods on every instance.
+
+
+============================================================
+11. CLASSES AND INHERITANCE
+============================================================
+
+Definition:
+Classes provide syntax for creating objects and implementing
+inheritance in JavaScript. They work on top of prototypes.
+
+Example:
+
+class Person {
+
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log("Hello " + this.name);
+    }
+
+}
+
+class Student extends Person {
+
+    constructor(name, course) {
+        super(name);
+        this.course = course;
+    }
+
+    showCourse() {
+        console.log(this.course);
+    }
+
+}
+
+const s1 = new Student("Aman", "IT");
+
+s1.greet();
+s1.showCourse();
+
+IMPORTANT KEYWORDS:
+
+class    = Defines a class.
+constructor = Initializes an object.
+extends  = Creates inheritance.
+super()  = Calls parent constructor.
+static   = Defines a class-level method/property.
+this     = Refers to the current instance in this context.
+
+Static Example:
+
+class MathUtil {
+
+    static add(a, b) {
+        return a + b;
+    }
+
+}
+
+console.log(MathUtil.add(10, 20)); // 30
+
+IMPORTANT:
+Static methods are called on the class, not on its instances.
+
+
+============================================================
+12. DESTRUCTURING, SPREAD AND REST
+============================================================
+
+A. Destructuring
+
+Definition:
+Extracts values from arrays or properties from objects
+into separate variables.
+
+Array:
+
+const arr = [10, 20, 30];
+
+const [a, b, c] = arr;
+
+console.log(a, b, c);
+
+Object:
+
+const user = {
+    name: "Aman",
+    age: 22
+};
+
+const { name, age } = user;
+
+console.log(name, age);
+
+B. Spread Operator (...)
+
+Definition:
+Expands elements of an iterable or enumerable object
+into another array, object or function call.
+
+Array Example:
+
+const a = [1, 2, 3];
+const b = [...a, 4, 5];
+
+console.log(b);
+// [1, 2, 3, 4, 5]
+
+Object Example:
+
+const user = {
+    name: "Aman",
+    age: 22
+};
+
+const updatedUser = {
+    ...user,
+    city: "Mohali"
+};
+
+C. Rest Operator (...)
+
+Definition:
+Collects multiple remaining values into a single array
+or object.
+
+Function Example:
+
+function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(10, 20, 30)); // 60
+
+IMPORTANT DIFFERENCE:
+
+Spread = Expands values.
+Rest   = Collects values.
+
+IMPORTANT:
+Spread creates a shallow copy, not a deep copy.
+
+
+============================================================
+13. SHALLOW COPY VS DEEP COPY
+============================================================
+
+Definition:
+
+Shallow Copy:
+Copies the outer object, but nested objects remain shared
+references.
+
+Deep Copy:
+Copies nested objects as well, so changes to nested data
+do not affect the original.
+
+Shallow Copy Example:
+
+const original = {
+    name: "Aman",
+    address: {
+        city: "Mohali"
+    }
+};
+
+const copy = { ...original };
+
+copy.address.city = "Delhi";
+
+console.log(original.address.city);
+// Delhi
+
+Reason:
+Nested address object is shared.
+
+Deep Copy Example:
+
+const original = {
+    name: "Aman",
+    address: {
+        city: "Mohali"
+    }
+};
+
+const copy = structuredClone(original);
+
+copy.address.city = "Delhi";
+
+console.log(original.address.city);
+// Mohali
+
+IMPORTANT:
+structuredClone() supports many built-in types and circular
+references, but not every JavaScript value (for example,
+functions and DOM nodes).
+
+
+============================================================
+14. MAP, SET, WEAKMAP AND WEAKSET
+============================================================
+
+A. Map
+
+Definition:
+Map stores key-value pairs. Keys can be values of any type.
+
+const map = new Map();
+
+map.set("name", "Aman");
+map.set("age", 22);
+
+console.log(map.get("name"));
+console.log(map.has("age"));
+
+map.delete("age");
+
+Important Methods:
+set(), get(), has(), delete(), clear(), size.
+
+B. Set
+
+Definition:
+Set stores unique values and automatically removes duplicates.
+
+const nums = new Set([1, 2, 2, 3, 3]);
+
+console.log(nums);
+// Set(3) {1, 2, 3}
+
+nums.add(4);
+nums.delete(2);
+nums.has(3);
+
+Remove Duplicates:
+
+const arr = [1, 2, 2, 3, 3, 4];
+
+const unique = [...new Set(arr)];
+
+console.log(unique);
+// [1, 2, 3, 4]
+
+C. WeakMap
+
+Definition:
+Stores key-value pairs where keys must be objects.
+Keys are weakly held, allowing garbage collection when
+there are no other references to them.
+
+D. WeakSet
+
+Definition:
+Stores objects as unique values with weak references.
+
+IMPORTANT DIFFERENCE:
+
+Map     = Any type of key, iterable.
+Set     = Unique values, iterable.
+WeakMap = Object keys only, not iterable.
+WeakSet = Object values only, not iterable.
+
+
+============================================================
+15. OPTIONAL CHAINING AND NULLISH COALESCING
+============================================================
+
+A. Optional Chaining (?.)
+
+Definition:
+Safely accesses nested properties or calls methods.
+Returns undefined if the value before ?. is null or undefined.
+
+Example:
+
+const user = {
+    profile: {
+        name: "Aman"
+    }
+};
+
+console.log(user.profile?.name); // Aman
+console.log(user.address?.city); // undefined
+
+B. Nullish Coalescing (??)
+
+Definition:
+Returns the right-hand value only when the left-hand
+value is null or undefined.
+
+Example:
+
+let username = null;
+
+console.log(username ?? "Guest");
+// Guest
+
+Difference between || and ??:
+
+console.log(0 || 100);  // 100
+console.log(0 ?? 100); // 0
+
+|| uses any falsy value.
+?? uses only null or undefined.
+
+
+============================================================
+16. EVENT BUBBLING, CAPTURING AND DELEGATION
+============================================================
+
+A. Event Bubbling
+
+Definition:
+An event propagates from the target element upward through
+its ancestors.
+
+B. Event Capturing
+
+Definition:
+An event propagates from the outer ancestor down toward
+the target element.
+
+C. Event Delegation
+
+Definition:
+Attaching one event listener to a parent element to handle
+events from its child elements using event bubbling.
+
+Example:
+
+document.getElementById("list").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target.matches("li")) {
+            console.log(event.target.textContent);
+        }
+
+    }
+);
+
+HTML:
+
+<ul id="list">
+    <li>JavaScript</li>
+    <li>React</li>
+    <li>Node.js</li>
+</ul>
+
+Advantages:
+
+1. Fewer event listeners.
+2. Works for dynamically added child elements.
+3. Reduces unnecessary event handlers.
+
+IMPORTANT METHODS:
+
+event.target:
+The actual element that triggered the event.
+
+event.currentTarget:
+The element on which the event listener is attached.
+
+event.stopPropagation():
+Stops further propagation.
+
+event.preventDefault():
+Prevents the browser's default action.
+
+Capturing Example:
+
+element.addEventListener("click", handler, true);
+
+Bubbling is the default when the third argument is false.
+
+
+============================================================
+17. DEBOUNCING AND THROTTLING
+============================================================
+
+A. Debouncing
+
+Definition:
+Debouncing delays function execution until a specified
+period has passed without another call.
+
+Use Cases:
+- Search suggestions
+- Search input API calls
+- Window resize handling
+
+Example:
+
+function debounce(fn, delay) {
+
+    let timer;
+
+    return function(...args) {
+
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            fn.apply(this, args);
+        }, delay);
+
+    };
+}
+
+function search(value) {
+    console.log("Searching:", value);
+}
+
+const optimizedSearch = debounce(search, 500);
+
+optimizedSearch("Java");
+optimizedSearch("JavaScript");
+
+Only the last call executes if no new call occurs
+within 500 milliseconds.
+
+B. Throttling
+
+Definition:
+Throttling ensures a function executes at most once
+during a specified time interval.
+
+Use Cases:
+- Scroll events
+- Mouse movement
+- Resize events
+
+Example:
+
+function throttle(fn, delay) {
+
+    let lastCall = 0;
+
+    return function(...args) {
+
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+            lastCall = now;
+            fn.apply(this, args);
+        }
+
+    };
+}
+
+function handleScroll() {
+    console.log("Scrolling");
+}
+
+const optimizedScroll = throttle(handleScroll, 1000);
+
+IMPORTANT DIFFERENCE:
+
+Debouncing:
+Executes after calls stop for a given delay.
+
+Throttling:
+Limits execution frequency during repeated calls.
+
+
+============================================================
+18. ERROR HANDLING
+============================================================
+
+Definition:
+Error handling manages runtime errors without unexpectedly
+terminating normal program execution.
+
+A. try-catch-finally
+
+try {
+    let result = 10 / 0;
+    console.log(result);
+
+} catch (error) {
+    console.log("Error:", error.message);
+
+} finally {
+    console.log("Execution completed");
+}
+
+B. throw
+
+Definition:
+Used to manually generate an error.
+
+function checkAge(age) {
+
+    if (age < 18) {
+        throw new Error("Not eligible");
+    }
+
+    return "Eligible";
+}
+
+try {
+    console.log(checkAge(16));
+} catch (error) {
+    console.log(error.message);
+}
+
+C. Custom Error
+
+class ValidationError extends Error {
+
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+
+}
+
+try {
+    throw new ValidationError("Invalid input");
+} catch (error) {
+    console.log(error.name);
+    console.log(error.message);
+}
+
+
+============================================================
+19. ES MODULES
+============================================================
+
+Definition:
+Modules allow JavaScript code to be divided into reusable
+files using export and import.
+
+A. Named Export
+
+math.js:
+
+export function add(a, b) {
+    return a + b;
+}
+
+export const pi = 3.14;
+
+main.js:
+
+import { add, pi } from "./math.js";
+
+console.log(add(10, 20));
+console.log(pi);
+
+B. Default Export
+
+user.js:
+
+export default function greet() {
+    console.log("Hello");
+}
+
+main.js:
+
+import greet from "./user.js";
+
+greet();
+
+IMPORTANT DIFFERENCE:
+
+Named Export:
+Can export multiple values.
+Imported using the exported name (or alias).
+
+Default Export:
+One default export per module.
+Can be imported with any local name.
+
+
+============================================================
+20. GENERATORS AND ITERATORS
+============================================================
+
+A. Iterator
+
+Definition:
+An iterator is an object that provides a next() method.
+It returns an object containing value and done.
+
+Example:
+
+const arr = [10, 20, 30];
+
+const iterator = arr[Symbol.iterator]();
+
+console.log(iterator.next());
+// { value: 10, done: false }
+
+console.log(iterator.next());
+// { value: 20, done: false }
+
+B. Generator
+
+Definition:
+A generator is a special function that can pause and resume
+its execution using yield.
+
+Example:
+
+function* numbers() {
+
+    yield 1;
+    yield 2;
+    yield 3;
+
+}
+
+const gen = numbers();
+
+console.log(gen.next());
+console.log(gen.next());
+console.log(gen.next());
+
+Output:
+
+{ value: 1, done: false }
+{ value: 2, done: false }
+{ value: 3, done: false }
+
+IMPORTANT:
+function* defines a generator.
+yield pauses execution and provides a value.
+next() resumes generator execution.
+
+
+============================================================
+21. MEMORY MANAGEMENT AND GARBAGE COLLECTION
+============================================================
+
+Definition:
+JavaScript automatically manages memory allocation and
+releases memory that is no longer reachable.
+
+Garbage Collection:
+The engine identifies unreachable objects and reclaims
+their memory.
+
+Common Causes of Memory Leaks:
+
+1. Unremoved event listeners.
+2. Unnecessary global variables.
+3. Timers that are never cleared.
+4. Unwanted references to large objects.
+5. Closures retaining unnecessary data.
+
+Example:
+
+const timer = setInterval(() => {
+    console.log("Running");
+}, 1000);
+
+// Stop timer when no longer required.
+clearInterval(timer);
+
+IMPORTANT:
+JavaScript commonly uses reachability-based garbage collection.
+Developers should avoid retaining unnecessary references.
+
+
+============================================================
+22. IMPORTANT JAVASCRIPT OUTPUT QUESTIONS
+============================================================
+
+Q1.
+
+console.log(typeof null);
+
+Output:
+object
+
+Reason:
+Historical JavaScript behavior; null is a primitive value.
+
+Q2.
+
+console.log([] == false);
+
+Output:
+true
+
+Reason:
+Loose equality performs type conversion.
+
+Q3.
+
+console.log([] === false);
+
+Output:
+false
+
+Reason:
+Different types.
+
+Q4.
+
+console.log("5" + 2);
+console.log("5" - 2);
+
+Output:
+52
+3
+
+Reason:
++ can perform string concatenation.
+- performs numeric conversion.
+
+Q5.
+
+console.log(1 + "2" + 3);
+
+Output:
+123
+
+Q6.
+
+console.log(1 + 2 + "3");
+
+Output:
+33
+
+Q7.
+
+console.log(typeof NaN);
+
+Output:
+number
+
+Q8.
+
+console.log(Boolean([]));
+console.log(Boolean({}));
+
+Output:
+true
+true
+
+Q9.
+
+let a = [1, 2, 3];
+let b = a;
+
+b.push(4);
+
+console.log(a);
+
+Output:
+[1, 2, 3, 4]
+
+Reason:
+Both variables reference the same array.
+
+Q10.
+
+console.log(0.1 + 0.2);
+
+Output:
+0.30000000000000004
+
+Reason:
+Floating-point precision limitations.
+
+
+============================================================
+23. IMPORTANT CODING QUESTIONS FOR INTERVIEW
+============================================================
+
+1. Reverse a String
+
+function reverseString(str) {
+    return str.split("").reverse().join("");
+}
+
+console.log(reverseString("hello"));
+// olleh
+
+
+2. Check Palindrome
+
+function isPalindrome(str) {
+
+    return str === str.split("").reverse().join("");
+
+}
+
+console.log(isPalindrome("madam"));
+// true
+
+
+3. Find Duplicate Elements
+
+function findDuplicates(arr) {
+
+    const seen = new Set();
+    const duplicates = new Set();
+
+    for (let num of arr) {
+
+        if (seen.has(num)) {
+            duplicates.add(num);
+        } else {
+            seen.add(num);
+        }
+
+    }
+
+    return [...duplicates];
+}
+
+console.log(findDuplicates([1, 2, 2, 3, 4, 4]));
+// [2, 4]
+
+
+4. Remove Duplicates
+
+function removeDuplicates(arr) {
+    return [...new Set(arr)];
+}
+
+console.log(removeDuplicates([1, 2, 2, 3]));
+// [1, 2, 3]
+
+
+5. Find Frequency of Elements
+
+function frequency(arr) {
+
+    const map = new Map();
+
+    for (let num of arr) {
+        map.set(num, (map.get(num) || 0) + 1);
+    }
+
+    return map;
+}
+
+console.log(frequency([1, 2, 2, 3, 3, 3]));
+
+
+6. Find Second Largest Number
+
+function secondLargest(arr) {
+
+    const unique = [...new Set(arr)];
+
+    unique.sort((a, b) => b - a);
+
+    return unique.length >= 2 ? unique[1] : null;
+}
+
+console.log(secondLargest([10, 20, 30, 30, 40]));
+// 30
+
+
+7. Check Anagram
+
+function isAnagram(a, b) {
+
+    const sortString = str =>
+        str.split("").sort().join("");
+
+    return sortString(a) === sortString(b);
+}
+
+console.log(isAnagram("listen", "silent"));
+// true
+
+
+8. Flatten Nested Array
+
+const arr = [1, [2, [3, 4]], 5];
+
+console.log(arr.flat(Infinity));
+// [1, 2, 3, 4, 5]
+
+
+9. Find Maximum Number
+
+const arr = [10, 50, 20, 80, 30];
+
+console.log(Math.max(...arr));
+// 80
+
+
+10. Count Vowels
+
+function countVowels(str) {
+
+    const matches = str.match(/[aeiou]/gi);
+
+    return matches ? matches.length : 0;
+}
+
+console.log(countVowels("javascript"));
+// 3
+
+
+============================================================
+24. IMPORTANT DIFFERENCES FOR REVISION
+============================================================
+
+1. var vs let vs const
+
+var:
+Function scoped.
+
+let:
+Block scoped and reassignable.
+
+const:
+Block scoped and cannot be reassigned.
+
+2. == vs ===
+
+==:
+Loose equality with type coercion.
+
+===:
+Strict equality without type coercion.
+
+3. map vs filter vs reduce
+
+map:
+Transforms elements.
+
+filter:
+Selects elements.
+
+reduce:
+Combines elements into one result.
+
+4. Promise vs async/await
+
+Promise:
+Represents an asynchronous operation.
+
+async/await:
+Syntax for working with Promises.
+
+5. call vs apply vs bind
+
+call:
+Arguments separately; executes immediately.
+
+apply:
+Arguments as an array; executes immediately.
+
+bind:
+Returns a new function.
+
+6. null vs undefined
+
+null:
+Intentional absence of value.
+
+undefined:
+Value not assigned.
+
+7. Shallow Copy vs Deep Copy
+
+Shallow:
+Nested references are shared.
+
+Deep:
+Nested data is copied independently.
+
+8. Debounce vs Throttle
+
+Debounce:
+Runs after calls stop.
+
+Throttle:
+Limits execution frequency.
+
+9. Event Bubbling vs Capturing
+
+Bubbling:
+Target to parent.
+
+Capturing:
+Parent to target.
+
+10. forEach vs map
+
+forEach:
+Returns undefined.
+
+map:
+Returns a new array.
+
+11. Spread vs Rest
+
+Spread:
+Expands values.
+
+Rest:
+Collects values.
+
+12. Local Storage vs Session Storage
+
+Local Storage:
+Persists until cleared.
+
+Session Storage:
+Persists for the page session.
+
+Both store string key-value pairs.
+
+
+============================================================
+25. MOST IMPORTANT TOPICS FOR INTERVIEW
+============================================================
+
+HIGH PRIORITY:
+
+1. Closures
+2. Hoisting and TDZ
+3. Scope
+4. map(), filter(), reduce()
+5. Promises
+6. Async/Await
+7. Event Loop
+8. this keyword
+9. call(), apply(), bind()
+10. Shallow vs Deep Copy
+11. Spread and Rest
+12. Prototypes and Inheritance
+13. Event Bubbling and Delegation
+14. Debouncing and Throttling
+15. == vs === and Type Coercion
+
+MEDIUM PRIORITY:
+
+16. Map and Set
+17. Optional Chaining
+18. Nullish Coalescing
+19. Generators and Iterators
+20. Error Handling
+21. ES Modules
+22. Memory Management
+23. Classes and Static Methods
+
+REVISION STRATEGY:
+
+First:
+Understand definitions and execution flow.
+
+Second:
+Practice code examples without looking at notes.
+
+Third:
+Solve output-based questions.
+
+Fourth:
+Explain every advanced topic in your own words.
+
+Fifth:
+Practice JavaScript coding questions.
+============================================================
+END OF NOTES
+============================================================
