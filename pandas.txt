@@ -1,0 +1,1289 @@
+============================================================
+PANDAS – COMPLETE NOTES
+Python Data Analytics + Interview + Revision
+============================================================
+
+------------------------------------------------------------
+1. INTRODUCTION TO PANDAS
+------------------------------------------------------------
+
+Definition:
+Pandas is a Python library used for data manipulation,
+data cleaning, data analysis and data processing.
+
+Installation:
+pip install pandas
+
+Import:
+import pandas as pd
+import numpy as np
+
+IMPORTANT DATA STRUCTURES:
+
+1. Series:
+   One-dimensional labeled array.
+
+2. DataFrame:
+   Two-dimensional labeled table containing rows and columns.
+
+Example:
+
+import pandas as pd
+
+data = {
+    "Name": ["Aman", "Rahul", "Shreya"],
+    "Age": [22, 23, 21],
+    "Salary": [30000, 40000, 35000]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+
+------------------------------------------------------------
+2. SERIES AND DATAFRAME
+------------------------------------------------------------
+
+A. Series
+
+Definition:
+A Series is a one-dimensional labeled array.
+
+s = pd.Series([10, 20, 30, 40])
+
+print(s)
+
+Custom Index:
+
+s = pd.Series(
+    [10, 20, 30],
+    index=["A", "B", "C"]
+)
+
+B. DataFrame
+
+Definition:
+A DataFrame is a two-dimensional tabular data structure
+with labeled rows and columns.
+
+data = {
+    "Name": ["Aman", "Rahul"],
+    "Age": [22, 23]
+}
+
+df = pd.DataFrame(data)
+
+IMPORTANT:
+
+type(df)       # DataFrame
+df.shape       # Rows and columns
+df.size        # Total elements
+df.ndim        # Number of dimensions
+df.columns     # Column names
+df.index       # Row index
+df.dtypes      # Data types
+
+
+------------------------------------------------------------
+3. IMPORTING AND EXPORTING DATA
+------------------------------------------------------------
+
+Definition:
+Pandas supports reading and writing data in multiple formats.
+
+A. Read CSV:
+
+df = pd.read_csv("data.csv")
+
+B. Read Excel:
+
+df = pd.read_excel("data.xlsx")
+
+C. Read JSON:
+
+df = pd.read_json("data.json")
+
+D. Read SQL:
+
+df = pd.read_sql(query, connection)
+
+E. Save CSV:
+
+df.to_csv("output.csv", index=False)
+
+F. Save Excel:
+
+df.to_excel("output.xlsx", index=False)
+
+G. Save JSON:
+
+df.to_json("output.json")
+
+IMPORTANT READ COMMANDS:
+
+pd.read_csv()
+pd.read_excel()
+pd.read_json()
+pd.read_sql()
+pd.read_parquet()
+
+IMPORTANT EXPORT COMMANDS:
+
+df.to_csv()
+df.to_excel()
+df.to_json()
+df.to_sql()
+df.to_parquet()
+
+
+------------------------------------------------------------
+4. INSPECTING DATA
+------------------------------------------------------------
+
+Definition:
+Data inspection helps understand the structure,
+size, columns and statistical properties of a dataset.
+
+Example:
+
+df.head()
+Returns first 5 rows.
+
+df.head(10)
+Returns first 10 rows.
+
+df.tail()
+Returns last 5 rows.
+
+df.sample(5)
+Returns 5 random rows.
+
+df.shape
+Returns rows and columns.
+
+df.info()
+Shows column names, data types and non-null counts.
+
+df.describe()
+Shows descriptive statistics for numerical columns.
+
+df.describe(include="all")
+Includes statistics for categorical columns too.
+
+df.columns
+Returns column names.
+
+df.dtypes
+Returns data types.
+
+df.nunique()
+Counts unique values per column.
+
+df["Name"].unique()
+Returns unique values.
+
+df["Name"].value_counts()
+Counts occurrences of each value.
+
+IMPORTANT:
+info() = Structure and data types.
+describe() = Statistical summary.
+value_counts() = Frequency distribution.
+
+
+------------------------------------------------------------
+5. SELECTING AND FILTERING DATA
+------------------------------------------------------------
+
+Definition:
+Selecting and filtering extracts required rows and
+columns from a DataFrame.
+
+A. Select Single Column:
+
+df["Name"]
+
+B. Select Multiple Columns:
+
+df[["Name", "Age"]]
+
+C. Select Rows Using loc:
+
+Definition:
+loc selects data using row and column labels.
+
+df.loc[0]
+df.loc[0:2, ["Name", "Age"]]
+
+D. Select Rows Using iloc:
+
+Definition:
+iloc selects data using integer positions.
+
+df.iloc[0]
+df.iloc[0:2, 0:2]
+
+E. Filter Rows:
+
+df[df["Age"] > 22]
+
+F. Multiple Conditions:
+
+df[(df["Age"] > 20) & (df["Salary"] > 30000)]
+
+G. OR Condition:
+
+df[(df["Age"] > 22) | (df["Salary"] > 35000)]
+
+H. isin():
+
+Checks whether values belong to a given list.
+
+df[df["Name"].isin(["Aman", "Rahul"])]
+
+I. between():
+
+Filters values within a range.
+
+df[df["Age"].between(20, 25)]
+
+J. query():
+
+Filters rows using an expression.
+
+df.query("Age > 22")
+
+IMPORTANT DIFFERENCE:
+
+loc  = Label-based selection.
+iloc = Position-based selection.
+
+
+------------------------------------------------------------
+6. DATA CLEANING
+------------------------------------------------------------
+
+Definition:
+Data cleaning identifies and corrects missing, duplicate,
+incorrect and inconsistent values.
+
+A. Missing Values
+
+Definition:
+Missing values represent unavailable or unknown data.
+
+Check Missing Values:
+
+df.isnull()
+
+Count Missing Values:
+
+df.isnull().sum()
+
+Check Non-Missing Values:
+
+df.notnull()
+
+B. Remove Missing Values:
+
+df.dropna()
+
+Remove Rows with Any Missing Value:
+
+df.dropna(axis=0)
+
+Remove Columns with Missing Values:
+
+df.dropna(axis=1)
+
+C. Fill Missing Values:
+
+df.fillna(0)
+
+Fill With Mean:
+
+df["Salary"] = df["Salary"].fillna(
+    df["Salary"].mean()
+)
+
+Fill With Median:
+
+df["Age"] = df["Age"].fillna(
+    df["Age"].median()
+)
+
+Fill With Mode:
+
+df["City"] = df["City"].fillna(
+    df["City"].mode()[0]
+)
+
+D. Forward Fill:
+
+df.ffill()
+
+Definition:
+Fills missing values using the previous valid value.
+
+E. Backward Fill:
+
+df.bfill()
+
+Definition:
+Fills missing values using the next valid value.
+
+F. Remove Duplicates:
+
+df.drop_duplicates()
+
+Check Duplicates:
+
+df.duplicated()
+
+Count Duplicates:
+
+df.duplicated().sum()
+
+G. Replace Values:
+
+df["Gender"] = df["Gender"].replace(
+    "M", "Male"
+)
+
+H. Rename Columns:
+
+df.rename(
+    columns={"Name": "Employee_Name"},
+    inplace=True
+)
+
+I. Change Data Type:
+
+df["Age"] = df["Age"].astype(int)
+
+J. Remove Unnecessary Column:
+
+df.drop(columns=["Age"], inplace=True)
+
+IMPORTANT:
+Do not fill all missing values with zero blindly.
+Choose mean, median, mode or another method according
+to the data and business requirement.
+
+
+------------------------------------------------------------
+7. GROUPBY AND AGGREGATION
+------------------------------------------------------------
+
+Definition:
+groupby() divides data into groups based on one or more
+columns and applies operations to each group.
+
+Example:
+
+data = {
+    "Department": ["IT", "HR", "IT", "HR"],
+    "Salary": [40000, 30000, 50000, 35000]
+}
+
+df = pd.DataFrame(data)
+
+A. Group By:
+
+df.groupby("Department")["Salary"].mean()
+
+Output:
+Department
+HR    32500
+IT    45000
+
+B. Sum:
+
+df.groupby("Department")["Salary"].sum()
+
+C. Count:
+
+df.groupby("Department")["Salary"].count()
+
+D. Multiple Aggregations:
+
+df.groupby("Department")["Salary"].agg(
+    ["sum", "mean", "min", "max", "count"]
+)
+
+E. Multiple Columns:
+
+df.groupby(
+    ["Department", "City"]
+)["Salary"].mean()
+
+F. Named Aggregation:
+
+df.groupby("Department").agg(
+    Average_Salary=("Salary", "mean"),
+    Maximum_Salary=("Salary", "max"),
+    Total_Employees=("Salary", "count")
+)
+
+IMPORTANT:
+groupby() is frequently used for department-wise,
+category-wise and region-wise analysis.
+
+
+------------------------------------------------------------
+8. SORTING DATA
+------------------------------------------------------------
+
+Definition:
+Sorting arranges rows according to selected columns.
+
+A. Sort Ascending:
+
+df.sort_values("Salary")
+
+B. Sort Descending:
+
+df.sort_values("Salary", ascending=False)
+
+C. Sort Multiple Columns:
+
+df.sort_values(
+    ["Department", "Salary"],
+    ascending=[True, False]
+)
+
+D. Sort By Index:
+
+df.sort_index()
+
+E. Get Largest Values:
+
+df.nlargest(3, "Salary")
+
+F. Get Smallest Values:
+
+df.nsmallest(3, "Salary")
+
+
+------------------------------------------------------------
+9. MERGING, JOINING AND CONCATENATION
+------------------------------------------------------------
+
+Definition:
+These operations combine multiple DataFrames.
+
+A. merge()
+
+Definition:
+Combines DataFrames using common columns or keys.
+
+df1 = pd.DataFrame({
+    "ID": [1, 2, 3],
+    "Name": ["Aman", "Rahul", "Shreya"]
+})
+
+df2 = pd.DataFrame({
+    "ID": [1, 2, 4],
+    "Salary": [30000, 40000, 50000]
+})
+
+result = pd.merge(
+    df1,
+    df2,
+    on="ID",
+    how="inner"
+)
+
+B. Join Types:
+
+1. Inner Join:
+   Returns only matching records.
+
+2. Left Join:
+   Returns all left records and matching right records.
+
+3. Right Join:
+   Returns all right records and matching left records.
+
+4. Outer Join:
+   Returns all records from both DataFrames.
+
+Examples:
+
+pd.merge(df1, df2, on="ID", how="inner")
+
+pd.merge(df1, df2, on="ID", how="left")
+
+pd.merge(df1, df2, on="ID", how="right")
+
+pd.merge(df1, df2, on="ID", how="outer")
+
+C. concat()
+
+Definition:
+Combines DataFrames along rows or columns.
+
+Vertical Concatenation:
+
+pd.concat([df1, df2], axis=0)
+
+Horizontal Concatenation:
+
+pd.concat([df1, df2], axis=1)
+
+D. DataFrame.join()
+
+Joins DataFrames using their indexes by default.
+
+df1.join(df2)
+
+IMPORTANT DIFFERENCE:
+
+merge() = Combines using common keys or columns.
+join() = Index-based joining by default.
+concat() = Stacks DataFrames along an axis.
+
+
+------------------------------------------------------------
+10. APPLY, MAP AND REPLACE
+------------------------------------------------------------
+
+A. apply()
+
+Definition:
+Applies a function along a DataFrame axis or to Series values.
+
+Example:
+
+df["Salary"] = df["Salary"].apply(
+    lambda x: x * 1.10
+)
+
+B. map()
+
+Definition:
+Maps values of a Series using a function, dictionary
+or another Series.
+
+df["Gender"] = df["Gender"].map({
+    "M": "Male",
+    "F": "Female"
+})
+
+C. replace()
+
+Replaces specified values in Series or DataFrame.
+
+df["City"] = df["City"].replace(
+    "Chd", "Chandigarh"
+)
+
+IMPORTANT DIFFERENCE:
+
+apply()   = Applies a function.
+map()     = Maps Series values.
+replace() = Replaces specified values.
+
+
+------------------------------------------------------------
+11. PIVOT TABLE AND CROSSTAB
+------------------------------------------------------------
+
+A. pivot_table()
+
+Definition:
+Creates a spreadsheet-style summary using aggregation
+across rows and columns.
+
+Example:
+
+df = pd.DataFrame({
+    "Department": ["IT", "IT", "HR", "HR"],
+    "Gender": ["M", "F", "M", "F"],
+    "Salary": [40000, 45000, 30000, 35000]
+})
+
+table = pd.pivot_table(
+    df,
+    values="Salary",
+    index="Department",
+    columns="Gender",
+    aggfunc="mean"
+)
+
+print(table)
+
+B. crosstab()
+
+Definition:
+Creates a frequency table showing the relationship
+between categorical variables.
+
+pd.crosstab(
+    df["Department"],
+    df["Gender"]
+)
+
+IMPORTANT:
+pivot_table() = Aggregated numerical summaries.
+crosstab() = Frequency/count table by default.
+
+
+------------------------------------------------------------
+12. HANDLING STRING DATA
+------------------------------------------------------------
+
+Definition:
+Pandas provides .str methods for string operations
+on Series.
+
+A. Convert to Lowercase:
+
+df["Name"].str.lower()
+
+B. Convert to Uppercase:
+
+df["Name"].str.upper()
+
+C. Remove Spaces:
+
+df["Name"].str.strip()
+
+D. Find Text:
+
+df["Name"].str.contains("Aman", na=False)
+
+E. Replace Text:
+
+df["Name"].str.replace(
+    "Old",
+    "New",
+    regex=False
+)
+
+F. Split Text:
+
+df["Name"].str.split(" ")
+
+G. Get String Length:
+
+df["Name"].str.len()
+
+H. Starts With:
+
+df["Name"].str.startswith("A")
+
+I. Ends With:
+
+df["Name"].str.endswith("n")
+
+
+------------------------------------------------------------
+13. DATE AND TIME OPERATIONS
+------------------------------------------------------------
+
+Definition:
+Pandas provides datetime functionality to process,
+filter and analyze date/time data.
+
+A. Convert to DateTime:
+
+df["Date"] = pd.to_datetime(df["Date"])
+
+B. Extract Year:
+
+df["Date"].dt.year
+
+C. Extract Month:
+
+df["Date"].dt.month
+
+D. Extract Day:
+
+df["Date"].dt.day
+
+E. Day Name:
+
+df["Date"].dt.day_name()
+
+F. Month Name:
+
+df["Date"].dt.month_name()
+
+G. Filter Dates:
+
+df[df["Date"] >= "2026-01-01"]
+
+H. Date Difference:
+
+df["Difference"] = (
+    df["End_Date"] - df["Start_Date"]
+)
+
+I. Resampling:
+
+Definition:
+Resampling changes the frequency of time-series data.
+
+df.set_index("Date").resample("ME")["Sales"].sum()
+
+ME = Month End frequency.
+
+Other common frequencies:
+D  = Daily
+W  = Weekly
+MS = Month Start
+ME = Month End
+QE = Quarter End
+YE = Year End
+
+
+------------------------------------------------------------
+14. APPLY CUSTOM FUNCTIONS
+------------------------------------------------------------
+
+Definition:
+Custom functions allow business-specific transformations
+to be applied to DataFrame data.
+
+Example:
+
+def salary_category(salary):
+
+    if salary >= 50000:
+        return "High"
+
+    elif salary >= 30000:
+        return "Medium"
+
+    else:
+        return "Low"
+
+df["Category"] = df["Salary"].apply(
+    salary_category
+)
+
+Row-wise Apply:
+
+def calculate_total(row):
+    return row["Price"] * row["Quantity"]
+
+df["Total"] = df.apply(
+    calculate_total,
+    axis=1
+)
+
+IMPORTANT:
+axis=0 applies function column-wise.
+axis=1 applies function row-wise.
+
+For simple arithmetic, prefer vectorized operations
+over row-wise apply() when possible.
+
+
+------------------------------------------------------------
+15. WINDOW FUNCTIONS AND TRANSFORM
+------------------------------------------------------------
+
+Definition:
+Pandas provides rolling, expanding, shift and rank
+operations for analysis across rows.
+
+A. rank()
+
+Definition:
+Assigns ranks to values.
+
+df["Rank"] = df["Salary"].rank(
+    ascending=False,
+    method="dense"
+)
+
+B. shift()
+
+Definition:
+Moves values up or down by a specified number of periods.
+
+df["Previous_Sales"] = df["Sales"].shift(1)
+
+C. diff()
+
+Calculates difference between current and previous values.
+
+df["Difference"] = df["Sales"].diff()
+
+D. pct_change()
+
+Calculates percentage change between current and
+previous values.
+
+df["Growth"] = df["Sales"].pct_change() * 100
+
+E. rolling()
+
+Definition:
+Calculates statistics over a moving window.
+
+df["Moving_Average"] = (
+    df["Sales"].rolling(window=3).mean()
+)
+
+F. expanding()
+
+Definition:
+Calculates cumulative statistics using all observations
+from the beginning up to the current row.
+
+df["Cumulative_Average"] = (
+    df["Sales"].expanding().mean()
+)
+
+G. transform()
+
+Definition:
+Applies a group-wise operation and returns results
+aligned with the original DataFrame index.
+
+df["Department_Avg"] = (
+    df.groupby("Department")["Salary"]
+      .transform("mean")
+)
+
+IMPORTANT DIFFERENCE:
+
+rolling()   = Fixed-size moving window.
+expanding() = Growing window from beginning.
+shift()     = Moves values.
+diff()      = Calculates difference.
+rank()      = Assigns ranks.
+transform() = Returns group-wise results aligned
+              with original rows.
+
+
+------------------------------------------------------------
+16. HANDLING OUTLIERS
+------------------------------------------------------------
+
+Definition:
+Outliers are unusually high or low values compared
+with the general distribution of data.
+
+IQR METHOD:
+
+IQR = Q3 - Q1
+
+Lower Bound = Q1 - 1.5 * IQR
+Upper Bound = Q3 + 1.5 * IQR
+
+Example:
+
+Q1 = df["Salary"].quantile(0.25)
+
+Q3 = df["Salary"].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+
+upper = Q3 + 1.5 * IQR
+
+outliers = df[
+    (df["Salary"] < lower) |
+    (df["Salary"] > upper)
+]
+
+Remove Outliers:
+
+clean_df = df[
+    (df["Salary"] >= lower) &
+    (df["Salary"] <= upper)
+]
+
+IMPORTANT:
+Do not remove outliers blindly.
+First check whether they are errors or valid extreme values.
+
+
+------------------------------------------------------------
+17. PERFORMANCE OPTIMIZATION
+------------------------------------------------------------
+
+Definition:
+Performance optimization improves the speed and memory
+efficiency of Pandas operations.
+
+1. Use Vectorization:
+
+df["Total"] = df["Price"] * df["Quantity"]
+
+Prefer this over row-wise Python loops.
+
+2. Use Efficient Data Types:
+
+df["Age"] = df["Age"].astype("int32")
+
+3. Use Category Data Type:
+
+df["Department"] = df["Department"].astype("category")
+
+4. Read Selected Columns:
+
+df = pd.read_csv(
+    "data.csv",
+    usecols=["Name", "Salary"]
+)
+
+5. Read Large CSV in Chunks:
+
+for chunk in pd.read_csv(
+    "large.csv",
+    chunksize=10000
+):
+    print(chunk.shape)
+
+6. Check Memory Usage:
+
+df.memory_usage(deep=True)
+
+7. Use Query:
+
+df.query("Salary > 30000")
+
+IMPORTANT:
+Vectorized operations are generally faster than
+Python-level row loops.
+
+
+------------------------------------------------------------
+18. COMPLETE DATA ANALYSIS EXAMPLE
+------------------------------------------------------------
+
+import pandas as pd
+import numpy as np
+
+data = {
+    "Name": ["Aman", "Rahul", "Shreya", "Raj"],
+    "Department": ["IT", "HR", "IT", "HR"],
+    "Salary": [40000, 30000, 50000, 35000],
+    "Age": [22, 24, 21, 23]
+}
+
+df = pd.DataFrame(data)
+
+# 1. Inspect Data
+print(df.head())
+print(df.info())
+print(df.describe())
+
+# 2. Check Missing Values
+print(df.isnull().sum())
+
+# 3. Department-wise Average Salary
+print(
+    df.groupby("Department")["Salary"].mean()
+)
+
+# 4. Highest Salary
+print(df["Salary"].max())
+
+# 5. Sort Salary
+print(
+    df.sort_values("Salary", ascending=False)
+)
+
+# 6. Filter IT Employees
+print(df[df["Department"] == "IT"])
+
+# 7. Create Salary Category
+df["Category"] = np.where(
+    df["Salary"] >= 40000,
+    "High",
+    "Low"
+)
+
+# 8. Find Unique Departments
+print(df["Department"].unique())
+
+# 9. Department-wise Count
+print(df["Department"].value_counts())
+
+# 10. Save Cleaned Data
+df.to_csv("cleaned_data.csv", index=False)
+
+
+------------------------------------------------------------
+19. PANDAS VS NUMPY
+------------------------------------------------------------
+
+NUMPY:
+
+1. Mainly used for numerical computing.
+2. Uses ndarray.
+3. Supports multidimensional arrays.
+4. Efficient mathematical operations.
+
+PANDAS:
+
+1. Used for data manipulation and analysis.
+2. Uses Series and DataFrame.
+3. Supports labeled rows and columns.
+4. Provides data cleaning, grouping and merging.
+
+IMPORTANT:
+Pandas is built on top of NumPy and uses NumPy
+for many underlying numerical operations.
+
+
+------------------------------------------------------------
+20. IMPORTANT INTERVIEW QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Pandas?
+
+Pandas is a Python library used for data manipulation,
+cleaning and analysis.
+
+Q2. What is a DataFrame?
+
+A two-dimensional labeled tabular data structure.
+
+Q3. What is a Series?
+
+A one-dimensional labeled array.
+
+Q4. Difference between loc and iloc?
+
+loc uses labels.
+iloc uses integer positions.
+
+Q5. Difference between merge and concat?
+
+merge combines DataFrames using keys.
+concat combines DataFrames along an axis.
+
+Q6. What is groupby()?
+
+It groups records based on selected columns and performs
+aggregations on each group.
+
+Q7. Difference between dropna and fillna?
+
+dropna removes missing values.
+fillna replaces missing values.
+
+Q8. Difference between apply and map?
+
+apply applies a function to Series or DataFrame data.
+map maps values of a Series.
+
+Q9. What is pivot_table()?
+
+It creates an aggregated summary across rows and columns.
+
+Q10. What is vectorization?
+
+Performing operations on arrays or Series without
+explicit Python loops for each element.
+
+Q11. What is an outlier?
+
+An unusually high or low observation.
+
+Q12. What is IQR?
+
+Interquartile Range = Q3 - Q1.
+
+Q13. What is transform()?
+
+It performs group-wise operations and returns results
+aligned with the original index.
+
+Q14. What is rolling()?
+
+It calculates statistics over a moving window.
+
+Q15. What is crosstab()?
+
+It creates a frequency table for categorical variables.
+
+Q16. How do you handle missing values?
+
+Use isnull(), dropna(), fillna(), ffill() and bfill()
+depending on the requirement.
+
+Q17. How do you remove duplicates?
+
+df.drop_duplicates()
+
+Q18. How do you combine two DataFrames?
+
+Using merge(), join() or concat().
+
+Q19. How do you read a CSV file?
+
+pd.read_csv("file.csv")
+
+Q20. How do you optimize Pandas performance?
+
+Use vectorization, efficient data types, selected columns,
+chunk processing and avoid unnecessary loops.
+
+
+============================================================
+21. QUICK COMMAND REVISION
+============================================================
+
+DATA INSPECTION:
+
+df.head()             = First rows
+df.tail()             = Last rows
+df.sample()           = Random rows
+df.info()             = Dataset information
+df.describe()         = Statistical summary
+df.shape              = Rows and columns
+df.columns            = Column names
+df.dtypes             = Data types
+df.nunique()          = Unique count
+df.value_counts()     = Frequency count
+
+SELECTION:
+
+df["Name"]            = Select column
+df[["Name", "Age"]]   = Select multiple columns
+df.loc[]              = Label-based selection
+df.iloc[]             = Position-based selection
+df.query()            = Filter rows
+df.isin()             = Check membership
+df.between()          = Range filtering
+
+CLEANING:
+
+df.isnull()           = Check missing values
+df.notnull()          = Check non-missing values
+df.dropna()           = Remove missing values
+df.fillna()           = Fill missing values
+df.ffill()            = Forward fill
+df.bfill()            = Backward fill
+df.drop_duplicates()  = Remove duplicates
+df.replace()          = Replace values
+df.rename()           = Rename columns
+df.astype()           = Change data type
+
+AGGREGATION:
+
+df.groupby()          = Group data
+df.sum()              = Sum
+df.mean()             = Average
+df.median()           = Median
+df.min()              = Minimum
+df.max()              = Maximum
+df.count()            = Count non-missing values
+df.agg()              = Multiple aggregations
+df.transform()        = Group-wise transformation
+
+SORTING:
+
+df.sort_values()      = Sort values
+df.sort_index()       = Sort index
+df.nlargest()         = Largest records
+df.nsmallest()        = Smallest records
+
+COMBINING:
+
+pd.merge()            = Merge DataFrames
+pd.concat()           = Concatenate DataFrames
+df.join()             = Join DataFrames
+
+ADVANCED:
+
+df.pivot_table()      = Pivot summary
+pd.crosstab()         = Frequency table
+df.rolling()          = Moving window
+df.expanding()        = Growing window
+df.shift()            = Shift values
+df.diff()             = Difference
+df.pct_change()       = Percentage change
+df.rank()             = Rank values
+df.apply()            = Apply function
+df.map()              = Map Series values
+
+STRINGS:
+
+.str.lower()          = Lowercase
+.str.upper()          = Uppercase
+.str.strip()          = Remove outer spaces
+.str.contains()       = Search text
+.str.replace()        = Replace text
+.str.split()          = Split strings
+.str.len()            = String length
+
+DATES:
+
+pd.to_datetime()      = Convert to datetime
+.dt.year              = Extract year
+.dt.month             = Extract month
+.dt.day               = Extract day
+.dt.day_name()        = Day name
+.resample()           = Change time frequency
+
+EXPORT:
+
+pd.read_csv()         = Read CSV
+pd.read_excel()       = Read Excel
+df.to_csv()           = Export CSV
+df.to_excel()         = Export Excel
+df.to_sql()           = Export to SQL
+
+
+============================================================
+22. PREPARATION PRIORITY
+============================================================
+
+VERY HIGH PRIORITY:
+
+1. Series and DataFrame
+2. Data Import and Export
+3. head(), info(), describe()
+4. loc and iloc
+5. Missing Value Handling
+6. drop_duplicates()
+7. groupby() and agg()
+8. merge() and concat()
+9. Sorting and Filtering
+10. apply(), map()
+11. pivot_table()
+12. value_counts() and unique()
+
+ADVANCED PRIORITY:
+
+13. transform()
+14. rolling() and expanding()
+15. shift() and pct_change()
+16. Outlier Detection using IQR
+17. DateTime Operations
+18. String Operations
+19. Performance Optimization
+20. Chunk Processing
+
+INTERVIEW TIP:
+
+For Data Analyst roles, focus especially on:
+
+SQL + Pandas + NumPy + Excel + Power BI.
+
+Pandas practical tasks:
+- Clean a dataset.
+- Find missing values.
+- Remove duplicates.
+- Calculate department-wise average salary.
+- Find top 5 highest-paid employees.
+- Merge two datasets.
+- Create a pivot table.
+- Calculate monthly sales growth.
+- Detect outliers.
+- Export cleaned data to CSV.
+
+============================================================
+END OF PANDAS NOTES
+============================================================

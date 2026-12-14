@@ -1,0 +1,1177 @@
+============================================================
+NUMPY – COMPLETE NOTES
+Python Data Analytics + Interview + Revision
+============================================================
+
+------------------------------------------------------------
+1. INTRODUCTION TO NUMPY
+------------------------------------------------------------
+
+Definition:
+NumPy (Numerical Python) is a Python library used for
+numerical computing, mathematical operations and working
+with multidimensional arrays.
+
+Installation:
+pip install numpy
+
+Import:
+import numpy as np
+
+IMPORTANT:
+NumPy arrays are generally faster and more memory-efficient
+than Python lists for numerical operations.
+
+Main Object:
+ndarray = N-dimensional array.
+
+
+------------------------------------------------------------
+2. CREATING NUMPY ARRAYS
+------------------------------------------------------------
+
+1. Create Array:
+
+arr = np.array([10, 20, 30, 40])
+
+2. Create 2D Array:
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+3. Array of Zeros:
+
+np.zeros((2, 3))
+
+4. Array of Ones:
+
+np.ones((2, 3))
+
+5. Empty Array:
+
+np.empty((2, 3))
+
+6. Array with a Range:
+
+np.arange(1, 10, 2)
+
+Output:
+[1 3 5 7 9]
+
+7. Evenly Spaced Values:
+
+np.linspace(1, 10, 5)
+
+Output:
+[1.  3.25 5.5  7.75 10.]
+
+8. Identity Matrix:
+
+np.eye(3)
+
+9. Constant Array:
+
+np.full((2, 3), 7)
+
+10. Random Array:
+
+np.random.rand(3)
+
+11. Random Integers:
+
+np.random.randint(1, 100, size=5)
+
+12. Random Seed:
+
+np.random.seed(42)
+
+Definition:
+Seed makes random number generation reproducible.
+
+
+------------------------------------------------------------
+3. ARRAY ATTRIBUTES
+------------------------------------------------------------
+
+Definition:
+Attributes provide information about a NumPy array.
+
+Example:
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+IMPORTANT COMMANDS:
+
+arr.ndim
+Returns number of dimensions.
+
+arr.shape
+Returns dimensions of the array.
+
+arr.size
+Returns total number of elements.
+
+arr.dtype
+Returns data type of elements.
+
+arr.itemsize
+Returns memory occupied by each element in bytes.
+
+arr.nbytes
+Returns total memory occupied by array elements.
+
+Example:
+
+print(arr.ndim)      # 2
+print(arr.shape)     # (2, 3)
+print(arr.size)      # 6
+print(arr.dtype)     # int64 (platform dependent)
+print(arr.itemsize)
+print(arr.nbytes)
+
+
+------------------------------------------------------------
+4. INDEXING AND SLICING
+------------------------------------------------------------
+
+Definition:
+Indexing accesses individual elements.
+Slicing extracts a portion of an array.
+
+A. 1D Indexing:
+
+arr = np.array([10, 20, 30, 40])
+
+print(arr[0])   # 10
+print(arr[-1])  # 40
+
+B. Slicing:
+
+print(arr[1:3])
+# [20 30]
+
+print(arr[:2])
+# [10 20]
+
+print(arr[::-1])
+# [40 30 20 10]
+
+C. 2D Indexing:
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+print(arr[0, 1])  # 2
+print(arr[1, 2])  # 6
+
+D. Select Row:
+
+print(arr[0])
+# [1 2 3]
+
+E. Select Column:
+
+print(arr[:, 1])
+# [2 5]
+
+F. Select Multiple Rows:
+
+print(arr[0:2, :])
+
+IMPORTANT:
+arr[row, column]
+: means select all elements along that axis.
+
+
+------------------------------------------------------------
+5. ARRAY RESHAPING
+------------------------------------------------------------
+
+Definition:
+Reshaping changes the dimensions of an array without
+changing its total number of elements.
+
+A. reshape()
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+new_arr = arr.reshape(2, 3)
+
+print(new_arr)
+
+Output:
+[[1 2 3]
+ [4 5 6]]
+
+B. Flatten()
+
+Definition:
+Converts a multidimensional array into a 1D copy.
+
+arr.flatten()
+
+C. ravel()
+
+Definition:
+Returns a flattened 1D array, usually as a view when possible.
+
+arr.ravel()
+
+D. Transpose()
+
+Definition:
+Converts rows into columns and columns into rows.
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+print(arr.T)
+
+Output:
+[[1 4]
+ [2 5]
+ [3 6]]
+
+E. Resize:
+
+np.resize(arr, (3, 2))
+
+F. Add New Axis:
+
+arr = np.array([1, 2, 3])
+
+print(arr[:, np.newaxis])
+
+Output:
+[[1]
+ [2]
+ [3]]
+
+IMPORTANT DIFFERENCE:
+
+reshape() = Changes shape if compatible.
+flatten() = Returns a flattened copy.
+ravel() = Returns flattened array, usually a view.
+T         = Transposes dimensions.
+
+
+------------------------------------------------------------
+6. MATHEMATICAL OPERATIONS
+------------------------------------------------------------
+
+Definition:
+NumPy supports vectorized mathematical operations
+directly on arrays.
+
+Example:
+
+a = np.array([10, 20, 30])
+b = np.array([1, 2, 3])
+
+Addition:
+np.add(a, b)
+# [11 22 33]
+
+Subtraction:
+np.subtract(a, b)
+# [9 18 27]
+
+Multiplication:
+np.multiply(a, b)
+# [10 40 90]
+
+Division:
+np.divide(a, b)
+# [10. 10. 10.]
+
+Power:
+np.power(a, 2)
+
+Square Root:
+np.sqrt(a)
+
+Absolute Value:
+np.abs([-10, 20, -30])
+
+Exponential:
+np.exp(a)
+
+Logarithm:
+np.log(a)
+
+Trigonometry:
+np.sin(a)
+np.cos(a)
+np.tan(a)
+
+IMPORTANT:
+NumPy performs element-wise operations on compatible arrays.
+
+
+------------------------------------------------------------
+7. AGGREGATION FUNCTIONS
+------------------------------------------------------------
+
+Definition:
+Aggregation functions summarize numerical data into
+a single value or reduced array.
+
+Example:
+
+arr = np.array([10, 20, 30, 40, 50])
+
+1. Sum:
+np.sum(arr)
+# 150
+
+2. Mean:
+np.mean(arr)
+# 30
+
+3. Median:
+np.median(arr)
+# 30
+
+4. Minimum:
+np.min(arr)
+# 10
+
+5. Maximum:
+np.max(arr)
+# 50
+
+6. Standard Deviation:
+np.std(arr)
+
+7. Variance:
+np.var(arr)
+
+8. Percentile:
+np.percentile(arr, 50)
+
+9. Argmax:
+np.argmax(arr)
+# 4
+
+10. Argmin:
+np.argmin(arr)
+# 0
+
+11. Cumulative Sum:
+np.cumsum(arr)
+# [10 30 60 100 150]
+
+12. Product:
+np.prod(arr)
+
+IMPORTANT:
+argmax() returns the index of the maximum value.
+argmin() returns the index of the minimum value.
+
+
+------------------------------------------------------------
+8. AXIS IN NUMPY
+------------------------------------------------------------
+
+Definition:
+Axis specifies the direction along which an operation
+is performed.
+
+Example:
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+Axis = 0:
+Operation works vertically (down rows), reducing rows.
+
+np.sum(arr, axis=0)
+
+Output:
+[5 7 9]
+
+Axis = 1:
+Operation works horizontally (across columns),
+reducing columns.
+
+np.sum(arr, axis=1)
+
+Output:
+[6 15]
+
+Without Axis:
+
+np.sum(arr)
+
+Output:
+21
+
+IMPORTANT REVISION:
+
+axis=0 = Column-wise result.
+axis=1 = Row-wise result.
+
+
+------------------------------------------------------------
+9. BROADCASTING
+------------------------------------------------------------
+
+Definition:
+Broadcasting allows NumPy to perform operations on arrays
+with different shapes when their dimensions are compatible.
+
+Example 1:
+
+arr = np.array([1, 2, 3])
+
+print(arr + 10)
+
+Output:
+[11 12 13]
+
+Example 2:
+
+a = np.array([
+    [1, 2, 3],
+    [4, 5, 6]
+])
+
+b = np.array([10, 20, 30])
+
+print(a + b)
+
+Output:
+[[11 22 33]
+ [14 25 36]]
+
+BROADCASTING RULES:
+
+Compare dimensions from right to left.
+
+Two dimensions are compatible if:
+
+1. They are equal.
+OR
+2. One of them is 1.
+
+Example:
+
+(2, 3) and (3,) are compatible.
+(2, 3) and (2,) are not compatible.
+
+IMPORTANT:
+Broadcasting avoids manually repeating arrays in many
+element-wise operations.
+
+
+------------------------------------------------------------
+10. VECTORIZE AND VECTORIZATION
+------------------------------------------------------------
+
+Definition:
+Vectorization means performing operations on entire arrays
+instead of explicitly writing Python loops for each element.
+
+Normal Python:
+
+a = [1, 2, 3]
+result = []
+
+for x in a:
+    result.append(x * 2)
+
+NumPy:
+
+arr = np.array([1, 2, 3])
+
+result = arr * 2
+
+print(result)
+# [2 4 6]
+
+np.vectorize():
+
+Definition:
+Wraps a Python function so it can be applied element-wise
+to arrays. It is mainly a convenience tool and is not
+automatically faster than a Python loop.
+
+def square(x):
+    return x * x
+
+v = np.vectorize(square)
+
+print(v(np.array([1, 2, 3])))
+# [1 4 9]
+
+
+------------------------------------------------------------
+11. BOOLEAN MASKING AND FILTERING
+------------------------------------------------------------
+
+Definition:
+Boolean masking selects array elements based on conditions.
+
+Example:
+
+arr = np.array([10, 20, 30, 40, 50])
+
+mask = arr > 25
+
+print(mask)
+# [False False True True True]
+
+print(arr[mask])
+# [30 40 50]
+
+Direct Filtering:
+
+print(arr[arr > 25])
+# [30 40 50]
+
+Multiple Conditions:
+
+print(arr[(arr > 20) & (arr < 50)])
+# [30 40]
+
+OR Condition:
+
+print(arr[(arr < 20) | (arr > 40)])
+# [10 50]
+
+IMPORTANT:
+Use &, | and ~ for element-wise logical conditions.
+Put each condition inside parentheses.
+
+np.where():
+
+Definition:
+Returns selected values based on a condition.
+
+arr = np.array([10, 20, 30, 40])
+
+result = np.where(arr > 20, "High", "Low")
+
+print(result)
+# ['Low' 'Low' 'High' 'High']
+
+np.select():
+
+Used for multiple conditions.
+
+arr = np.array([10, 30, 60])
+
+conditions = [
+    arr < 20,
+    arr < 50,
+    arr >= 50
+]
+
+choices = ["Low", "Medium", "High"]
+
+print(np.select(conditions, choices))
+
+
+------------------------------------------------------------
+12. SORTING AND SEARCHING
+------------------------------------------------------------
+
+A. sort()
+
+Definition:
+Returns sorted values along the specified axis.
+
+arr = np.array([30, 10, 20])
+
+print(np.sort(arr))
+# [10 20 30]
+
+B. argsort()
+
+Definition:
+Returns indices that would sort the array.
+
+arr = np.array([30, 10, 20])
+
+print(np.argsort(arr))
+# [1 2 0]
+
+C. where()
+
+Finds indices where a condition is true.
+
+arr = np.array([10, 20, 30, 40])
+
+print(np.where(arr > 20))
+# (array([2, 3]),)
+
+D. searchsorted()
+
+Finds insertion position in a sorted array.
+
+arr = np.array([10, 20, 30, 40])
+
+print(np.searchsorted(arr, 25))
+# 2
+
+E. unique()
+
+Returns unique values.
+
+arr = np.array([1, 2, 2, 3, 3, 3])
+
+print(np.unique(arr))
+# [1 2 3]
+
+F. count_nonzero()
+
+Counts non-zero elements.
+
+arr = np.array([0, 1, 2, 0, 3])
+
+print(np.count_nonzero(arr))
+# 3
+
+
+------------------------------------------------------------
+13. ARRAY JOINING AND SPLITTING
+------------------------------------------------------------
+
+A. concatenate()
+
+Definition:
+Joins arrays along an existing axis.
+
+a = np.array([1, 2])
+b = np.array([3, 4])
+
+print(np.concatenate((a, b)))
+# [1 2 3 4]
+
+B. vstack()
+
+Stacks arrays vertically.
+
+np.vstack((a, b))
+
+C. hstack()
+
+Stacks arrays horizontally.
+
+np.hstack((a, b))
+
+D. stack()
+
+Joins arrays along a new axis.
+
+np.stack((a, b))
+
+E. split()
+
+Splits an array into multiple parts.
+
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+print(np.split(arr, 3))
+
+Output:
+[array([1, 2]), array([3, 4]), array([5, 6])]
+
+IMPORTANT DIFFERENCE:
+
+concatenate() = Joins along an existing axis.
+stack()       = Joins along a new axis.
+vstack()      = Vertical stacking.
+hstack()      = Horizontal stacking.
+split()       = Divides an array into parts.
+
+
+------------------------------------------------------------
+14. COPYING AND VIEWS
+------------------------------------------------------------
+
+Definition:
+
+View:
+A new array object that shares the underlying data
+with the original array.
+
+Copy:
+A separate array with independent data.
+
+A. View Example:
+
+arr = np.array([1, 2, 3])
+
+view = arr.view()
+
+view[0] = 100
+
+print(arr)
+# [100 2 3]
+
+B. Copy Example:
+
+arr = np.array([1, 2, 3])
+
+copy = arr.copy()
+
+copy[0] = 100
+
+print(arr)
+# [1 2 3]
+
+IMPORTANT:
+Changes to a view can affect the original data.
+Changes to a copy do not affect the original array.
+
+
+------------------------------------------------------------
+15. LINEAR ALGEBRA
+------------------------------------------------------------
+
+Definition:
+NumPy provides functions for matrix operations and
+linear algebra calculations.
+
+A. Dot Product:
+
+a = np.array([1, 2])
+b = np.array([3, 4])
+
+print(np.dot(a, b))
+# 11
+
+Calculation:
+(1*3) + (2*4) = 11
+
+B. Matrix Multiplication:
+
+A = np.array([
+    [1, 2],
+    [3, 4]
+])
+
+B = np.array([
+    [5, 6],
+    [7, 8]
+])
+
+print(np.matmul(A, B))
+
+C. Matrix Transpose:
+
+print(A.T)
+
+D. Determinant:
+
+np.linalg.det(A)
+
+E. Inverse:
+
+np.linalg.inv(A)
+
+F. Eigenvalues:
+
+np.linalg.eigvals(A)
+
+G. Solve Linear Equations:
+
+A = np.array([
+    [2, 1],
+    [1, 3]
+])
+
+b = np.array([5, 6])
+
+result = np.linalg.solve(A, b)
+
+IMPORTANT:
+np.linalg is NumPy's linear algebra module.
+
+
+------------------------------------------------------------
+16. HANDLING MISSING AND INVALID VALUES
+------------------------------------------------------------
+
+A. Check NaN:
+
+arr = np.array([1, 2, np.nan, 4])
+
+print(np.isnan(arr))
+
+B. Remove NaN:
+
+clean = arr[~np.isnan(arr)]
+
+print(clean)
+
+C. Replace NaN:
+
+np.nan_to_num(arr, nan=0)
+
+D. Mean Ignoring NaN:
+
+np.nanmean(arr)
+
+E. Sum Ignoring NaN:
+
+np.nansum(arr)
+
+F. Check Infinity:
+
+np.isinf(arr)
+
+IMPORTANT:
+NaN means Not a Number.
+NaN is not equal to itself.
+
+np.nan == np.nan
+# False
+
+
+------------------------------------------------------------
+17. RANDOM MODULE
+------------------------------------------------------------
+
+Definition:
+NumPy random module generates random numbers and samples.
+
+1. Random Float:
+
+np.random.random(5)
+
+2. Random Integer:
+
+np.random.randint(1, 10, size=5)
+
+3. Random Array:
+
+np.random.rand(2, 3)
+
+4. Random Normal Distribution:
+
+np.random.normal(loc=0, scale=1, size=5)
+
+5. Random Choice:
+
+np.random.choice([10, 20, 30], size=2)
+
+6. Shuffle:
+
+arr = np.array([1, 2, 3, 4])
+
+np.random.shuffle(arr)
+
+7. Permutation:
+
+np.random.permutation([1, 2, 3, 4])
+
+IMPORTANT:
+loc = Mean.
+scale = Standard deviation.
+size = Number or shape of generated values.
+
+
+------------------------------------------------------------
+18. NUMPY WITH DATA ANALYTICS
+------------------------------------------------------------
+
+NumPy is useful for:
+
+1. Numerical calculations.
+2. Statistical analysis.
+3. Data preprocessing.
+4. Matrix operations.
+5. Handling numerical arrays.
+6. Supporting Pandas and Scikit-learn.
+7. Scientific computing.
+
+Example: Sales Analysis
+
+import numpy as np
+
+sales = np.array([1000, 1500, 1200, 1800, 2000])
+
+print("Total:", np.sum(sales))
+
+print("Average:", np.mean(sales))
+
+print("Maximum:", np.max(sales))
+
+print("Minimum:", np.min(sales))
+
+print("Median:", np.median(sales))
+
+print("Standard Deviation:", np.std(sales))
+
+
+============================================================
+19. NUMPY VS PYTHON LIST
+============================================================
+
+Python List:
+
+1. Can store mixed data types.
+2. General-purpose collection.
+3. Mathematical operations need loops or other tools.
+
+NumPy Array:
+
+1. Usually stores elements of a common data type.
+2. Supports multidimensional arrays.
+3. Supports vectorized mathematical operations.
+4. Generally more efficient for large numerical workloads.
+
+Example:
+
+Python List:
+
+a = [1, 2, 3]
+print(a * 2)
+
+Output:
+[1, 2, 3, 1, 2, 3]
+
+NumPy Array:
+
+a = np.array([1, 2, 3])
+print(a * 2)
+
+Output:
+[2 4 6]
+
+
+============================================================
+20. IMPORTANT INTERVIEW QUESTIONS
+============================================================
+
+Q1. What is NumPy?
+
+NumPy is a Python library for numerical computing and
+multidimensional array operations.
+
+Q2. What is ndarray?
+
+It is NumPy's N-dimensional array object.
+
+Q3. Difference between Python List and NumPy Array?
+
+Lists are general-purpose collections.
+NumPy arrays support efficient numerical operations
+and multidimensional data.
+
+Q4. What is Broadcasting?
+
+It allows operations between arrays with compatible shapes.
+
+Q5. What is Vectorization?
+
+Performing operations on entire arrays without explicit
+Python loops for each element.
+
+Q6. Difference between reshape() and flatten()?
+
+reshape() changes array shape.
+flatten() returns a flattened copy.
+
+Q7. Difference between view() and copy()?
+
+View shares underlying data.
+Copy has independent data.
+
+Q8. What is Axis?
+
+Axis defines the direction along which an operation is
+performed.
+
+Q9. What is Boolean Masking?
+
+Selecting array elements using Boolean conditions.
+
+Q10. Difference between np.dot() and np.multiply()?
+
+np.dot() performs dot product or matrix multiplication
+depending on input dimensions.
+np.multiply() performs element-wise multiplication.
+
+Q11. What is NaN?
+
+NaN means Not a Number and represents an undefined
+or missing numerical value.
+
+Q12. What is np.where()?
+
+It selects values or returns indices based on a condition.
+
+Q13. What is np.unique()?
+
+It returns unique elements from an array.
+
+Q14. What is np.linalg?
+
+It is NumPy's module for linear algebra operations.
+
+Q15. What is Broadcasting Rule?
+
+Dimensions are compatible when they are equal or one
+of them is 1.
+
+
+============================================================
+21. QUICK COMMAND REVISION
+============================================================
+
+ARRAY CREATION:
+
+np.array()       = Create array
+np.zeros()       = Array of zeros
+np.ones()        = Array of ones
+np.empty()       = Uninitialized array
+np.arange()      = Range of values
+np.linspace()    = Equally spaced values
+np.eye()         = Identity matrix
+np.full()        = Array with constant values
+
+ATTRIBUTES:
+
+arr.ndim         = Number of dimensions
+arr.shape        = Array shape
+arr.size         = Total elements
+arr.dtype        = Data type
+arr.itemsize     = Bytes per element
+arr.nbytes       = Total element memory
+
+RESHAPING:
+
+reshape()        = Change shape
+flatten()        = Flattened copy
+ravel()          = Flattened array, usually a view
+transpose()      = Transpose
+arr.T            = Transpose
+squeeze()        = Remove dimensions of size 1
+expand_dims()    = Add a dimension
+
+MATHEMATICAL:
+
+np.add()         = Addition
+np.subtract()    = Subtraction
+np.multiply()    = Element-wise multiplication
+np.divide()      = Division
+np.sqrt()        = Square root
+np.power()       = Power
+np.exp()         = Exponential
+np.log()         = Logarithm
+
+AGGREGATION:
+
+np.sum()         = Sum
+np.mean()        = Mean
+np.median()      = Median
+np.std()         = Standard deviation
+np.var()         = Variance
+np.min()         = Minimum
+np.max()         = Maximum
+np.argmax()      = Index of maximum
+np.argmin()      = Index of minimum
+np.cumsum()      = Cumulative sum
+np.percentile()  = Percentile
+
+FILTERING:
+
+np.where()       = Conditional selection
+np.select()      = Multiple conditions
+np.unique()      = Unique values
+np.isnan()       = Check NaN
+np.isinf()       = Check infinity
+np.nanmean()     = Mean ignoring NaN
+np.nan_to_num()  = Replace NaN/infinity
+
+SORTING:
+
+np.sort()        = Sort array
+np.argsort()     = Sorted indices
+np.searchsorted()= Insertion position
+np.count_nonzero()= Count non-zero elements
+
+JOINING:
+
+np.concatenate() = Join arrays
+np.stack()       = Join on new axis
+np.vstack()      = Vertical stacking
+np.hstack()      = Horizontal stacking
+np.split()       = Split array
+
+LINEAR ALGEBRA:
+
+np.dot()         = Dot product
+np.matmul()      = Matrix multiplication
+np.linalg.inv()  = Matrix inverse
+np.linalg.det()  = Determinant
+np.linalg.solve()= Solve linear equations
+np.linalg.eigvals() = Eigenvalues
+
+RANDOM:
+
+np.random.rand()       = Random floats
+np.random.randint()   = Random integers
+np.random.random()    = Random samples
+np.random.choice()    = Random selection
+np.random.normal()    = Normal distribution
+np.random.shuffle()   = Shuffle array
+np.random.seed()      = Reproducibility
+
+
+============================================================
+22. PREPARATION PRIORITY
+============================================================
+
+VERY IMPORTANT:
+
+1. Array Creation
+2. Indexing and Slicing
+3. Array Attributes
+4. Reshape and Transpose
+5. Mathematical Operations
+6. Aggregation Functions
+7. Axis 0 and Axis 1
+8. Broadcasting
+9. Boolean Masking
+10. np.where()
+11. Sorting and Unique
+12. Missing Value Handling
+
+ADVANCED:
+
+13. Vectorization
+14. Views vs Copies
+15. Joining and Splitting
+16. Linear Algebra
+17. Random Module
+18. Statistical Functions
+
+INTERVIEW TIP:
+
+For Data Analyst interviews, focus especially on:
+- Array operations
+- Axis and aggregation
+- Broadcasting
+- Boolean filtering
+- Missing values
+- Statistical calculations
+- NumPy vs Pandas
+
+============================================================
+END OF NUMPY NOTES
+============================================================
