@@ -1,0 +1,546 @@
+# 2. JSON – OBJECTS, ARRAYS & PARSING
+
+## 1. What is JSON?
+
+JSON stands for **JavaScript Object Notation**.
+
+- JSON is a lightweight data-interchange format.
+- It is used to exchange data between client and server.
+- It is language-independent and supported by Python, JavaScript, Java, etc.
+- REST APIs commonly use JSON for request and response data.
+- JSON stores data in key-value pairs and arrays.
+
+Example:
+{
+    "id": 101,
+    "name": "Aman",
+    "amount": 5000,
+    "status": "success"
+}
+
+## 2. JSON OBJECT
+
+A JSON object stores data in key-value pairs.
+
+Syntax:
+{
+    "key": "value"
+}
+
+Example:
+{
+    "transaction_id": 101,
+    "customer": "Aman",
+    "amount": 5000,
+    "status": "success"
+}
+
+Important:
+- Objects are enclosed in curly braces {}.
+- Keys must be strings enclosed in double quotes.
+- Each key has a corresponding value.
+- Key-value pairs are separated by commas.
+- Keys should be unique.
+
+## 3. JSON ARRAY
+
+An array stores multiple values in an ordered collection.
+
+Syntax:
+[
+    "value1",
+    "value2",
+    "value3"
+]
+
+Example:
+{
+    "transactions": [
+        {
+            "id": 101,
+            "amount": 5000
+        },
+        {
+            "id": 102,
+            "amount": 3000
+        },
+        {
+            "id": 103,
+            "amount": 7000
+        }
+    ]
+}
+
+Important:
+- Arrays are enclosed in square brackets [].
+- Arrays can contain strings, numbers, objects, or other arrays.
+- Array elements are accessed using indexes.
+- Indexing starts from 0.
+
+## 4. JSON DATA TYPES
+
+JSON supports six data types:
+
+| Data Type | Example |
+|---|---|
+| String | "Aman" |
+| Number | 5000, 10.5 |
+| Boolean | true, false |
+| Null | null |
+| Object | {"id": 101} |
+| Array | [10, 20, 30] |
+
+Important:
+- JSON does not support undefined.
+- JSON does not support comments.
+- JSON uses double quotes for strings.
+- JSON does not support trailing commas.
+
+## 5. NESTED JSON
+
+When an object or array is placed inside another object, it is called nested JSON.
+
+Example:
+{
+    "customer": {
+        "id": 101,
+        "name": "Aman"
+    },
+    "transaction": {
+        "amount": 5000,
+        "status": "success"
+    }
+}
+
+Use case:
+APIs commonly return nested JSON when data contains multiple related entities.
+
+Example: Customer details containing address, orders, and transaction information.
+
+## 6. WHAT IS JSON PARSING?
+
+JSON Parsing means converting JSON-formatted data into a programming language's data structure so that it can be accessed and processed.
+
+Example:
+
+JSON:
+{
+    "name": "Aman",
+    "amount": 5000
+}
+
+After parsing in Python:
+{
+    'name': 'Aman',
+    'amount': 5000
+}
+
+Python converts:
+- JSON Object → Dictionary
+- JSON Array → List
+- JSON String → String
+- JSON Number → int or float
+- JSON true/false → True/False
+- JSON null → None
+
+## 7. JSON HANDLING IN PYTHON
+
+Python provides the built-in **json module** to work with JSON data.
+
+Import:
+import json
+
+### A. json.loads()
+
+Converts a JSON string into a Python object.
+
+Example:
+
+import json
+
+data = '{"name": "Aman", "amount": 5000}'
+
+result = json.loads(data)
+
+print(result)
+print(result["name"])
+print(result["amount"])
+
+Output:
+{'name': 'Aman', 'amount': 5000}
+Aman
+5000
+
+### B. json.dumps()
+
+Converts a Python object into a JSON string.
+
+Example:
+
+import json
+
+data = {
+    "name": "Aman",
+    "amount": 5000
+}
+
+result = json.dumps(data)
+
+print(result)
+print(type(result))
+
+Output:
+{"name": "Aman", "amount": 5000}
+<class 'str'>
+
+### C. json.load()
+
+Reads JSON data directly from a file.
+
+Example:
+
+import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+
+print(data)
+
+### D. json.dump()
+
+Writes Python data into a JSON file.
+
+Example:
+
+import json
+
+data = {
+    "id": 101,
+    "name": "Aman",
+    "status": "success"
+}
+
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)
+
+## 8. IMPORTANT DIFFERENCE: load, loads, dump, dumps
+
+| Function | Purpose |
+|---|---|
+| json.load() | Read JSON from a file |
+| json.loads() | Parse JSON string |
+| json.dump() | Write JSON to a file |
+| json.dumps() | Convert Python object into JSON string |
+
+Remember:
+- loads = string input
+- load = file input
+- dumps = string output
+- dump = file output
+
+## 9. JSON HANDLING IN JAVASCRIPT
+
+JavaScript provides two important methods:
+
+### A. JSON.parse()
+
+Converts JSON string into a JavaScript object.
+
+Example:
+
+const jsonData = '{"name":"Aman","amount":5000}';
+
+const result = JSON.parse(jsonData);
+
+console.log(result.name);
+console.log(result.amount);
+
+### B. JSON.stringify()
+
+Converts a JavaScript object into a JSON string.
+
+Example:
+
+const data = {
+    name: "Aman",
+    amount: 5000
+};
+
+const result = JSON.stringify(data);
+
+console.log(result);
+
+Important:
+- JSON.parse() = JSON String → JavaScript Object
+- JSON.stringify() = JavaScript Object → JSON String
+
+## 10. ACCESSING NESTED JSON
+
+Example:
+
+const data = {
+    customer: {
+        name: "Aman",
+        city: "Mohania"
+    },
+    transaction: {
+        amount: 5000,
+        status: "success"
+    }
+};
+
+console.log(data.customer.name);
+console.log(data.transaction.amount);
+
+Output:
+Aman
+5000
+
+## 11. JSON IN REST APIs
+
+JSON is commonly used to send request data and receive response data through REST APIs.
+
+Example POST Request:
+
+POST /api/transactions
+
+Request Body:
+{
+    "transaction_id": 101,
+    "amount": 5000,
+    "currency": "INR",
+    "status": "success"
+}
+
+Server processes the request and returns:
+
+Response:
+{
+    "message": "Transaction created successfully",
+    "transaction_id": 101
+}
+
+Important HTTP Header:
+
+Content-Type: application/json
+
+It tells the server that the request body contains JSON data.
+
+Accept: application/json
+
+It tells the server that the client expects JSON in the response.
+
+## 12. JSON WITH PYTHON REST API
+
+Using the requests library:
+
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts/1"
+
+response = requests.get(url, timeout=10)
+
+if response.status_code == 200:
+    data = response.json()
+
+    print(data)
+    print(data["title"])
+else:
+    print("API Error:", response.status_code)
+
+Important:
+- response.json() parses the JSON response.
+- response.status_code returns the HTTP status code.
+- response.text returns the response body as text.
+- response.headers returns response headers.
+
+Sending JSON using POST:
+
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts"
+
+payload = {
+    "title": "Transaction",
+    "body": "Payment successful",
+    "userId": 1
+}
+
+response = requests.post(
+    url,
+    json=payload,
+    timeout=10
+)
+
+print(response.status_code)
+print(response.json())
+
+Note: This is a practice API example; it does not create a real financial transaction.
+
+## 13. COMMON JSON ERRORS
+
+1. Missing Comma
+{
+    "name": "Aman"
+    "age": 21
+}
+
+Problem: Comma missing after Aman.
+
+2. Single Quotes
+{
+    'name': 'Aman'
+}
+
+Problem: JSON requires double quotes.
+
+3. Trailing Comma
+{
+    "name": "Aman",
+}
+
+Problem: Trailing comma is invalid in standard JSON.
+
+4. Invalid Data Format
+
+{
+    "amount": undefined
+}
+
+Problem: undefined is not a valid JSON value. Use null when appropriate.
+
+### Handling JSON Errors in Python
+
+import json
+
+data = '{"name": "Aman", "amount": 5000}'
+
+try:
+    result = json.loads(data)
+    print(result)
+
+except json.JSONDecodeError:
+    print("Invalid JSON format")
+
+## 14. JSON VALIDATION
+
+JSON validation checks whether JSON data follows the expected structure and data requirements.
+
+Example:
+
+Expected transaction:
+{
+    "transaction_id": 101,
+    "amount": 5000,
+    "status": "success"
+}
+
+Validation checks:
+- transaction_id should not be missing.
+- amount should be numeric.
+- amount should not be negative.
+- status should contain an allowed value.
+- Required fields should not be null.
+
+JSON syntax validation checks whether JSON is correctly formatted. Schema validation checks whether it follows a defined structure and rules.
+
+Common tool: JSON Schema.
+
+## 15. PRACTICAL USE CASES IN CLEAR
+
+JSON is important in financial data integration because:
+
+1. APIs exchange customer and transaction information using JSON.
+2. Data from one system can be transformed into another system's required JSON structure.
+3. JSON parsing helps extract transaction details.
+4. Validation checks help identify missing or invalid fields.
+5. JSON responses can be converted into Python dictionaries and processed using Pandas.
+6. JSON data can be mapped into database columns before insertion.
+
+Example:
+
+Source JSON:
+{
+    "txn_id": 101,
+    "customer_name": "Aman",
+    "amount": "5000"
+}
+
+Target format:
+{
+    "transaction_id": 101,
+    "customer": "Aman",
+    "amount": 5000.0
+}
+
+This process involves parsing, field mapping, type conversion, and validation.
+
+## 16. IMPORTANT INTERVIEW QUESTIONS
+
+Q1. What is JSON?
+JSON is a lightweight data-interchange format used to exchange structured data between applications.
+
+Q2. What is the difference between JSON Object and JSON Array?
+An object stores key-value pairs, whereas an array stores an ordered collection of values.
+
+Q3. What is JSON Parsing?
+It is the process of converting JSON data into a programming language's data structure.
+
+Q4. Difference between json.loads() and json.dumps()?
+loads() converts JSON string into a Python object, while dumps() converts a Python object into a JSON string.
+
+Q5. Difference between json.load() and json.loads()?
+load() reads JSON from a file, while loads() parses a JSON string.
+
+Q6. What is JSON.stringify()?
+It converts a JavaScript object into a JSON string.
+
+Q7. What is JSON.parse()?
+It converts a JSON string into a JavaScript object.
+
+Q8. Can JSON store nested objects?
+Yes, JSON supports nested objects and arrays.
+
+Q9. Does JSON support comments?
+No, standard JSON does not support comments.
+
+Q10. What is the use of Content-Type: application/json?
+It indicates that the HTTP request body contains JSON data.
+
+Q11. What is JSON Schema?
+JSON Schema defines and validates the expected structure, data types, and constraints of JSON data.
+
+Q12. How do you handle invalid JSON in Python?
+Use try-except with json.JSONDecodeError.
+
+Q13. How is JSON useful in data integration?
+It helps transfer, parse, transform, validate, and map structured data between different systems.
+
+## 17. QUICK REVISION
+
+JSON = JavaScript Object Notation
+
+Object = Key-value pairs {}
+Array = Ordered collection []
+
+Python:
+json.loads() = String to Python object
+json.dumps() = Python object to String
+json.load() = Read JSON file
+json.dump() = Write JSON file
+
+JavaScript:
+JSON.parse() = String to Object
+JSON.stringify() = Object to String
+
+JSON Data Types:
+String, Number, Boolean, Null, Object, Array
+
+Important Header:
+Content-Type: application/json
+
+JSON Validation:
+Syntax Validation + Schema Validation + Business Rule Validation
+
+Clear Relevance:
+API Communication + Data Transformation + Field Mapping + Data Validation

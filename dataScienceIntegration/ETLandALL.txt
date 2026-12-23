@@ -1,0 +1,1024 @@
+# 12. ETL – EXTRACT, TRANSFORM, LOAD
+
+## 1. What is ETL?
+
+ETL stands for Extract, Transform, Load.
+
+ETL is a data integration process used to collect data from different sources, clean and transform it, and load it into a target system or database.
+
+Three stages:
+
+1. Extract – Collect data from different sources.
+2. Transform – Clean, validate, and modify data.
+3. Load – Store processed data into the target system.
+
+Example:
+A company receives financial data from multiple customer systems and wants to store it in a centralized database.
+
+- Extract: Read CSV files or fetch data through REST APIs.
+- Transform: Remove duplicates, handle NULL values, standardize dates and validate amounts.
+- Load: Insert cleaned data into PostgreSQL.
+
+## 2. ETL Process in Detail
+
+### A. Extract
+
+Extract means collecting data from different sources.
+
+Common Sources:
+- CSV Files
+- Excel Files
+- SQL Databases
+- REST APIs
+- JSON
+- XML
+- Cloud Storage
+
+Example – Python CSV Extraction:
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+print(df.head())
+
+Example – API Extraction:
+
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts"
+
+response = requests.get(url, timeout=10)
+
+response.raise_for_status()
+
+data = response.json()
+
+### B. Transform
+
+Transform means converting raw data into the required format.
+
+Common Operations:
+
+- Remove duplicate records.
+- Handle missing values.
+- Correct invalid data types.
+- Standardize date formats.
+- Rename columns.
+- Validate records.
+- Apply business rules.
+- Convert currencies or units when required.
+
+Example:
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+# Remove duplicate transaction IDs
+df = df.drop_duplicates(subset=["transaction_id"])
+
+# Convert amount into numeric format
+df["amount"] = pd.to_numeric(
+    df["amount"],
+    errors="coerce"
+)
+
+# Remove records with missing transaction IDs
+df = df.dropna(subset=["transaction_id"])
+
+# Remove extra spaces from names
+df["customer"] = df["customer"].str.strip()
+
+### C. Load
+
+Load means storing transformed data into a target system.
+
+Possible Targets:
+- MySQL
+- PostgreSQL
+- MongoDB
+- Data Warehouse
+- Another REST API
+
+Example:
+Cleaned data can be inserted into a PostgreSQL database using Python database libraries or an ORM.
+
+Important:
+Before loading, verify required fields, data types, constraints, and duplicate transaction IDs.
+
+## 3. ETL vs ELT
+
+ETL:
+Extract → Transform → Load
+
+Data is transformed before loading into the target system.
+
+ELT:
+Extract → Load → Transform
+
+Raw data is first loaded into the target system and transformed there.
+
+Difference:
+
+| ETL | ELT |
+|---|---|
+| Transform before loading | Transform after loading |
+| Data is cleaned before reaching target | Raw data is loaded first |
+| Transformation uses ETL processing tools | Transformation often uses target database resources |
+| Useful when target expects prepared data | Useful in modern cloud data platforms |
+
+## 4. Types of ETL Processing
+
+### Batch Processing
+
+Data is collected and processed in groups at scheduled intervals.
+
+Example:
+Processing all daily transactions at midnight.
+
+Advantages:
+- Suitable for large datasets.
+- Easy to schedule.
+- Efficient for periodic processing.
+
+### Real-Time / Streaming Processing
+
+Data is processed continuously or with very low latency as it arrives.
+
+Example:
+Processing transaction events as they are generated.
+
+Advantages:
+- Low processing delay.
+- Useful for real-time monitoring.
+- Supports immediate data updates.
+
+## 5. ETL Challenges
+
+1. Duplicate Records – Same transaction appears multiple times.
+2. Missing Data – Required fields contain NULL values.
+3. Data Type Mismatch – Amount stored as text instead of numeric.
+4. Schema Changes – Source system changes column names or types.
+5. Data Volume – Large files create memory and performance issues.
+6. Network Failures – Data extraction or loading gets interrupted.
+7. Data Inconsistency – Source and target records do not match.
+
+## 6. What is Incremental Loading?
+
+Incremental loading processes only new or changed records instead of processing the entire dataset repeatedly.
+
+Example:
+
+A database contains 1 million transactions. Instead of processing all records every day, the pipeline processes only records added or modified since the previous successful run.
+
+Common methods:
+- Timestamp-based loading.
+- Auto-incrementing IDs.
+- Change Data Capture (CDC).
+
+## 7. What is Full Loading?
+
+Full loading means processing and loading the entire dataset again.
+
+Difference:
+
+Full Load:
+Loads all records.
+
+Incremental Load:
+Loads only new or modified records.
+
+## 8. ETL Interview Questions
+
+Q1. What is ETL?
+ETL is a process of extracting data from sources, transforming it into the required format, and loading it into a target system.
+
+Q2. What are the three stages of ETL?
+Extract, Transform, and Load.
+
+Q3. Difference between ETL and ELT?
+ETL transforms data before loading, whereas ELT loads raw data first and transforms it afterward.
+
+Q4. What is batch processing?
+Processing a group of records together at scheduled intervals.
+
+Q5. What is incremental loading?
+Processing only newly added or modified records.
+
+Q6. Why is data transformation required?
+To clean, standardize, validate, and convert data into the target system's required format.
+
+Q7. What happens if an ETL process fails?
+Identify the failed stage, inspect logs, resolve the issue, and safely resume or retry processing without creating duplicate records.
+
+Q8. Give an example of an ETL pipeline.
+Extract customer transactions from CSV, clean and validate them using Python/Pandas, and load valid records into PostgreSQL.
+
+==================================================
+# 13. DATA VALIDATION – DUPLICATES, NULL, SCHEMA MAPPING
+==================================================
+
+## 1. What is Data Validation?
+
+Data validation is the process of checking whether data is accurate, complete, consistent, and follows predefined rules before it is stored or processed.
+
+Purpose:
+- Prevent incorrect data.
+- Detect duplicate records.
+- Identify missing values.
+- Maintain data consistency.
+- Protect downstream systems from invalid information.
+
+Example:
+In a financial transaction system, transaction ID must be unique, amount must be numeric and positive, and transaction date must be valid.
+
+## 2. Types of Data Validation
+
+### A. Completeness Validation
+
+Checks whether required fields contain values.
+
+Example:
+Transaction ID and amount should not be NULL.
+
+### B. Data Type Validation
+
+Checks whether values have the correct data types.
+
+Example:
+Amount should be numeric, not text.
+
+### C. Range Validation
+
+Checks whether a value falls within an acceptable range.
+
+Example:
+Transaction amount should be greater than zero.
+
+### D. Format Validation
+
+Checks whether data follows a predefined format.
+
+Example:
+Date should follow YYYY-MM-DD.
+
+### E. Uniqueness Validation
+
+Checks whether a field contains duplicate values.
+
+Example:
+Every transaction ID should be unique.
+
+### F. Referential Integrity Validation
+
+Checks whether related records refer to existing records.
+
+Example:
+Every transaction's customer_id should exist in the customer table.
+
+### G. Business Rule Validation
+
+Checks whether data follows business-specific rules.
+
+Example:
+A transaction marked as successful must have a valid transaction amount and transaction ID.
+
+## 3. Duplicate Detection
+
+Duplicate records are records that appear more than once based on selected matching fields.
+
+Example:
+
+| Transaction ID | Customer | Amount |
+|---|---|---:|
+| 101 | Aman | 5000 |
+| 102 | Rahul | 3000 |
+| 101 | Aman | 5000 |
+
+Here, transaction ID 101 appears twice.
+
+### Duplicate Detection Using SQL
+
+SELECT transaction_id, COUNT(*) AS total
+FROM transactions
+GROUP BY transaction_id
+HAVING COUNT(*) > 1;
+
+Explanation:
+- GROUP BY groups records with the same transaction ID.
+- COUNT(*) counts records in each group.
+- HAVING filters groups having more than one record.
+
+### Duplicate Detection Using Pandas
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+duplicates = df[
+    df.duplicated(
+        subset=["transaction_id"],
+        keep=False
+    )
+]
+
+print(duplicates)
+
+### Removing Duplicates
+
+df = df.drop_duplicates(
+    subset=["transaction_id"],
+    keep="first"
+)
+
+Important:
+Do not remove duplicates blindly. Two transactions may legitimately have the same amount and customer. Use a reliable unique identifier or defined matching rules.
+
+## 4. NULL Value Validation
+
+NULL represents missing or unknown data in a database.
+
+Example:
+
+| ID | Name | Amount |
+|---|---|---:|
+| 101 | Aman | 5000 |
+| 102 | Rahul | NULL |
+| 103 | NULL | 7000 |
+
+Here:
+- Name is missing in record 103.
+- Amount is missing in record 102.
+
+### Finding NULL Values Using SQL
+
+SELECT *
+FROM transactions
+WHERE amount IS NULL;
+
+Important:
+Use IS NULL and IS NOT NULL to check NULL values.
+
+Incorrect:
+WHERE amount = NULL;
+
+Correct:
+WHERE amount IS NULL;
+
+### Counting NULL Values
+
+SELECT
+    COUNT(*) AS total_records,
+    COUNT(amount) AS non_null_amounts
+FROM transactions;
+
+COUNT(*) counts all rows.
+COUNT(amount) counts rows where amount is not NULL.
+
+### Finding NULL Values Using Pandas
+
+df.isnull().sum()
+
+### Removing NULL Values
+
+df = df.dropna()
+
+### Filling NULL Values
+
+df["amount"] = df["amount"].fillna(0)
+
+Important:
+In financial data, never replace missing amounts with zero without checking business requirements. Sometimes the correct action is to reject or quarantine the record.
+
+## 5. Schema Mapping
+
+Schema mapping is the process of mapping fields from a source system to corresponding fields in a target system.
+
+It defines how source data should be transferred and represented in the destination system.
+
+Example:
+
+SOURCE SYSTEM:
+
+| Source Field | Value |
+|---|---|
+| txn_id | 101 |
+| cust_name | Aman |
+| txn_amt | 5000 |
+
+TARGET SYSTEM:
+
+| Target Field | Value |
+|---|---|
+| transaction_id | 101 |
+| customer_name | Aman |
+| amount | 5000 |
+
+Schema Mapping:
+
+txn_id → transaction_id
+cust_name → customer_name
+txn_amt → amount
+
+Purpose:
+- Handle different column names.
+- Maintain data compatibility.
+- Convert data formats.
+- Ensure correct field mapping.
+- Prevent incorrect data insertion.
+
+## 6. Data Type Mapping
+
+Sometimes the source and target systems use different data types.
+
+Example:
+
+Source:
+amount = "5000"
+
+Data Type:
+String
+
+Target:
+amount = 5000.00
+
+Data Type:
+Decimal
+
+Transformation:
+
+amount = float(amount)
+
+For financial applications, prefer Decimal rather than floating-point arithmetic when exact decimal precision is required.
+
+## 7. Data Transformation vs Schema Mapping
+
+Schema Mapping:
+Defines which source field maps to which target field.
+
+Data Transformation:
+Changes the actual value or format to match target requirements.
+
+Example:
+
+Mapping:
+cust_name → customer_name
+
+Transformation:
+"  Aman  " → "Aman"
+
+Both are often performed together in an integration pipeline.
+
+## 8. Data Reconciliation
+
+Data reconciliation means comparing source data with target data to confirm that information has been transferred correctly.
+
+Example:
+
+Source Records = 1000
+Target Records = 990
+
+Difference = 10 records
+
+This indicates that 10 records may be missing or rejected.
+
+Other reconciliation checks:
+- Total number of records.
+- Total transaction amount.
+- Duplicate records.
+- Failed records.
+- Missing values.
+
+Example:
+
+SELECT
+    COUNT(*) AS total_transactions,
+    SUM(amount) AS total_amount
+FROM transactions;
+
+Reconciliation is particularly important in financial data systems.
+
+## 9. Data Quality Dimensions
+
+1. Accuracy – Data correctly represents real-world information.
+2. Completeness – Required data is present.
+3. Consistency – Data remains uniform across systems.
+4. Validity – Data follows predefined rules.
+5. Uniqueness – Duplicate records are avoided.
+6. Timeliness – Data is available when required.
+
+## 10. Data Validation Interview Questions
+
+Q1. What is data validation?
+Checking whether data follows expected quality rules before processing or storage.
+
+Q2. How do you identify duplicates in SQL?
+Use GROUP BY and HAVING COUNT(*) > 1.
+
+Q3. How do you identify NULL values?
+Use IS NULL in SQL or isnull() in Pandas.
+
+Q4. Difference between NULL and zero?
+NULL represents missing or unknown data, whereas zero is an actual numeric value.
+
+Q5. What is schema mapping?
+Mapping source fields to corresponding target fields.
+
+Q6. Difference between schema mapping and transformation?
+Mapping connects source and target fields, while transformation modifies data values or formats.
+
+Q7. What is data reconciliation?
+Comparing source and target records to verify data transfer accuracy.
+
+Q8. What is referential integrity?
+Ensuring related records refer to valid existing records.
+
+Q9. What are data quality dimensions?
+Accuracy, completeness, consistency, validity, uniqueness, and timeliness.
+
+Q10. Why is validation important in financial systems?
+Incorrect, incomplete, or duplicate transactions can lead to incorrect financial records and reporting.
+
+==================================================
+# 14. DEBUGGING + DATA PIPELINE BASICS
+==================================================
+
+## 1. What is Debugging?
+
+Debugging is the process of identifying, analyzing, and fixing errors or bugs in software or data-processing systems.
+
+Purpose:
+- Find the root cause of errors.
+- Correct incorrect output.
+- Improve reliability.
+- Prevent repeated failures.
+- Maintain data accuracy.
+
+## 2. Types of Errors
+
+### A. Syntax Errors
+
+Occur when code does not follow programming language syntax rules.
+
+Example:
+
+print("Hello"
+
+Problem:
+Missing closing parenthesis.
+
+### B. Runtime Errors
+
+Occur while the program is executing.
+
+Example:
+
+a = 10
+b = 0
+
+print(a / b)
+
+Error:
+ZeroDivisionError.
+
+### C. Logical Errors
+
+Code executes successfully but produces incorrect results.
+
+Example:
+
+# Incorrect condition for positive amounts
+if amount < 0:
+    print("Valid")
+
+Problem:
+Negative amounts are being treated as valid.
+
+### D. Data Errors
+
+Occur when input data is invalid or inconsistent.
+
+Examples:
+- Missing transaction ID.
+- Duplicate transaction.
+- Invalid date.
+- Incorrect amount format.
+- Unexpected NULL values.
+
+## 3. Debugging Process
+
+Follow these steps:
+
+1. Reproduce the problem.
+2. Identify the affected component.
+3. Check error messages and logs.
+4. Inspect input data and request payload.
+5. Verify data types and formats.
+6. Find the root cause.
+7. Fix the issue.
+8. Test the solution.
+9. Monitor the system after the fix.
+
+Important:
+Fixing the root cause is better than only hiding the error.
+
+## 4. Python Exception Handling
+
+Python provides try-except blocks to handle runtime errors.
+
+Example:
+
+try:
+    amount = int(input("Enter amount: "))
+
+    print(amount)
+
+except ValueError:
+    print("Invalid amount format")
+
+finally:
+    print("Processing completed")
+
+Important:
+try – Code that may produce an error.
+
+except – Handles the error.
+
+else – Runs when no exception occurs.
+
+finally – Runs whether an exception occurs or not.
+
+## 5. Common Python Exceptions
+
+| Exception | Meaning |
+|---|---|
+| ValueError | Invalid value |
+| TypeError | Incorrect data type operation |
+| KeyError | Dictionary key does not exist |
+| IndexError | Invalid list index |
+| FileNotFoundError | File does not exist |
+| ZeroDivisionError | Division by zero |
+| AttributeError | Invalid object attribute |
+
+## 6. What are Logs?
+
+Logs are records of events generated by an application or system during execution.
+
+They help developers monitor system behavior and investigate errors.
+
+Common log levels:
+
+DEBUG – Detailed information for debugging.
+
+INFO – General application information.
+
+WARNING – Potential problem.
+
+ERROR – Operation failed.
+
+CRITICAL – Serious failure affecting the system.
+
+Python Logging Example:
+
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(levelname)s: %(message)s"
+)
+
+logging.info("ETL process started")
+logging.warning("Missing customer information")
+logging.error("Database connection failed")
+
+Never log sensitive financial data, passwords, access tokens, or personal information unnecessarily.
+
+## 7. What is a Data Pipeline?
+
+A data pipeline is a sequence of processes that moves data from a source system to a destination system.
+
+It may include data extraction, transformation, validation, loading, and monitoring.
+
+Example:
+
+CSV / API / Database
+        |
+        v
+   Data Extraction
+        |
+        v
+ Data Transformation
+        |
+        v
+   Data Validation
+        |
+        v
+     Data Loading
+        |
+        v
+    Target Database
+        |
+        v
+ Monitoring & Reports
+
+## 8. Components of a Data Pipeline
+
+1. Source:
+   Where data originates.
+
+   Examples: CSV, Excel, API, Database.
+
+2. Extraction:
+   Collecting data from the source.
+
+3. Transformation:
+   Cleaning, formatting, and modifying data.
+
+4. Validation:
+   Checking correctness and completeness.
+
+5. Loading:
+   Storing data in the target system.
+
+6. Monitoring:
+   Tracking pipeline execution, errors, and performance.
+
+## 9. Batch vs Real-Time Pipelines
+
+Batch Pipeline:
+- Processes data in groups.
+- Runs at scheduled intervals.
+- Suitable for daily or weekly reports.
+- Example: Processing all daily invoices at midnight.
+
+Real-Time Pipeline:
+- Processes events continuously or with low latency.
+- Provides faster updates.
+- Example: Processing transaction events as they occur.
+
+## 10. Common Data Pipeline Failures
+
+### A. API Failure
+
+Problem:
+API returns 500 or 503.
+
+Solution:
+- Check API availability.
+- Verify endpoint and request.
+- Inspect error response.
+- Retry transient failures with appropriate limits.
+
+### B. Database Failure
+
+Problem:
+Unable to connect to the database.
+
+Solution:
+- Check connection string.
+- Verify database availability.
+- Check credentials and network connectivity.
+- Inspect database logs.
+
+### C. Data Type Mismatch
+
+Problem:
+Target expects an integer, but source provides a string.
+
+Solution:
+- Validate input data.
+- Convert data into the expected type.
+- Reject invalid records where necessary.
+
+### D. Duplicate Records
+
+Problem:
+The same transaction is processed more than once.
+
+Solution:
+- Use unique transaction IDs.
+- Apply database unique constraints.
+- Implement idempotency.
+- Check existing records before inserting.
+
+### E. Missing Fields
+
+Problem:
+Required fields are missing.
+
+Solution:
+- Validate required columns.
+- Reject or quarantine invalid records.
+- Generate appropriate error reports.
+
+## 11. What is Retry Mechanism?
+
+A retry mechanism attempts an operation again when a temporary failure occurs.
+
+Example:
+An API request fails because of a temporary network issue.
+
+The system may retry after a short delay.
+
+Best practices:
+- Use limited retry attempts.
+- Apply exponential backoff.
+- Retry only appropriate errors.
+- Use idempotency for operations that create or modify records.
+
+## 12. What is Idempotency in Data Pipelines?
+
+Idempotency means repeating the same operation does not create additional unintended effects.
+
+Example:
+
+A transaction with ID 101 is already loaded.
+
+If the same transaction arrives again, the pipeline should avoid inserting another copy.
+
+Common approaches:
+- Unique transaction IDs.
+- Unique database constraints.
+- Idempotency keys.
+- Upsert operations.
+
+## 13. What is Data Pipeline Monitoring?
+
+Monitoring tracks whether a pipeline is running correctly.
+
+Important metrics:
+
+- Total records received.
+- Total records processed.
+- Successful records.
+- Failed records.
+- Duplicate records.
+- Processing time.
+- API failure rate.
+- Data volume.
+- Last successful execution.
+
+Example:
+
+Received Records = 1000
+Successful Records = 950
+Failed Records = 30
+Duplicate Records = 20
+
+Total = 1000
+
+These metrics help detect processing problems.
+
+## 14. What is a Dead-Letter Queue (DLQ)?
+
+A Dead-Letter Queue is a separate storage location for messages or records that repeatedly fail processing.
+
+Instead of losing failed records, the system stores them for investigation and possible reprocessing.
+
+Example:
+A financial transaction has an invalid date format.
+
+The pipeline rejects it from the normal processing flow and stores it in a failed-record queue with an error reason.
+
+## 15. What is Data Pipeline Recovery?
+
+Recovery means bringing a failed pipeline back into a correct working state.
+
+Steps:
+1. Identify the failure point.
+2. Inspect logs and failed records.
+3. Fix the underlying issue.
+4. Resume from the last successful checkpoint if supported.
+5. Reprocess affected records safely.
+6. Reconcile source and target totals.
+
+## 16. Debugging Scenario – Clear Interview
+
+Question:
+Suppose 10,000 customer transactions are sent to your integration pipeline, but only 9,700 appear in the target database. How would you investigate?
+
+Answer:
+
+First, I would compare source and target record counts.
+
+Then I would inspect pipeline logs and identify rejected or failed records.
+
+I would check for missing required fields, duplicate transaction IDs, invalid data types, schema mismatches, and database insertion errors.
+
+After identifying the root cause, I would correct the issue, safely reprocess the failed records, and reconcile the source and target counts again.
+
+## 17. Debugging Scenario – Duplicate Transactions
+
+Question:
+The same transaction is being inserted multiple times. How would you solve it?
+
+Answer:
+
+I would first identify the unique transaction identifier.
+
+Then I would check whether duplicate records are coming from the source, API retries, or repeated pipeline execution.
+
+I would apply duplicate checks and database unique constraints, and use idempotency keys or safe upsert operations where appropriate.
+
+## 18. Debugging Scenario – Wrong Amount
+
+Question:
+The source contains amount = "5000", but the target database expects a numeric value. What would you do?
+
+Answer:
+
+I would validate the source value, convert it into the required numeric or decimal format, handle invalid values, and verify the result before inserting it into the target database.
+
+## 19. Debugging Interview Questions
+
+Q1. What is debugging?
+Finding and fixing errors in software or data-processing systems.
+
+Q2. Difference between syntax and runtime errors?
+Syntax errors occur because of incorrect code structure, while runtime errors occur during execution.
+
+Q3. What are logs?
+Records of application events used for monitoring and troubleshooting.
+
+Q4. What is a data pipeline?
+A sequence of processes used to move and process data from sources to destinations.
+
+Q5. What is a retry mechanism?
+A process that attempts a failed operation again.
+
+Q6. What is exponential backoff?
+A retry strategy that increases the waiting time between successive attempts.
+
+Q7. What is idempotency?
+Repeated execution produces the same intended final state without unintended duplicate effects.
+
+Q8. What is a dead-letter queue?
+A separate place to store records or messages that fail processing.
+
+Q9. How do you debug a failed API integration?
+Check endpoint, method, headers, authentication, payload, status code, response body, and logs.
+
+Q10. How do you recover a failed data pipeline?
+Find the failure point, resolve the cause, resume or reprocess affected data safely, and reconcile results.
+
+==================================================
+# FINAL QUICK REVISION – TOPICS 12–14
+==================================================
+
+ETL:
+Extract = Collect Data
+Transform = Clean and Modify Data
+Load = Store Data
+
+ELT:
+Extract → Load → Transform
+
+Batch Processing:
+Process data in groups at scheduled intervals.
+
+Incremental Loading:
+Process only new or changed records.
+
+DATA VALIDATION:
+Completeness = Required values present
+Uniqueness = No unintended duplicates
+Accuracy = Correct information
+Consistency = Same information across systems
+Validity = Follows defined rules
+Referential Integrity = Valid relationships
+
+SQL:
+Duplicates = GROUP BY + HAVING COUNT(*) > 1
+NULL = IS NULL
+Non-NULL = IS NOT NULL
+
+PANDAS:
+Duplicates = duplicated()
+Remove Duplicates = drop_duplicates()
+Find NULL = isnull()
+Remove NULL = dropna()
+Fill NULL = fillna()
+
+SCHEMA MAPPING:
+Source Field → Target Field
+
+DATA RECONCILIATION:
+Compare source and target records, counts, and totals.
+
+DEBUGGING:
+Reproduce → Inspect → Find Root Cause → Fix → Test → Monitor
+
+DATA PIPELINE:
+Source → Extract → Transform → Validate → Load → Monitor
+
+RETRY:
+Attempt failed operations again.
+
+IDEMPOTENCY:
+Prevent unintended duplicate effects.
+
+LOGS:
+DEBUG, INFO, WARNING, ERROR, CRITICAL.
+
+END OF TOPICS 12–14

@@ -1,0 +1,1100 @@
+# CLEAR – INTEGRATION ENGINEER INTERN
+# TOPICS 3–7: COMBINED INTERVIEW NOTES
+
+==================================================
+# 3. HTTP STATUS CODES
+==================================================
+
+## 1. What are HTTP Status Codes?
+
+HTTP Status Codes are three-digit codes returned by a server to indicate the result of an HTTP request.
+
+They help clients understand whether a request was successful, invalid, or failed.
+
+## 2. Important HTTP Status Codes
+
+### 2XX – SUCCESS
+
+200 OK:
+Request was successful.
+
+201 Created:
+A new resource was successfully created.
+
+202 Accepted:
+Request was accepted for processing but may not be completed yet.
+
+204 No Content:
+Request was successful, but the server returned no response body.
+
+### 3XX – REDIRECTION
+
+301 Moved Permanently:
+Resource has permanently moved to another URL.
+
+302 Found:
+Temporary redirection.
+
+304 Not Modified:
+Cached resource has not changed.
+
+### 4XX – CLIENT ERRORS
+
+400 Bad Request:
+Request contains invalid data or incorrect syntax.
+
+401 Unauthorized:
+Authentication is missing or invalid.
+
+403 Forbidden:
+User is authenticated but does not have permission.
+
+404 Not Found:
+Requested resource does not exist.
+
+405 Method Not Allowed:
+HTTP method is not supported for that endpoint.
+
+409 Conflict:
+Request conflicts with existing data, such as a duplicate record.
+
+415 Unsupported Media Type:
+Server does not support the submitted content format.
+
+422 Unprocessable Content:
+Request format is valid, but its data fails validation or business rules.
+
+429 Too Many Requests:
+Too many requests were sent in a given time.
+
+### 5XX – SERVER ERRORS
+
+500 Internal Server Error:
+Unexpected error occurred on the server.
+
+502 Bad Gateway:
+Gateway received an invalid response from an upstream server.
+
+503 Service Unavailable:
+Server is temporarily unavailable.
+
+504 Gateway Timeout:
+Gateway did not receive a response in time.
+
+## 3. Difference Between 401 and 403
+
+401:
+Authentication problem. Identity is not properly established.
+
+403:
+Permission problem. Identity may be established, but access is denied.
+
+## 4. Difference Between 400 and 422
+
+400:
+Request itself is invalid or malformed.
+
+422:
+Request can be understood, but the submitted data fails validation or business rules.
+
+## 5. How to Debug API Errors?
+
+When an API returns an error:
+
+1. Check the HTTP status code.
+2. Verify the request URL and HTTP method.
+3. Check headers and authentication.
+4. Verify request body and JSON format.
+5. Check required fields and data types.
+6. Examine the error response.
+7. Check server logs if available.
+8. Retry only when appropriate.
+
+Important:
+Do not blindly retry every failed request. For POST requests, retries can create duplicate records unless idempotency is implemented.
+
+## 6. Interview Questions
+
+Q1. What does 200 mean?
+Request was successful.
+
+Q2. What does 201 mean?
+A resource was successfully created.
+
+Q3. Difference between 401 and 403?
+401 is an authentication issue; 403 is an authorization or permission issue.
+
+Q4. What does 404 indicate?
+The requested resource was not found.
+
+Q5. What does 500 indicate?
+An unexpected internal server error.
+
+Q6. What is 409 Conflict?
+A conflict with existing server data, such as a duplicate transaction.
+
+Q7. What is 429?
+Too many requests have been sent within a specified period.
+
+==================================================
+# 4. XML BASICS
+==================================================
+
+## 1. What is XML?
+
+XML stands for Extensible Markup Language.
+
+- XML is used to store and exchange structured data.
+- It uses custom tags to represent information.
+- It is both human-readable and machine-readable.
+- It supports nested elements and attributes.
+- It is commonly used in enterprise integrations and legacy systems.
+
+## 2. XML Example
+
+<transaction>
+    <id>101</id>
+    <customer>Aman</customer>
+    <amount currency="INR">5000</amount>
+    <status>success</status>
+</transaction>
+
+## 3. Important XML Components
+
+1. XML Declaration:
+   <?xml version="1.0" encoding="UTF-8"?>
+
+2. Root Element:
+   The main parent element containing all other elements.
+
+3. Elements:
+   Data enclosed within opening and closing tags.
+
+   <name>Aman</name>
+
+4. Attributes:
+   Additional information provided inside an element's opening tag.
+
+   <amount currency="INR">5000</amount>
+
+5. Nested Elements:
+   Elements placed inside other elements.
+
+## 4. XML Rules
+
+- Every XML document must have exactly one root element.
+- Every opening tag must have a corresponding closing tag, except self-closing elements.
+- Tags are case-sensitive.
+- Elements must be properly nested.
+- Attribute values must be enclosed in quotes.
+- Special characters must be escaped when required.
+
+Example:
+
+Correct:
+<name>Aman</name>
+
+Incorrect:
+<Name>Aman</name> <!-- Different case -->
+
+## 5. XML vs JSON
+
+| Feature | JSON | XML |
+|---|---|---|
+| Full Form | JavaScript Object Notation | Extensible Markup Language |
+| Structure | Key-value pairs | Tags and attributes |
+| Syntax | {} and [] | Opening and closing tags |
+| Size | Generally compact | Usually more verbose |
+| Parsing | Simple | Requires XML parsing |
+| Data Types | String, number, boolean, null, object, array | Text-based content |
+| Comments | Not supported | Supported |
+| Attributes | No separate attributes | Supported |
+
+JSON Example:
+
+{
+    "id": 101,
+    "name": "Aman",
+    "amount": 5000
+}
+
+XML Example:
+
+<transaction>
+    <id>101</id>
+    <name>Aman</name>
+    <amount>5000</amount>
+</transaction>
+
+## 6. XML Parsing in Python
+
+Python provides the built-in xml.etree.ElementTree module for XML parsing.
+
+Example:
+
+import xml.etree.ElementTree as ET
+
+xml_data = """
+<transaction>
+    <id>101</id>
+    <name>Aman</name>
+    <amount>5000</amount>
+</transaction>
+"""
+
+root = ET.fromstring(xml_data)
+
+print(root.find("id").text)
+print(root.find("name").text)
+print(root.find("amount").text)
+
+Output:
+101
+Aman
+5000
+
+Important Methods:
+
+ET.fromstring() – Parses XML string.
+ET.parse() – Reads and parses XML file.
+root.find() – Finds the first matching child element.
+root.findall() – Finds all matching child elements.
+element.text – Retrieves element text.
+element.attrib – Retrieves element attributes.
+
+## 7. JSON vs XML in Data Integration
+
+Example situation:
+
+A customer system sends data in XML, but the target system accepts JSON.
+
+Integration process:
+
+1. Receive XML data.
+2. Parse XML.
+3. Extract required fields.
+4. Convert data types where necessary.
+5. Map XML fields to target JSON fields.
+6. Validate required data.
+7. Generate JSON.
+8. Send JSON to the target API.
+
+## 8. Interview Questions
+
+Q1. What is XML?
+XML is a markup language used to store and exchange structured data using custom tags.
+
+Q2. What are XML attributes?
+Attributes provide additional information inside an element's opening tag.
+
+Q3. Difference between XML and JSON?
+JSON uses key-value pairs, while XML uses tags and attributes.
+
+Q4. What is XML parsing?
+Converting XML-formatted data into a structure that a program can access and process.
+
+Q5. What is a root element?
+The single top-level element that contains all other elements in an XML document.
+
+Q6. Can XML contain nested elements?
+Yes, XML supports nested elements.
+
+==================================================
+# 5. POSTMAN – API TESTING
+==================================================
+
+## 1. What is Postman?
+
+Postman is an API development and testing tool used to send HTTP requests and inspect server responses.
+
+It helps developers test APIs without building a frontend.
+
+## 2. Main Features of Postman
+
+1. Send GET, POST, PUT, PATCH, DELETE requests.
+2. Add request headers.
+3. Send JSON request bodies.
+4. Test HTTP status codes.
+5. Inspect API responses.
+6. Store variables and authentication tokens.
+7. Organize APIs using collections.
+8. Automate API tests.
+
+## 3. How to Test an API in Postman?
+
+Step 1: Open Postman.
+
+Step 2: Create a new HTTP request.
+
+Step 3: Enter API URL.
+
+Example:
+https://jsonplaceholder.typicode.com/posts/1
+
+Step 4: Select GET method.
+
+Step 5: Click Send.
+
+Step 6: Check:
+- Status Code
+- Response Body
+- Response Time
+- Response Headers
+
+## 4. Testing POST Request
+
+Method:
+POST
+
+URL:
+https://jsonplaceholder.typicode.com/posts
+
+Body → Raw → JSON:
+
+{
+    "title": "Transaction",
+    "body": "Payment successful",
+    "userId": 1
+}
+
+Header:
+
+Content-Type: application/json
+
+Click Send.
+
+Check response status and returned data.
+
+Note: JSONPlaceholder is a testing API. It does not create real financial records.
+
+## 5. Postman Request Components
+
+Method:
+Defines the HTTP operation.
+
+URL:
+Defines the API endpoint.
+
+Params:
+Used to pass query parameters.
+
+Authorization:
+Used to configure API credentials or tokens.
+
+Headers:
+Contain request metadata.
+
+Body:
+Contains the data being sent to the server.
+
+Tests:
+Contains JavaScript assertions to validate API responses.
+
+## 6. API Testing Examples
+
+Test 1: Status Code Validation
+
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+Test 2: Response Time
+
+pm.test("Response time is below 1000ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(1000);
+});
+
+Test 3: JSON Response
+
+pm.test("Response is valid JSON", function () {
+    pm.response.to.be.json;
+});
+
+Test 4: Check a Response Field
+
+pm.test("Post has an ID", function () {
+    let data = pm.response.json();
+
+    pm.expect(data).to.have.property("id");
+});
+
+## 7. What is Postman Collection?
+
+A collection is a group of related API requests stored together.
+
+Example:
+Transaction API Collection:
+
+- GET /transactions
+- GET /transactions/101
+- POST /transactions
+- PUT /transactions/101
+- DELETE /transactions/101
+
+It helps organize and execute API tests.
+
+## 8. What are Postman Environments?
+
+Environments store reusable variables for different environments.
+
+Example:
+
+BASE_URL = https://api.example.com
+TOKEN = sample_token
+
+Request:
+
+{{BASE_URL}}/transactions
+
+Authorization:
+
+Bearer {{TOKEN}}
+
+Common environments:
+
+- Development
+- Testing
+- Production
+
+## 9. What is API Automation Testing?
+
+API automation testing means executing API tests automatically using predefined test scripts.
+
+It checks:
+- Status codes
+- Response body
+- Required fields
+- Data types
+- Response time
+- Authentication
+- Error handling
+
+## 10. Interview Questions
+
+Q1. What is Postman?
+A tool used to develop, test, and debug APIs.
+
+Q2. Why is Postman used?
+To send API requests, inspect responses, and validate endpoint behavior.
+
+Q3. What is a Postman Collection?
+A group of related API requests.
+
+Q4. What is the Tests section?
+A place to write JavaScript assertions to validate API responses.
+
+Q5. Difference between Params and Headers?
+Params pass values as part of the URL; headers provide request metadata.
+
+Q6. What is an Environment?
+A set of reusable variables such as base URLs and authentication tokens.
+
+==================================================
+# 6. CSV HANDLING – READ, WRITE, DUPLICATE DETECTION
+==================================================
+
+## 1. What is CSV?
+
+CSV stands for Comma-Separated Values.
+
+- It is a plain-text format used to store tabular data.
+- Each row represents a record.
+- Values are separated by delimiters, commonly commas.
+- The first row often contains column headers.
+- It is widely used for importing and exporting business data.
+
+Example:
+
+transaction_id,customer,amount,status
+101,Aman,5000,success
+102,Rahul,3000,pending
+103,Neha,7000,success
+
+## 2. Reading CSV Using Python csv Module
+
+import csv
+
+with open("transactions.csv", "r", newline="") as file:
+
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        print(row["transaction_id"])
+        print(row["amount"])
+
+DictReader reads each row as a dictionary using column headers.
+
+## 3. Writing CSV Using Python
+
+import csv
+
+data = [
+    {"id": 101, "name": "Aman", "amount": 5000},
+    {"id": 102, "name": "Rahul", "amount": 3000}
+]
+
+with open("output.csv", "w", newline="") as file:
+
+    fields = ["id", "name", "amount"]
+
+    writer = csv.DictWriter(file, fieldnames=fields)
+
+    writer.writeheader()
+    writer.writerows(data)
+
+Important:
+- DictReader reads dictionary-based rows.
+- DictWriter writes dictionary-based rows.
+- writeheader() writes column names.
+- writerows() writes multiple records.
+
+## 4. Reading CSV Using Pandas
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+print(df.head())
+print(df.shape)
+print(df.columns)
+print(df.info())
+
+Important Functions:
+
+pd.read_csv() – Read CSV file.
+df.head() – Display first five rows.
+df.tail() – Display last five rows.
+df.shape – Number of rows and columns.
+df.columns – Column names.
+df.info() – Data types and non-null counts.
+df.describe() – Statistical summary.
+
+## 5. Writing CSV Using Pandas
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+df.to_csv("output.csv", index=False)
+
+index=False prevents Pandas from writing the DataFrame index as an extra column.
+
+## 6. Finding Duplicate Records
+
+Duplicates are records that appear more than once according to the chosen matching criteria.
+
+Example:
+
+import pandas as pd
+
+df = pd.read_csv("transactions.csv")
+
+duplicates = df[df.duplicated()]
+
+print(duplicates)
+
+By default, duplicated() checks all columns.
+
+## 7. Finding Duplicates Using a Specific Column
+
+Example: Duplicate transaction IDs.
+
+duplicates = df[df.duplicated(subset=["transaction_id"], keep=False)]
+
+print(duplicates)
+
+Important Parameters:
+
+subset:
+Specifies which columns to compare.
+
+keep="first":
+Marks duplicate occurrences after the first as duplicates.
+
+keep="last":
+Marks duplicate occurrences before the last as duplicates.
+
+keep=False:
+Marks all occurrences in a duplicate group as duplicates.
+
+## 8. Removing Duplicate Records
+
+df = df.drop_duplicates(
+    subset=["transaction_id"],
+    keep="first"
+)
+
+print(df)
+
+This keeps the first occurrence of each transaction ID.
+
+## 9. Handling Missing Values
+
+Check missing values:
+
+print(df.isnull().sum())
+
+Remove rows containing missing values:
+
+df = df.dropna()
+
+Fill missing values:
+
+df["amount"] = df["amount"].fillna(0)
+
+Important:
+Do not blindly fill missing financial values with zero. Decide based on business rules.
+
+## 10. Data Cleaning
+
+Data cleaning means identifying and correcting inaccurate, inconsistent, incomplete, or duplicate data.
+
+Common operations:
+
+- Remove duplicate records.
+- Handle missing values.
+- Correct invalid data types.
+- Standardize date formats.
+- Remove unwanted spaces.
+- Validate required fields.
+- Check invalid numeric values.
+
+Example:
+
+df["customer"] = df["customer"].str.strip()
+
+Removes unwanted spaces around customer names.
+
+Convert amount to numeric:
+
+df["amount"] = pd.to_numeric(
+    df["amount"],
+    errors="coerce"
+)
+
+Invalid values become NaN.
+
+## 11. Filtering Invalid Records
+
+valid = df[df["amount"] > 0]
+
+invalid = df[df["amount"] <= 0]
+
+print("Valid Records:")
+print(valid)
+
+print("Invalid Records:")
+print(invalid)
+
+This separates positive amounts from non-positive amounts.
+
+## 12. Handling Large CSV Files
+
+Large CSV files can consume significant memory.
+
+Pandas supports chunksize to process data in smaller batches.
+
+Example:
+
+import pandas as pd
+
+for chunk in pd.read_csv("large.csv", chunksize=10000):
+
+    print(chunk.shape)
+
+Advantages:
+- Reduces memory consumption.
+- Processes large datasets in batches.
+- Useful for large transaction files.
+
+Important:
+Chunk processing still requires careful handling when checking duplicates across different chunks.
+
+## 13. CSV Validation Workflow
+
+For a financial CSV file:
+
+1. Read the CSV.
+2. Check column names.
+3. Verify mandatory fields.
+4. Check missing values.
+5. Validate data types.
+6. Detect duplicate transaction IDs.
+7. Validate amounts and dates.
+8. Separate valid and invalid records.
+9. Generate an error report.
+10. Save cleaned data.
+
+## 14. Interview Questions
+
+Q1. What is CSV?
+A plain-text file format used to store tabular data.
+
+Q2. Difference between CSV and Excel?
+CSV stores plain-text tabular data, whereas Excel supports formulas, formatting, charts, and multiple worksheets.
+
+Q3. How do you read CSV in Python?
+Using csv.DictReader or pandas.read_csv().
+
+Q4. How do you identify duplicates in Pandas?
+Using df.duplicated().
+
+Q5. Difference between duplicated() and drop_duplicates()?
+duplicated() identifies duplicate rows, while drop_duplicates() removes them.
+
+Q6. What does keep=False do?
+It marks every occurrence in a duplicate group as duplicate.
+
+Q7. How do you handle missing values?
+Using isnull(), dropna(), and fillna(), depending on business rules.
+
+Q8. How do you process a large CSV?
+Use chunksize in pandas.read_csv() to process data in batches.
+
+Q9. What is Data Cleaning?
+The process of improving data quality by handling duplicates, missing values, invalid types, and inconsistencies.
+
+Q10. Why is data validation important in financial systems?
+To prevent incorrect, duplicate, or incomplete financial records from entering downstream systems.
+
+==================================================
+# 7. EXCEL – VLOOKUP, XLOOKUP, PIVOT TABLES, FILTERS
+==================================================
+
+## 1. What is Microsoft Excel?
+
+Excel is a spreadsheet tool used to organize, analyze, calculate, and visualize tabular data.
+
+It is commonly used for:
+- Data cleaning.
+- Financial reporting.
+- Data analysis.
+- Finding duplicates.
+- Data validation.
+- Summarizing large datasets.
+
+## 2. VLOOKUP
+
+VLOOKUP stands for Vertical Lookup.
+
+It searches for a value in the first column of a table and returns a corresponding value from another column.
+
+Syntax:
+
+=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
+
+Example:
+
+=VLOOKUP(A2, E2:G100, 2, FALSE)
+
+Explanation:
+
+A2 = Value to search.
+E2:G100 = Lookup table.
+2 = Return value from second column.
+FALSE = Exact match.
+
+Important:
+- VLOOKUP searches in the first column of the selected table.
+- It can return data from columns to the right.
+- FALSE means exact match.
+- TRUE means approximate match.
+
+## 3. XLOOKUP
+
+XLOOKUP is a modern lookup function that searches for a value and returns a corresponding result.
+
+Syntax:
+
+=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])
+
+Example:
+
+=XLOOKUP(A2, E2:E100, F2:F100, "Not Found")
+
+Explanation:
+
+A2 = Value to search.
+E2:E100 = Column to search in.
+F2:F100 = Column from which to return data.
+"Not Found" = Message when no match exists.
+
+Advantages over VLOOKUP:
+
+- Can search left or right.
+- Does not require a column index number.
+- Supports an explicit not-found result.
+- Uses separate lookup and return arrays.
+
+Note:
+XLOOKUP is not available in some older Excel versions.
+
+## 4. VLOOKUP vs XLOOKUP
+
+| VLOOKUP | XLOOKUP |
+|---|---|
+| Searches first table column | Searches specified lookup array |
+| Returns values to the right | Can return left or right |
+| Uses column index number | Uses return array |
+| FALSE used for exact match | Exact match by default |
+| Less flexible | More flexible |
+
+## 5. IFERROR
+
+IFERROR returns a custom value when a formula produces an error.
+
+Syntax:
+
+=IFERROR(value, value_if_error)
+
+Example:
+
+=IFERROR(VLOOKUP(A2, E2:G100, 2, FALSE), "Not Found")
+
+Useful for handling missing lookup results.
+
+## 6. COUNTIF
+
+COUNTIF counts cells that match a specified condition.
+
+Syntax:
+
+=COUNTIF(range, criteria)
+
+Example:
+
+=COUNTIF(A2:A100, A2)
+
+Counts how many times the value in A2 appears in the range.
+
+Duplicate Detection:
+
+=COUNTIF(A:A, A2)>1
+
+Returns TRUE when the value appears more than once.
+
+## 7. SUMIF
+
+SUMIF adds values that satisfy a condition.
+
+Syntax:
+
+=SUMIF(range, criteria, sum_range)
+
+Example:
+
+=SUMIF(C2:C100, "Success", D2:D100)
+
+Adds amounts in column D where column C contains Success.
+
+## 8. Pivot Tables
+
+A Pivot Table is an Excel feature used to summarize and analyze large datasets without writing complex formulas.
+
+Example Dataset:
+
+Transaction_ID | Region | Status | Amount
+
+101 | North | Success | 5000
+102 | South | Failed | 3000
+103 | North | Success | 2000
+104 | West | Success | 4000
+
+Create a Pivot Table to calculate total transaction amount by region.
+
+Steps:
+
+1. Select the data.
+2. Go to Insert.
+3. Select PivotTable.
+4. Select the desired range and location.
+5. Drag Region into Rows.
+6. Drag Amount into Values.
+7. Select Sum if needed.
+
+Result:
+
+North = 7000
+South = 3000
+West = 4000
+
+## 9. Four Pivot Table Areas
+
+Rows:
+Groups records by category.
+
+Columns:
+Displays categories horizontally.
+
+Values:
+Performs calculations such as Sum, Count, and Average.
+
+Filters:
+Filters the entire Pivot Table based on selected values.
+
+Common Pivot Table calculations:
+- SUM
+- COUNT
+- AVERAGE
+- MAX
+- MIN
+
+## 10. Excel Filters
+
+Filters display only records that match selected conditions.
+
+Example:
+
+Dataset contains:
+Success, Failed, Pending.
+
+Steps:
+
+1. Select the header row.
+2. Go to Data.
+3. Select Filter.
+4. Open the Status dropdown.
+5. Select Success.
+
+Only successful transactions will be displayed.
+
+## 11. Sorting vs Filtering
+
+Sorting:
+Changes the order of records.
+
+Example: Sort amounts from highest to lowest.
+
+Filtering:
+Displays only records matching specific conditions.
+
+Example: Show only failed transactions.
+
+## 12. Excel Data Cleaning Features
+
+Remove Duplicates:
+Data → Remove Duplicates.
+
+Text to Columns:
+Splits data from one column into multiple columns.
+
+TRIM:
+Removes unnecessary spaces.
+
+Example:
+=TRIM(A2)
+
+LEFT:
+Extracts characters from the left side.
+
+Example:
+=LEFT(A2, 3)
+
+RIGHT:
+Extracts characters from the right side.
+
+Example:
+=RIGHT(A2, 4)
+
+IF:
+Returns different results based on a condition.
+
+Example:
+=IF(D2>0, "Valid", "Invalid")
+
+## 13. Interview Questions
+
+Q1. What is VLOOKUP?
+A function that searches the first column of a table and returns a value from another column.
+
+Q2. Difference between VLOOKUP and XLOOKUP?
+XLOOKUP is more flexible and can search in either direction without a column index number.
+
+Q3. What is a Pivot Table?
+A tool used to summarize and analyze large datasets.
+
+Q4. What is COUNTIF?
+A function that counts cells matching a specific condition.
+
+Q5. What is SUMIF?
+A function that adds values based on a given condition.
+
+Q6. Difference between sorting and filtering?
+Sorting changes record order; filtering displays selected records.
+
+Q7. How do you find duplicates in Excel?
+Using COUNTIF or the Remove Duplicates feature.
+
+Q8. What is IFERROR?
+A function that returns a specified result when a formula produces an error.
+
+==================================================
+# FINAL QUICK REVISION – TOPICS 3 TO 7
+==================================================
+
+HTTP STATUS CODES:
+200 = Success
+201 = Created
+204 = Success without response body
+400 = Bad Request
+401 = Authentication issue
+403 = Permission denied
+404 = Not Found
+409 = Conflict
+422 = Validation failure
+429 = Too Many Requests
+500 = Internal Server Error
+503 = Service Unavailable
+
+XML:
+XML = Extensible Markup Language
+Elements = Tags
+Attributes = Additional information
+Root Element = Top-level element
+Parsing = Convert XML into program-accessible data
+Python Module = xml.etree.ElementTree
+
+POSTMAN:
+API Testing Tool
+Collections = Groups of API requests
+Environment = Reusable variables
+Tests = JavaScript assertions
+Headers = Request metadata
+Body = Data sent to the API
+
+CSV:
+CSV = Comma-Separated Values
+Read = pd.read_csv()
+Write = df.to_csv()
+Duplicates = df.duplicated()
+Remove Duplicates = df.drop_duplicates()
+Missing Values = df.isnull()
+Remove Missing = df.dropna()
+Fill Missing = df.fillna()
+Large Files = chunksize
+
+EXCEL:
+VLOOKUP = Vertical Lookup
+XLOOKUP = Flexible Lookup
+COUNTIF = Conditional Counting
+SUMIF = Conditional Sum
+IFERROR = Error Handling
+Pivot Table = Data Summarization
+Filter = Display Selected Records
+Sort = Rearrange Records
+
+==================================================
+# MOST IMPORTANT PRACTICAL SKILLS FOR CLEAR
+==================================================
+
+1. Understand HTTP status codes and API errors.
+2. Convert XML data into JSON.
+3. Test GET and POST APIs using Postman.
+4. Read and write CSV using Python.
+5. Find and remove duplicate transaction records.
+6. Handle missing and invalid values using Pandas.
+7. Use VLOOKUP and XLOOKUP for matching records.
+8. Use Pivot Tables to summarize financial data.
+9. Validate transaction IDs, dates, amounts, and required fields.
+
+END OF TOPICS 3–7

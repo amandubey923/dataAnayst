@@ -1,0 +1,293 @@
+1. REST API Basics – Interview Notes
+1. What is an API?
+API (Application Programming Interface) is a mechanism that allows two different software applications to communicate and exchange data.
+
+Example:
+- Frontend sends a request to the backend.
+- Backend processes the request.
+- Database provides or stores data.
+- Backend sends a response to the frontend.
+2. What is REST API?
+REST stands for Representational State Transfer.
+
+REST API is an architectural style used to communicate between client and server using HTTP methods.
+
+Example: An application requests customer transaction details from a server using a REST API.
+
+Important characteristics:
+- Client-Server Architecture
+- Stateless Communication
+- Resource-Based URLs
+- Uses HTTP Methods
+- Supports JSON and XML
+Stateless: Every request must contain the information needed to process it. Server does not rely on stored client session context between requests.
+3. HTTP Methods (Very Important)
+Method	Purpose	Example
+GET	Retrieve data	Get transactions
+POST	Create new data	Add transaction
+PUT	Replace existing data	Update complete transaction
+PATCH	Partially update data	Update transaction status
+DELETE	Remove data	Delete transaction
+
+GET – Retrieve Data
+Used to fetch data from the server.
+GET /api/transactions/101
+
+
+Response:
+{
+  "id": 101,
+  "amount": 5000,
+  "status": "success"
+}
+
+
+POST – Create Data
+Used to send new data to the server.
+POST /api/transactions
+
+
+Request Body:
+{
+  "amount": 5000,
+  "customer": "Aman",
+  "status": "success"
+}
+
+
+PUT – Update Complete Data
+Used to replace an existing resource.
+PUT /api/transactions/101
+
+
+Request Body:
+{
+  "amount": 7000,
+  "customer": "Aman",
+  "status": "pending"
+}
+
+
+PATCH – Partial Update
+Used to update specific fields.
+PATCH /api/transactions/101
+
+
+Request Body:
+{
+  "status": "failed"
+}
+
+
+DELETE – Remove Data
+DELETE /api/transactions/101
+
+
+Used to delete a specific transaction.
+
+Remember: PUT replaces the resource, whereas PATCH updates only selected fields.
+4. HTTP Status Codes (Must Memorize)
+Status Code	Meaning
+200	OK – Request successful
+201	Created – Resource created
+204	No Content – Successful, no response body
+400	Bad Request – Invalid request
+401	Unauthorized – Authentication required or invalid
+403	Forbidden – Access denied
+404	Not Found – Resource doesn't exist
+405	Method Not Allowed
+409	Conflict – Duplicate or conflicting data
+422	Unprocessable Content – Validation failed
+429	Too Many Requests
+500	Internal Server Error
+502	Bad Gateway
+503	Service Unavailable
+
+Interview tip: 401 = authentication problem; 403 = permission problem.
+5. What is JSON?
+JSON stands for JavaScript Object Notation.
+
+It is a lightweight data-interchange format used to exchange data between applications.
+
+Example:
+{
+  "transaction_id": 101,
+  "amount": 5000,
+  "currency": "INR",
+  "status": "success"
+}
+
+
+Important JSON data types:
+- String
+- Number
+- Boolean
+- Null
+- Object
+- Array
+JSON is commonly used in REST API request and response bodies.
+6. Important API Components
+Component	Meaning
+Endpoint	Specific API URL
+Request	Message sent to server
+Response	Message returned by server
+Headers	Metadata about request/response
+Body	Actual data being transmitted
+Parameters	Values passed to API
+Authentication	Verifies user identity
+
+Example:
+GET /api/transactions?status=success
+
+
+Here:
+- /api/transactions = Endpoint
+- status=success = Query parameter
+Path Parameter:
+GET /api/transactions/101
+
+
+Query Parameter:
+GET /api/transactions?page=1&limit=10
+
+
+7. What are API Headers?
+Headers contain additional information about an HTTP request or response.
+
+Example:
+Content-Type: application/json
+Authorization: Bearer your_access_token
+Accept: application/json
+
+
+Important headers:
+- Content-Type: Defines the format of the request body.
+- Authorization: Sends authentication credentials.
+- Accept: Specifies the response format expected by the client.
+8. What is Authentication in API?
+Authentication verifies the identity of a user or application.
+
+Common methods:
+1. API Key – A unique key used to identify an application.
+2. Basic Authentication – Username and password encoded in Base64.
+3. Bearer Token – Token sent in Authorization header.
+4. JWT – JSON Web Token used to securely transmit claims.
+Example:
+Authorization: Bearer eyJhbGciOi...
+
+
+Never expose API keys or tokens in frontend code or public repositories.
+9. What is Idempotency?
+An operation is idempotent when making the same request multiple times produces the same intended final state.
+
+Examples:
+- GET – Idempotent.
+- PUT – Idempotent.
+- DELETE – Idempotent in terms of intended final state.
+- POST – Generally not idempotent.
+Clear relevance: In financial integrations, duplicate transaction creation is dangerous. Idempotency keys can help prevent processing the same transaction more than once.
+10. What is API Testing?
+API testing checks whether an API works correctly without relying on the frontend.
+
+We test:
+- Correct response data
+- Status codes
+- Response time
+- Authentication
+- Invalid inputs
+- Error handling
+- Data validation
+Tool: Postman.
+
+2. Python – How to Call REST APIs
+This is especially important because Clear asks for Python knowledge.
+
+First install:
+pip install requests
+
+
+GET Request
+import requestsurl = "https://jsonplaceholder.typicode.com/posts/1"response = requests.get(url, timeout=10)if response.status_code == 200:    data = response.json()    print(data)else:    print("Error:", response.status_code)
+
+
+
+POST Request
+import requestsurl = "https://jsonplaceholder.typicode.com/posts"payload = {    "title": "Transaction",    "body": "Payment successful",    "userId": 1}response = requests.post(    url,    json=payload,    timeout=10)print(response.status_code)print(response.json())
+
+
+
+Important Python Requests Methods
+Method	Purpose
+requests.get()	Fetch data
+requests.post()	Create data
+requests.put()	Replace data
+requests.patch()	Update selected fields
+requests.delete()	Delete data
+response.json()	Convert JSON response to Python object
+response.status_code	Get HTTP status code
+response.text	Get response as text
+response.headers	Get response headers
+
+3. Most Important Interview Questions
+In questions ke answers zaroor prepare karna.
+
+Q1. What is the difference between REST and REST API?
+
+REST is an architectural style, while a REST API is an API designed using REST principles.
+
+Q2. Difference between PUT and PATCH?
+
+PUT replaces the complete resource, whereas PATCH updates specific fields.
+
+Q3. What is the difference between POST and GET?
+
+GET retrieves data, whereas POST submits data to create a resource or trigger processing.
+
+Q4. What happens when an API returns 500?
+
+It indicates an internal server error. I would check server logs, request payload, database connectivity, and backend processing.
+
+Q5. What is a stateless API?
+
+A stateless API does not depend on stored client session context. Each request carries the information required for processing.
+
+Q6. How do you handle API errors in Python?
+
+Using try-except blocks, timeout handling, status-code checks, and appropriate error logging.
+
+Q7. What is the difference between JSON and XML?
+
+JSON represents data using key-value pairs and arrays, whereas XML uses tags and attributes to structure data.
+
+Q8. How do you prevent duplicate transactions?
+
+By using unique transaction IDs, database constraints, duplicate checks, and idempotency keys.
+
+Q9. What is pagination?
+
+Pagination divides large datasets into smaller pages to improve performance and reduce response size.
+
+Q10. What is an API endpoint?
+
+An endpoint is a specific URL through which a client accesses a resource or functionality provided by an API.
+
+4. Quick Revision – Remember These
+REST API Cheat Sheet
+Term	Remember
+REST	Architectural style
+GET	Read
+POST	Create
+PUT	Replace
+PATCH	Partial update
+DELETE	Delete
+JSON	Data exchange format
+200	Success
+201	Created
+400	Bad Request
+401	Authentication issue
+403	Permission denied
+404	Not Found
+500	Server error
+Stateless	Each request is independent
+Idempotency	Same intended final state
+Postman	API testing
