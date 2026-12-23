@@ -1,0 +1,2623 @@
+========================================================
+                    CSS COMPLETE NOTES
+========================================================
+
+1. WHAT IS CSS?
+
+CSS stands for Cascading Style Sheets.
+
+It is used to style HTML elements and control
+the appearance of web pages.
+
+CSS controls:
+- Colors
+- Fonts
+- Spacing
+- Layout
+- Responsive design
+- Animations
+- Transitions
+
+Three ways to apply CSS:
+
+1. Inline CSS
+2. Internal CSS
+3. External CSS
+
+Inline:
+<h1 style="color: red;">Hello</h1>
+
+Internal:
+<style>
+    h1 {
+        color: red;
+    }
+</style>
+
+External:
+<link rel="stylesheet" href="style.css">
+
+
+2. CSS SYNTAX
+
+selector {
+    property: value;
+}
+
+Example:
+
+h1 {
+    color: blue;
+    font-size: 30px;
+}
+
+Selector:
+Selects the HTML element.
+
+Property:
+Specifies what to style.
+
+Value:
+Specifies the styling value.
+
+
+3. CSS SELECTORS
+
+A. Element Selector
+
+p {
+    color: red;
+}
+
+B. Class Selector
+
+.box {
+    background: blue;
+}
+
+C. ID Selector
+
+#heading {
+    color: green;
+}
+
+D. Universal Selector
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+E. Group Selector
+
+h1, p, span {
+    color: red;
+}
+
+F. Descendant Selector
+
+div p {
+    color: blue;
+}
+
+G. Child Selector
+
+div > p {
+    color: green;
+}
+
+H. Adjacent Sibling Selector
+
+h1 + p {
+    color: red;
+}
+
+I. General Sibling Selector
+
+h1 ~ p {
+    color: blue;
+}
+
+J. Attribute Selector
+
+input[type="text"] {
+    border: 1px solid black;
+}
+
+
+4. PSEUDO-CLASSES
+
+Pseudo-classes select elements based on their
+state or position.
+
+Examples:
+
+:hover
+:focus
+:active
+:visited
+:checked
+:disabled
+:first-child
+:last-child
+:nth-child()
+:not()
+:focus-within
+
+Example:
+
+button:hover {
+    background: blue;
+}
+
+input:focus {
+    border-color: blue;
+}
+
+li:nth-child(2) {
+    color: red;
+}
+
+button:disabled {
+    opacity: 0.5;
+}
+
+
+5. PSEUDO-ELEMENTS
+
+Pseudo-elements style a specific part of an element.
+
+Examples:
+
+::before
+::after
+::first-letter
+::first-line
+::selection
+::placeholder
+
+Example:
+
+h1::before {
+    content: "🔥 ";
+}
+
+h1::after {
+    content: "!";
+}
+
+p::first-letter {
+    font-size: 30px;
+}
+
+Difference:
+
+Pseudo-class:
+Selects an element based on state or position.
+
+Pseudo-element:
+Styles a specific part of an element.
+
+
+6. CSS BOX MODEL
+
+Every HTML element is represented by a box.
+
+Four main parts:
+
+1. Content
+2. Padding
+3. Border
+4. Margin
+
+Content:
+Actual text or element content.
+
+Padding:
+Space inside the border.
+
+Border:
+Boundary around content and padding.
+
+Margin:
+Space outside the border.
+
+Example:
+
+.box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 10px;
+}
+
+With content-box:
+
+Total width =
+200 + 40 + 10 = 250px
+
+With border-box:
+
+.box {
+    box-sizing: border-box;
+}
+
+The declared width includes content, padding
+and border.
+
+Common reset:
+
+* {
+    box-sizing: border-box;
+}
+
+
+7. MARGIN VS PADDING
+
+Margin:
+Space outside the border.
+
+Padding:
+Space inside the border.
+
+Example:
+
+.box {
+    margin: 20px;
+    padding: 15px;
+}
+
+
+8. CSS UNITS
+
+Absolute units:
+
+px
+cm
+mm
+in
+pt
+
+Relative units:
+
+%
+em
+rem
+vw
+vh
+vmin
+vmax
+ch
+
+Important:
+
+px:
+CSS pixel.
+
+em:
+Relative to the font size of the relevant
+element or inherited context.
+
+rem:
+Relative to the root element font size.
+
+%:
+Relative to the relevant parent or containing
+dimension, depending on the property.
+
+vw:
+1% of viewport width.
+
+vh:
+1% of viewport height.
+
+Example:
+
+.box {
+    width: 50%;
+    font-size: 2rem;
+    padding: 1em;
+    height: 100vh;
+}
+
+
+9. DISPLAY PROPERTY
+
+Controls how an element participates in layout.
+
+Common values:
+
+block
+inline
+inline-block
+flex
+grid
+none
+
+Block:
+Takes available width and starts on a new line.
+
+Inline:
+Does not start on a new line.
+Width and height generally do not apply as expected.
+
+Inline-block:
+Flows inline but accepts width and height.
+
+None:
+Removes element from layout.
+
+Example:
+
+div {
+    display: block;
+}
+
+span {
+    display: inline;
+}
+
+button {
+    display: inline-block;
+}
+
+
+10. POSITION PROPERTY
+
+Controls how an element is positioned.
+
+Values:
+
+1. static
+2. relative
+3. absolute
+4. fixed
+5. sticky
+
+Static:
+Default positioning.
+
+Relative:
+Positioned relative to its normal position.
+
+Absolute:
+Positioned relative to its nearest positioned
+ancestor, or the initial containing block.
+
+Fixed:
+Positioned relative to the viewport in common cases.
+
+Sticky:
+Behaves normally until a scroll threshold,
+then sticks within its containing scroll area.
+
+Example:
+
+.parent {
+    position: relative;
+}
+
+.child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+Fixed navbar:
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+}
+
+Sticky header:
+
+.header {
+    position: sticky;
+    top: 0;
+}
+
+
+11. Z-INDEX
+
+Controls the stacking order of overlapping elements.
+
+Example:
+
+.box1 {
+    position: absolute;
+    z-index: 1;
+}
+
+.box2 {
+    position: absolute;
+    z-index: 2;
+}
+
+Higher z-index generally appears above lower
+z-index within the same stacking context.
+
+Important:
+z-index is affected by stacking contexts.
+
+
+12. OVERFLOW
+
+Controls content that exceeds an element's box.
+
+Values:
+
+visible
+hidden
+scroll
+auto
+clip
+
+Example:
+
+.box {
+    width: 200px;
+    height: 100px;
+    overflow: auto;
+}
+
+overflow-x:
+Controls horizontal overflow.
+
+overflow-y:
+Controls vertical overflow.
+
+
+13. FLEXBOX
+
+Flexbox is a one-dimensional layout system.
+
+It arranges elements in rows or columns.
+
+Parent properties:
+
+display: flex;
+flex-direction
+justify-content
+align-items
+align-content
+flex-wrap
+gap
+row-gap
+column-gap
+
+Child properties:
+
+flex
+flex-grow
+flex-shrink
+flex-basis
+align-self
+order
+
+Example:
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+Flex direction:
+
+.container {
+    flex-direction: row;
+}
+
+.container {
+    flex-direction: column;
+}
+
+Main axis:
+Direction defined by flex-direction.
+
+Cross axis:
+Perpendicular to main axis.
+
+justify-content:
+Aligns items along main axis.
+
+align-items:
+Aligns items along cross axis.
+
+flex-wrap:
+Controls whether items wrap onto multiple lines.
+
+Example:
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+IMPORTANT FLEX PROPERTIES:
+
+flex-grow:
+Controls how much an item grows.
+
+flex-shrink:
+Controls how much an item shrinks.
+
+flex-basis:
+Sets the initial main-size of an item.
+
+flex: 1;
+Common shorthand that allows an item to grow
+and shrink with a zero basis.
+
+
+14. CSS GRID
+
+Grid is a two-dimensional layout system.
+
+It handles rows and columns together.
+
+Example:
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+Responsive columns:
+
+.container {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+}
+
+Important properties:
+
+grid-template-columns
+grid-template-rows
+grid-column
+grid-row
+grid-area
+gap
+justify-items
+align-items
+place-items
+place-content
+
+Example:
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 100px 100px;
+}
+
+Responsive grid:
+
+.container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+auto-fit:
+Fits available tracks and can collapse empty tracks.
+
+auto-fill:
+Creates as many tracks as fit, preserving
+empty tracks when possible.
+
+fr:
+Represents a fraction of available grid space.
+
+
+15. FLEXBOX VS GRID
+
+Flexbox:
+- One-dimensional.
+- Row or column layout.
+- Good for navbar and alignment.
+
+Grid:
+- Two-dimensional.
+- Rows and columns.
+- Good for dashboards and page layouts.
+
+
+16. RESPONSIVE WEB DESIGN
+
+Responsive design makes websites work on
+different screen sizes.
+
+Important concepts:
+
+- Flexible layouts
+- Flexible images
+- Media queries
+- Relative units
+- Mobile-first design
+
+Example:
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 100%;
+    }
+
+}
+
+Media query:
+
+@media (max-width: 600px) {
+    body {
+        background: lightblue;
+    }
+}
+
+Multiple breakpoints:
+
+@media (min-width: 768px) {
+    .box {
+        width: 50%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .box {
+        width: 33.33%;
+    }
+}
+
+
+17. CSS MEDIA QUERIES
+
+Used to apply CSS depending on device
+or viewport conditions.
+
+Syntax:
+
+@media (condition) {
+    selector {
+        property: value;
+    }
+}
+
+Example:
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        display: none;
+    }
+
+}
+
+Common media features:
+
+max-width
+min-width
+orientation
+prefers-color-scheme
+prefers-reduced-motion
+hover
+pointer
+
+
+18. CSS TYPOGRAPHY
+
+Important properties:
+
+font-family
+font-size
+font-weight
+font-style
+line-height
+letter-spacing
+word-spacing
+text-align
+text-decoration
+text-transform
+text-overflow
+white-space
+
+Example:
+
+h1 {
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+19. COLORS AND BACKGROUNDS
+
+Color formats:
+
+Named colors:
+red, blue, green
+
+HEX:
+#ffffff
+
+RGB:
+rgb(255, 0, 0)
+
+RGBA:
+rgba(255, 0, 0, 0.5)
+
+HSL:
+hsl(0, 100%, 50%)
+
+Background properties:
+
+background-color
+background-image
+background-size
+background-position
+background-repeat
+background-attachment
+background
+
+Example:
+
+.box {
+    background-color: lightblue;
+
+    background-image: url("image.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+}
+
+
+20. BORDER AND OUTLINE
+
+Border:
+Takes space as part of the box model.
+
+Outline:
+Does not take layout space.
+
+Example:
+
+.box {
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+button:focus {
+    outline: 2px solid blue;
+}
+
+
+21. SHADOWS
+
+Box shadow:
+
+.box {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+Text shadow:
+
+h1 {
+    text-shadow: 2px 2px 5px gray;
+}
+
+Box-shadow syntax:
+
+offset-x
+offset-y
+blur-radius
+spread-radius
+color
+
+
+22. TRANSFORM
+
+Transform changes an element's visual position,
+size, rotation or skew.
+
+Examples:
+
+transform: translateX(20px);
+transform: translateY(20px);
+transform: scale(1.2);
+transform: rotate(45deg);
+transform: skew(10deg);
+
+Combined:
+
+.box {
+    transform: translateX(20px) scale(1.1);
+}
+
+
+23. TRANSITION
+
+Transition makes property changes occur smoothly.
+
+Example:
+
+button {
+    background: blue;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: red;
+}
+
+Properties:
+
+transition-property
+transition-duration
+transition-timing-function
+transition-delay
+
+Timing functions:
+
+ease
+linear
+ease-in
+ease-out
+ease-in-out
+
+
+24. CSS ANIMATIONS
+
+Animations create movement or changes
+using keyframes.
+
+Example:
+
+@keyframes move {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(200px);
+    }
+
+}
+
+.box {
+    animation: move 2s infinite alternate;
+}
+
+Important properties:
+
+animation-name
+animation-duration
+animation-delay
+animation-iteration-count
+animation-direction
+animation-fill-mode
+animation-play-state
+animation-timing-function
+
+Difference:
+
+Transition:
+Usually triggered by a property change.
+
+Animation:
+Uses keyframes and can run automatically
+or repeatedly.
+
+
+25. CSS VARIABLES
+
+CSS variables store reusable values.
+
+Syntax:
+
+:root {
+    --primary-color: blue;
+    --spacing: 20px;
+}
+
+.box {
+    background: var(--primary-color);
+    padding: var(--spacing);
+}
+
+Benefits:
+
+- Reusability
+- Easier theme management
+- Less repetition
+- Dynamic customization
+
+
+26. CSS SPECIFICITY
+
+Specificity determines which CSS rule wins
+when multiple rules target the same element.
+
+General priority:
+
+1. Inline styles
+2. ID selectors
+3. Class, attribute and pseudo-class selectors
+4. Element and pseudo-element selectors
+
+Example:
+
+p {
+    color: blue;
+}
+
+.text {
+    color: green;
+}
+
+#heading {
+    color: red;
+}
+
+ID selector wins over class and element
+selectors in this example.
+
+IMPORTANT:
+Specificity is calculated as a tuple.
+Inline styles, cascade layers, origins and
+!important also affect the cascade.
+
+!important:
+Overrides normal declarations within the
+relevant cascade priority rules.
+
+Avoid unnecessary use of !important.
+
+
+27. CSS CASCADE
+
+Cascade determines which declaration applies
+when multiple declarations compete.
+
+It considers:
+
+- Origin and importance
+- Cascade layers
+- Specificity
+- Scoping proximity where applicable
+- Source order
+
+Example:
+
+p {
+    color: red;
+}
+
+p {
+    color: blue;
+}
+
+The later declaration wins when other
+cascade factors are equal.
+
+
+28. INHERITANCE
+
+Some CSS properties are inherited from parent
+elements.
+
+Common inherited properties:
+
+color
+font-family
+font-size
+line-height
+text-align
+
+Common non-inherited properties:
+
+margin
+padding
+border
+width
+height
+
+Example:
+
+body {
+    color: blue;
+}
+
+All descendants normally inherit text color
+unless it is overridden.
+
+
+29. CSS POSITIONING CENTERING
+
+Method 1: Flexbox
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+Method 2: Grid
+
+.container {
+    display: grid;
+    place-items: center;
+}
+
+Method 3: Absolute positioning
+
+.parent {
+    position: relative;
+}
+
+.child {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+30. OBJECT-FIT AND OBJECT-POSITION
+
+Used to control how images and videos fit
+inside their containers.
+
+Example:
+
+img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+}
+
+object-fit values:
+
+fill
+contain
+cover
+none
+scale-down
+
+cover:
+Fills container, possibly cropping content.
+
+contain:
+Shows complete image, possibly leaving empty space.
+
+
+31. VISIBILITY VS DISPLAY NONE
+
+display: none;
+
+- Element removed from layout.
+- No space reserved.
+
+visibility: hidden;
+
+- Element hidden.
+- Space remains in layout.
+
+opacity: 0;
+
+- Element becomes transparent.
+- Still occupies layout space.
+- Can still receive pointer events unless disabled.
+
+
+32. FLOAT AND CLEAR
+
+float:
+Moves an element to the left or right,
+allowing inline content to wrap around it.
+
+Example:
+
+img {
+    float: left;
+}
+
+clear:
+Controls whether an element can sit beside
+floated elements.
+
+Example:
+
+.footer {
+    clear: both;
+}
+
+Modern layouts generally use Flexbox or Grid
+instead of float.
+
+
+33. CSS FILTERS
+
+Filters apply visual effects.
+
+Examples:
+
+filter: blur(5px);
+filter: brightness(50%);
+filter: grayscale(100%);
+filter: contrast(150%);
+filter: saturate(200%);
+filter: sepia(100%);
+
+Example:
+
+img:hover {
+    filter: grayscale(0%);
+}
+
+
+34. CSS CLIP-PATH
+
+Defines a visible clipping region.
+
+Example:
+
+.box {
+    clip-path: circle(50%);
+}
+
+Other shapes:
+
+circle()
+ellipse()
+polygon()
+inset()
+
+
+35. CSS CALC FUNCTION
+
+Performs calculations in CSS.
+
+Example:
+
+.box {
+    width: calc(100% - 40px);
+}
+
+Other useful functions:
+
+min()
+max()
+clamp()
+
+Responsive font:
+
+h1 {
+    font-size: clamp(24px, 5vw, 60px);
+}
+
+clamp(minimum, preferred, maximum)
+
+
+36. CSS TRANSFORM ORIGIN
+
+Sets the point around which transformations occur.
+
+Example:
+
+.box {
+    transform: rotate(45deg);
+    transform-origin: top left;
+}
+
+
+37. CSS CONTAINMENT
+
+Containment can limit how layout, style or paint
+effects of an element interact with the rest
+of the document.
+
+Example:
+
+.widget {
+    contain: layout paint;
+}
+
+Useful for performance in certain complex
+component layouts.
+
+
+38. CSS ACCESSIBILITY
+
+Important practices:
+
+- Maintain sufficient color contrast.
+- Use visible keyboard focus.
+- Avoid relying only on color.
+- Use readable font sizes.
+- Support reduced motion.
+- Use semantic HTML.
+- Keep interactive controls keyboard accessible.
+
+Example:
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+39. CSS GRID TEMPLATE AREAS
+
+Used to create named layout regions.
+
+Example:
+
+.container {
+    display: grid;
+
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    grid-template-columns: 200px 1fr;
+}
+
+.header {
+    grid-area: header;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.main {
+    grid-area: main;
+}
+
+.footer {
+    grid-area: footer;
+}
+
+
+40. CSS RESPONSIVE CARD EXAMPLE
+
+.container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 20px;
+
+    padding: 20px;
+}
+
+.card {
+    padding: 20px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+========================================================
+               PART 2 — TAILWIND CSS
+========================================================
+
+
+41. WHAT IS TAILWIND CSS?
+
+Tailwind CSS is a utility-first CSS framework.
+
+It provides predefined utility classes to style
+HTML elements directly.
+
+Instead of writing custom CSS for every element,
+we use utility classes.
+
+Example:
+
+Normal CSS:
+
+.button {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+Tailwind:
+
+<button class="bg-blue-500 text-white px-5 py-2 rounded-lg">
+    Click Me
+</button>
+
+Benefits:
+
+- Faster development
+- Consistent design
+- Responsive utilities
+- Less custom CSS
+- Easy customization
+
+
+42. INSTALL TAILWIND CSS
+
+For a Next.js project using Tailwind CSS v4:
+
+npm install tailwindcss @tailwindcss/postcss postcss
+
+Create or configure postcss.config.mjs:
+
+const config = {
+    plugins: {
+        "@tailwindcss/postcss": {}
+    }
+};
+
+export default config;
+
+In app/globals.css:
+
+@import "tailwindcss";
+
+Run:
+
+npm run dev
+
+IMPORTANT:
+Tailwind CSS v3 uses a different configuration
+and setup process, including tailwind.config.js
+and the traditional @tailwind directives.
+
+
+43. TAILWIND CLASS STRUCTURE
+
+General structure:
+
+utility-class
+
+Example:
+
+<div class="text-center bg-blue-500 p-4">
+    Hello
+</div>
+
+Common utilities:
+
+p-4       -> Padding
+m-4       -> Margin
+bg-blue-500 -> Background
+text-lg   -> Font size
+font-bold -> Font weight
+rounded   -> Border radius
+shadow    -> Box shadow
+flex      -> Display flex
+grid      -> Display grid
+
+
+44. PADDING
+
+Tailwind padding classes:
+
+p-4       -> All sides
+px-4      -> Left and right
+py-4      -> Top and bottom
+pt-4      -> Top
+pb-4      -> Bottom
+pl-4      -> Left
+pr-4      -> Right
+
+Example:
+
+<div class="p-4 px-6 py-3">
+    Content
+</div>
+
+
+45. MARGIN
+
+Tailwind margin classes:
+
+m-4
+mx-4
+my-4
+mt-4
+mb-4
+ml-4
+mr-4
+
+Auto margin:
+
+mx-auto
+
+Example:
+
+<div class="w-1/2 mx-auto">
+    Centered
+</div>
+
+Negative margin:
+
+-mt-4
+-mx-2
+
+
+46. WIDTH AND HEIGHT
+
+Width:
+
+w-full
+w-auto
+w-screen
+w-1/2
+w-1/3
+w-1/4
+w-fit
+w-min
+w-max
+
+Height:
+
+h-full
+h-screen
+h-auto
+h-fit
+h-64
+
+Minimum:
+
+min-w-0
+min-w-full
+min-h-screen
+
+Maximum:
+
+max-w-sm
+max-w-md
+max-w-lg
+max-w-xl
+max-w-2xl
+max-w-full
+
+Example:
+
+<div class="w-full max-w-md h-64">
+    Content
+</div>
+
+
+47. BACKGROUND COLORS
+
+bg-red-500
+bg-blue-500
+bg-green-500
+bg-yellow-500
+bg-black
+bg-white
+bg-gray-100
+bg-gray-900
+bg-transparent
+
+Example:
+
+<div class="bg-blue-500 text-white p-4">
+    Hello
+</div>
+
+Custom color:
+
+<div class="bg-[#1e293b]">
+    Custom background
+</div>
+
+
+48. TEXT COLORS
+
+text-red-500
+text-blue-500
+text-green-500
+text-gray-500
+text-black
+text-white
+
+Example:
+
+<h1 class="text-blue-600">
+    Hello
+</h1>
+
+
+49. FONT SIZE
+
+text-xs
+text-sm
+text-base
+text-lg
+text-xl
+text-2xl
+text-3xl
+text-4xl
+text-5xl
+text-6xl
+text-7xl
+text-8xl
+text-9xl
+
+Example:
+
+<h1 class="text-4xl">
+    Heading
+</h1>
+
+
+50. FONT WEIGHT
+
+font-thin
+font-light
+font-normal
+font-medium
+font-semibold
+font-bold
+font-extrabold
+font-black
+
+Example:
+
+<h1 class="font-bold">
+    Heading
+</h1>
+
+
+51. TEXT ALIGNMENT
+
+text-left
+text-center
+text-right
+text-justify
+text-start
+text-end
+
+Example:
+
+<p class="text-center">
+    Centered text
+</p>
+
+
+52. TEXT DECORATION
+
+underline
+overline
+line-through
+no-underline
+
+Example:
+
+<p class="underline">
+    Underlined text
+</p>
+
+
+53. FLEXBOX IN TAILWIND
+
+flex
+inline-flex
+flex-row
+flex-col
+flex-row-reverse
+flex-col-reverse
+flex-wrap
+flex-nowrap
+
+Alignment:
+
+justify-start
+justify-center
+justify-end
+justify-between
+justify-around
+justify-evenly
+
+Items:
+
+items-start
+items-center
+items-end
+items-baseline
+items-stretch
+
+Example:
+
+<div class="flex justify-center items-center gap-4">
+    <div>One</div>
+    <div>Two</div>
+</div>
+
+
+54. FLEX GROW AND SHRINK
+
+flex-1
+flex-auto
+flex-initial
+flex-none
+grow
+grow-0
+shrink
+shrink-0
+
+Example:
+
+<div class="flex">
+    <div class="flex-1">Left</div>
+    <div class="flex-1">Right</div>
+</div>
+
+
+55. GRID IN TAILWIND
+
+grid
+grid-cols-1
+grid-cols-2
+grid-cols-3
+grid-cols-4
+grid-cols-12
+
+Column span:
+
+col-span-1
+col-span-2
+col-span-3
+col-span-full
+
+Gap:
+
+gap-2
+gap-4
+gap-6
+gap-8
+
+Example:
+
+<div class="grid grid-cols-3 gap-4">
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+</div>
+
+Responsive grid:
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    ...
+</div>
+
+
+56. RESPONSIVE DESIGN
+
+Tailwind uses responsive prefixes.
+
+Common breakpoints:
+
+sm: 640px
+md: 768px
+lg: 1024px
+xl: 1280px
+2xl: 1536px
+
+Example:
+
+<div class="text-sm md:text-lg lg:text-2xl">
+    Responsive Text
+</div>
+
+Meaning:
+
+Default:
+Small text.
+
+md:
+Large text at medium screens and above.
+
+lg:
+Extra large text at large screens and above.
+
+IMPORTANT:
+Tailwind uses mobile-first responsive design.
+
+
+57. HOVER AND FOCUS
+
+hover:
+Applies styles on mouse hover.
+
+focus:
+Applies styles when focused.
+
+active:
+Applies styles while activated.
+
+Example:
+
+<button class="bg-blue-500 hover:bg-blue-700 text-white">
+    Click
+</button>
+
+Focus:
+
+<input class="border focus:ring-2 focus:ring-blue-500" />
+
+Other variants:
+
+disabled:
+checked:
+visited:
+focus-visible:
+focus-within:
+group-hover:
+peer-checked:
+
+
+58. POSITION IN TAILWIND
+
+static
+relative
+absolute
+fixed
+sticky
+
+Example:
+
+<div class="relative">
+
+    <div class="absolute top-0 right-0">
+        Badge
+    </div>
+
+</div>
+
+Position utilities:
+
+top-0
+bottom-0
+left-0
+right-0
+inset-0
+z-10
+z-20
+z-50
+
+
+59. DISPLAY IN TAILWIND
+
+block
+inline-block
+inline
+flex
+inline-flex
+grid
+inline-grid
+hidden
+
+Example:
+
+<div class="hidden md:block">
+    Visible on medium screens and above
+</div>
+
+
+60. BORDER AND RADIUS
+
+Border:
+
+border
+border-2
+border-4
+border-0
+
+Border color:
+
+border-gray-300
+border-red-500
+border-blue-500
+
+Radius:
+
+rounded
+rounded-sm
+rounded-md
+rounded-lg
+rounded-xl
+rounded-2xl
+rounded-full
+
+Example:
+
+<div class="border border-gray-300 rounded-xl p-4">
+    Card
+</div>
+
+
+61. SHADOW
+
+shadow-sm
+shadow
+shadow-md
+shadow-lg
+shadow-xl
+shadow-2xl
+shadow-none
+
+Example:
+
+<div class="shadow-lg rounded-lg p-4">
+    Card
+</div>
+
+
+62. TRANSITIONS
+
+transition
+transition-all
+transition-colors
+transition-opacity
+transition-transform
+
+Duration:
+
+duration-150
+duration-300
+duration-500
+duration-700
+
+Timing:
+
+ease-linear
+ease-in
+ease-out
+ease-in-out
+
+Example:
+
+<button class="bg-blue-500 hover:bg-red-500 transition-colors duration-300">
+    Hover Me
+</button>
+
+
+63. TRANSFORM
+
+scale-50
+scale-75
+scale-90
+scale-100
+scale-110
+rotate-45
+rotate-90
+-rotate-45
+translate-x-4
+translate-y-4
+
+Example:
+
+<div class="hover:scale-110 transition-transform">
+    Hover
+</div>
+
+
+64. ANIMATION
+
+Tailwind provides built-in animation utilities.
+
+animate-spin
+animate-ping
+animate-pulse
+animate-bounce
+animate-none
+
+Example:
+
+<div class="animate-spin">
+    Loading
+</div>
+
+Custom animations can be configured through
+theme variables or custom CSS.
+
+
+65. OPACITY
+
+opacity-0
+opacity-25
+opacity-50
+opacity-75
+opacity-100
+
+Example:
+
+<div class="opacity-50">
+    Transparent content
+</div>
+
+
+66. OVERFLOW
+
+overflow-auto
+overflow-hidden
+overflow-visible
+overflow-scroll
+
+overflow-x-auto
+overflow-y-auto
+overflow-x-hidden
+overflow-y-hidden
+
+Example:
+
+<div class="h-40 overflow-y-auto">
+    Long content
+</div>
+
+
+67. OBJECT FIT
+
+object-contain
+object-cover
+object-fill
+object-none
+object-scale-down
+
+Example:
+
+<img
+    src="/image.jpg"
+    class="w-full h-64 object-cover"
+/>
+
+
+68. DARK MODE
+
+Tailwind supports dark mode variants.
+
+Example:
+
+<div class="bg-white text-black dark:bg-gray-900 dark:text-white">
+    Dark Mode Content
+</div>
+
+Dark mode configuration depends on the project's
+Tailwind version and setup.
+
+For manual class-based toggling, use the
+appropriate dark variant configuration and
+apply the dark class to an ancestor element.
+
+
+69. GROUP HOVER
+
+group allows child elements to react to
+the hover state of a parent.
+
+Example:
+
+<div class="group">
+
+    <h1 class="group-hover:text-blue-500">
+        Hello
+    </h1>
+
+</div>
+
+Useful for cards and navigation menus.
+
+
+70. PEER
+
+peer allows an element to react to the state
+of a previous sibling.
+
+Example:
+
+<input
+    type="checkbox"
+    class="peer"
+/>
+
+<p class="hidden peer-checked:block">
+    Checkbox selected
+</p>
+
+
+71. ARBITRARY VALUES
+
+Tailwind supports custom values using square brackets.
+
+Examples:
+
+<div class="w-[350px]">
+    Custom width
+</div>
+
+<div class="bg-[#123456]">
+    Custom color
+</div>
+
+<div class="top-[120px]">
+    Custom position
+</div>
+
+<div class="grid-cols-[200px_1fr]">
+    Custom grid
+</div>
+
+
+72. ARBITRARY VARIANTS
+
+Tailwind supports custom selectors and variants.
+
+Example:
+
+<div class="[&>p]:text-red-500">
+    <p>Red paragraph</p>
+</div>
+
+This applies the text color to direct child
+paragraph elements.
+
+
+73. TAILWIND @APPLY
+
+@apply allows using utility classes inside
+custom CSS.
+
+Example:
+
+.btn {
+    @apply bg-blue-500 text-white px-4 py-2 rounded-lg;
+}
+
+Note:
+Use @apply when it genuinely improves reuse
+or integration with existing CSS.
+Do not unnecessarily recreate every utility
+as a custom class.
+
+
+74. TAILWIND CUSTOM THEME
+
+Tailwind CSS v4 uses CSS-first configuration.
+
+Example in globals.css:
+
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #2563eb;
+    --font-display: Arial, sans-serif;
+    --breakpoint-3xl: 120rem;
+}
+
+Usage:
+
+<div class="bg-primary font-display">
+    Hello
+</div>
+
+Tailwind v3 commonly uses tailwind.config.js
+for theme extension.
+
+
+75. TAILWIND CONTAINER
+
+container utility provides a responsive
+max-width container.
+
+Example:
+
+<div class="container mx-auto px-4">
+    Content
+</div>
+
+Add padding utilities when required.
+
+
+76. TAILWIND FORMS
+
+Example:
+
+<form class="max-w-md mx-auto space-y-4">
+
+    <input
+        type="text"
+        placeholder="Name"
+        class="w-full border rounded-lg p-3"
+    />
+
+    <input
+        type="email"
+        placeholder="Email"
+        class="w-full border rounded-lg p-3"
+    />
+
+    <button
+        class="w-full bg-blue-600 text-white p-3 rounded-lg"
+    >
+        Submit
+    </button>
+
+</form>
+
+
+77. TAILWIND CARD COMPONENT
+
+<div class="max-w-sm bg-white rounded-xl shadow-lg overflow-hidden">
+
+    <img
+        src="/image.jpg"
+        alt="Product"
+        class="w-full h-48 object-cover"
+    />
+
+    <div class="p-5">
+
+        <h2 class="text-xl font-bold">
+            Product Name
+        </h2>
+
+        <p class="text-gray-500 mt-2">
+            Product description
+        </p>
+
+        <button class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+            Buy Now
+        </button>
+
+    </div>
+
+</div>
+
+
+78. TAILWIND NAVBAR
+
+<nav class="flex items-center justify-between p-4 bg-gray-900 text-white">
+
+    <h1 class="text-xl font-bold">
+        Logo
+    </h1>
+
+    <div class="hidden md:flex gap-6">
+
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+
+    </div>
+
+    <button class="bg-blue-600 px-4 py-2 rounded-lg">
+        Login
+    </button>
+
+</nav>
+
+
+79. TAILWIND BEST PRACTICES
+
+1. Use consistent spacing utilities.
+2. Build reusable components.
+3. Use responsive prefixes.
+4. Use semantic HTML.
+5. Use accessible color contrast.
+6. Avoid unnecessary arbitrary values.
+7. Keep class lists readable.
+8. Extract repeated patterns into components.
+9. Use dark mode consistently.
+10. Use the correct Tailwind version syntax.
+
+IMPORTANT:
+Tailwind scans source files for class names.
+Avoid constructing class names dynamically
+in ways the scanner cannot detect.
+
+Wrong:
+
+const className = `bg-${color}-500`;
+
+Better:
+
+const colors = {
+    red: "bg-red-500",
+    blue: "bg-blue-500"
+};
+
+const className = colors[color];
+
+
+========================================================
+                IMPORTANT DIFFERENCES
+========================================================
+
+1. CSS vs Tailwind CSS
+
+CSS:
+Write styling using selectors and properties.
+
+Tailwind:
+Use utility classes directly in markup.
+
+2. Margin vs Padding
+
+Margin:
+Outside spacing.
+
+Padding:
+Inside spacing.
+
+3. Relative vs Absolute
+
+Relative:
+Positioned relative to normal position.
+
+Absolute:
+Positioned relative to containing block.
+
+4. Flexbox vs Grid
+
+Flexbox:
+One-dimensional layout.
+
+Grid:
+Two-dimensional layout.
+
+5. Display None vs Visibility Hidden
+
+Display none:
+Removed from layout.
+
+Visibility hidden:
+Space remains.
+
+6. Transition vs Animation
+
+Transition:
+Smoothly changes between property values.
+
+Animation:
+Uses keyframes.
+
+7. em vs rem
+
+em:
+Relative to relevant element font-size context.
+
+rem:
+Relative to root font size.
+
+8. Position Fixed vs Sticky
+
+Fixed:
+Generally positioned relative to viewport.
+
+Sticky:
+Sticks after reaching a scroll threshold
+within its scrolling container.
+
+9. Inline vs Inline-block
+
+Inline:
+Width and height generally do not apply.
+
+Inline-block:
+Supports width and height.
+
+10. Opacity 0 vs Display None
+
+Opacity 0:
+Invisible but remains in layout.
+
+Display none:
+Removed from layout.
+
+
+========================================================
+             IMPORTANT INTERVIEW QUESTIONS
+========================================================
+
+Q1. What is CSS?
+Ans: CSS is a stylesheet language used to style
+and layout HTML documents.
+
+Q2. What is the Box Model?
+Ans: It consists of content, padding, border
+and margin.
+
+Q3. What is Flexbox?
+Ans: A one-dimensional layout system used
+to arrange elements in rows or columns.
+
+Q4. What is CSS Grid?
+Ans: A two-dimensional layout system for
+rows and columns.
+
+Q5. What is z-index?
+Ans: It controls the stacking order of
+overlapping elements within stacking contexts.
+
+Q6. What is specificity?
+Ans: Specificity helps determine which CSS
+selector declaration wins.
+
+Q7. What is a pseudo-class?
+Ans: It selects elements based on their state
+or position.
+
+Q8. What is a pseudo-element?
+Ans: It styles a specific part of an element.
+
+Q9. What is responsive design?
+Ans: Designing websites to adapt to different
+screen sizes and devices.
+
+Q10. What is media query?
+Ans: It applies CSS based on device or
+viewport conditions.
+
+Q11. What is position sticky?
+Ans: It behaves like normal positioning until
+a scroll threshold is reached, then sticks.
+
+Q12. What is the difference between em and rem?
+Ans: em depends on the relevant element font-size
+context; rem depends on root font size.
+
+Q13. What is box-sizing border-box?
+Ans: It includes padding and border in the
+declared width and height.
+
+Q14. What is inheritance in CSS?
+Ans: Some properties pass from parent elements
+to child elements.
+
+Q15. What is CSS specificity order?
+Ans: Inline styles, IDs, classes/attributes/
+pseudo-classes, then elements/pseudo-elements,
+subject to the cascade.
+
+Q16. What is Tailwind CSS?
+Ans: A utility-first CSS framework.
+
+Q17. What is mobile-first design?
+Ans: Designing for smaller screens first and
+adding larger-screen styles using breakpoints.
+
+Q18. What is @apply?
+Ans: A Tailwind directive used to compose
+utility classes inside custom CSS.
+
+Q19. What are arbitrary values?
+Ans: Custom values written inside square brackets,
+such as w-[350px].
+
+Q20. What is group-hover?
+Ans: It allows child elements to respond to
+the hover state of a parent group.
+
+Q21. What is peer?
+Ans: It allows a sibling to respond to the
+state of a preceding sibling.
+
+Q22. What are responsive prefixes?
+Ans: Prefixes such as sm:, md:, lg: and xl:
+apply styles at configured breakpoints.
+
+Q23. What is dark mode in Tailwind?
+Ans: The dark: variant applies styles when
+the configured dark mode condition is active.
+
+Q24. What is the difference between Tailwind v3 and v4?
+Ans: Version 4 introduces CSS-first configuration,
+a new setup workflow and updated defaults.
+Version 3 commonly uses JavaScript configuration
+and traditional @tailwind directives.
+
+Q25. Why use Tailwind?
+Ans: It provides reusable utility classes,
+consistent design and faster styling.
+
+
+========================================================
+                 QUICK REVISION
+========================================================
+
+CSS SELECTORS:
+
+.
+#
+*
+>
++
+~
+[]
+
+PSEUDO:
+
+:hover
+:focus
+:active
+:nth-child()
+:not()
+::before
+::after
+
+BOX MODEL:
+
+content
+padding
+border
+margin
+
+LAYOUT:
+
+display
+position
+flex
+grid
+overflow
+z-index
+
+FLEXBOX:
+
+justify-content
+align-items
+flex-direction
+flex-wrap
+flex-grow
+flex-shrink
+flex-basis
+gap
+
+GRID:
+
+grid-template-columns
+grid-template-rows
+grid-template-areas
+grid-column
+grid-row
+place-items
+gap
+
+RESPONSIVE:
+
+@media
+min-width
+max-width
+vw
+vh
+rem
+%
+
+ANIMATION:
+
+transform
+transition
+animation
+@keyframes
+
+TAILWIND:
+
+p-4
+m-4
+px-4
+py-4
+mx-auto
+w-full
+h-screen
+flex
+grid
+items-center
+justify-center
+gap-4
+bg-blue-500
+text-white
+text-xl
+font-bold
+rounded-lg
+shadow-md
+hover:
+focus:
+active:
+sm:
+md:
+lg:
+xl:
+dark:
+group-hover:
+peer-checked:
+
+
+========================================================
+              PREPARATION PRIORITY
+========================================================
+
+HIGH PRIORITY - CSS:
+
+1. Selectors
+2. Box Model
+3. Specificity
+4. Display properties
+5. Position properties
+6. Flexbox
+7. Grid
+8. Responsive design
+9. Media queries
+10. Pseudo-classes and pseudo-elements
+11. z-index
+12. Units
+13. Transitions and animations
+14. CSS variables
+15. Centering techniques
+
+HIGH PRIORITY - TAILWIND:
+
+1. Utility-first concept
+2. Spacing
+3. Colors and typography
+4. Flexbox
+5. Grid
+6. Responsive breakpoints
+7. Hover and focus variants
+8. Positioning
+9. Dark mode
+10. Arbitrary values
+11. Group and peer
+12. Custom theme
+13. Tailwind v3 vs v4
+14. Component reusability
+
+========================================================
+                 PRACTICAL TASKS
+========================================================
+
+1. Create a responsive navbar.
+2. Create a responsive login form.
+3. Create a product card.
+4. Create a responsive product grid.
+5. Create a dashboard layout using Grid.
+6. Create a modal using positioning.
+7. Create a responsive footer.
+8. Create dark mode.
+9. Create a responsive sidebar.
+10. Create an animated button.
+
+========================================================
+                    END OF NOTES
+========================================================

@@ -1,0 +1,2021 @@
+========================================================
+                 NODE.JS COMPLETE NOTES
+========================================================
+
+1. WHAT IS NODE.JS?
+
+Node.js is an open-source, cross-platform JavaScript
+runtime environment that allows JavaScript to run
+outside the browser.
+
+- Built on Chrome's V8 JavaScript Engine.
+- Used for backend development.
+- Supports asynchronous and non-blocking I/O.
+- Commonly used for APIs, servers and real-time apps.
+
+Example:
+console.log("Hello Node.js");
+
+
+2. NODE.JS ARCHITECTURE
+
+Node.js mainly uses:
+
+1. V8 Engine:
+   Executes JavaScript code.
+
+2. Event Loop:
+   Handles asynchronous callbacks and operations.
+
+3. libuv:
+   Provides event loop, thread pool and async I/O.
+
+4. Thread Pool:
+   Handles certain expensive operations such as
+   file system tasks, crypto and DNS operations.
+
+5. Non-blocking I/O:
+   Allows other operations to continue while waiting
+   for I/O operations.
+
+IMPORTANT:
+JavaScript execution is generally single-threaded,
+but Node.js can use multiple threads internally.
+
+
+3. SYNCHRONOUS VS ASYNCHRONOUS
+
+Synchronous:
+- Executes one operation at a time.
+- Next operation waits for the previous one.
+
+Asynchronous:
+- Does not block the main execution flow.
+- Callback, Promise or async/await handles the result.
+
+Example:
+
+// Synchronous
+const fs = require("fs");
+
+const data = fs.readFileSync("test.txt", "utf8");
+console.log(data);
+console.log("Finished");
+
+// Asynchronous
+fs.readFile("test.txt", "utf8", (err, data) => {
+    if (err) throw err;
+    console.log(data);
+});
+
+console.log("Finished");
+
+
+4. BLOCKING VS NON-BLOCKING I/O
+
+Blocking:
+Execution waits until the operation completes.
+
+Non-blocking:
+Execution continues while the operation is running.
+
+Example:
+
+// Blocking
+const fs = require("fs");
+
+console.log("Start");
+const data = fs.readFileSync("test.txt", "utf8");
+console.log(data);
+console.log("End");
+
+// Non-blocking
+fs.readFile("test.txt", "utf8", (err, data) => {
+    console.log(data);
+});
+
+console.log("End");
+
+
+5. COMMON NODE.JS MODULES
+
+Node.js provides built-in modules.
+
+Important modules:
+
+- fs       -> File system
+- http     -> HTTP server
+- path     -> File paths
+- os       -> Operating system information
+- events   -> Event handling
+- crypto   -> Cryptographic operations
+- url      -> URL handling
+- stream   -> Stream handling
+- buffer   -> Binary data handling
+- process  -> Current Node.js process
+
+
+6. MODULE SYSTEM
+
+A module is a reusable piece of code.
+
+Two major module systems:
+
+A. CommonJS
+B. ES Modules
+
+
+A. COMMONJS
+
+Export:
+
+// math.js
+function add(a, b) {
+    return a + b;
+}
+
+module.exports = add;
+
+Import:
+
+// app.js
+const add = require("./math");
+
+console.log(add(10, 20));
+
+
+B. ES MODULES
+
+Export:
+
+// math.js
+export function add(a, b) {
+    return a + b;
+}
+
+Import:
+
+// app.js
+import { add } from "./math.js";
+
+console.log(add(10, 20));
+
+Note:
+ES Modules can be enabled using:
+"type": "module" in package.json.
+
+
+7. GLOBAL OBJECTS IN NODE.JS
+
+Important global objects:
+
+- global
+- process
+- console
+- Buffer
+- __dirname (CommonJS)
+- __filename (CommonJS)
+- setTimeout()
+- setInterval()
+
+Example:
+
+console.log(process.version);
+console.log(process.platform);
+console.log(process.cwd());
+
+Note:
+__dirname and __filename are not directly available
+as globals in native ES Modules.
+
+
+8. PROCESS OBJECT
+
+The process object provides information and control
+over the current Node.js process.
+
+Important properties:
+
+process.argv
+process.env
+process.pid
+process.version
+process.platform
+process.cwd()
+process.exit()
+
+Example:
+
+console.log(process.argv);
+
+Run:
+node app.js Aman 21
+
+Access:
+console.log(process.argv[2]); // Aman
+console.log(process.argv[3]); // 21
+
+Environment variables:
+
+console.log(process.env.PORT);
+
+Set variable in terminal:
+
+PORT=5000 node app.js
+
+Windows CMD:
+set PORT=5000 && node app.js
+
+
+9. FILE SYSTEM MODULE (fs)
+
+The fs module is used to work with files and folders.
+
+Import:
+
+const fs = require("fs");
+
+A. Write file
+
+fs.writeFileSync("test.txt", "Hello World");
+
+B. Read file
+
+const data = fs.readFileSync("test.txt", "utf8");
+console.log(data);
+
+C. Append file
+
+fs.appendFileSync("test.txt", "\nNew Content");
+
+D. Delete file
+
+fs.unlinkSync("test.txt");
+
+E. Create folder
+
+fs.mkdirSync("uploads");
+
+F. Read folder
+
+console.log(fs.readdirSync("./"));
+
+G. Async read
+
+fs.readFile("test.txt", "utf8", (err, data) => {
+    if (err) return console.log(err);
+    console.log(data);
+});
+
+H. Promise-based fs
+
+const fsPromises = require("fs/promises");
+
+async function readData() {
+    try {
+        const data = await fsPromises.readFile(
+            "test.txt",
+            "utf8"
+        );
+        console.log(data);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+readData();
+
+
+10. PATH MODULE
+
+Used to work with file and directory paths.
+
+const path = require("path");
+
+console.log(path.basename("/folder/test.txt"));
+console.log(path.dirname("/folder/test.txt"));
+console.log(path.extname("test.txt"));
+
+const filePath = path.join(
+    __dirname,
+    "uploads",
+    "image.png"
+);
+
+console.log(filePath);
+
+Important methods:
+
+path.join()
+path.resolve()
+path.basename()
+path.dirname()
+path.extname()
+path.parse()
+
+
+11. HTTP MODULE
+
+Node.js provides the HTTP module to create servers.
+
+Example:
+
+const http = require("http");
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, {
+        "Content-Type": "text/plain"
+    });
+
+    res.end("Hello from Node.js");
+
+});
+
+server.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+Important:
+req = Incoming request
+res = Outgoing response
+listen() = Starts server
+end() = Ends response
+
+
+12. EVENT EMITTER
+
+Node.js uses events to implement event-driven programming.
+
+EventEmitter is available in the events module.
+
+const EventEmitter = require("events");
+
+const emitter = new EventEmitter();
+
+// Register event
+emitter.on("greet", () => {
+    console.log("Hello!");
+});
+
+// Trigger event
+emitter.emit("greet");
+
+Important methods:
+
+on()       -> Register event listener
+once()     -> Run listener only once
+emit()     -> Trigger event
+off()      -> Remove listener
+removeAllListeners() -> Remove all listeners
+
+
+13. STREAMS
+
+Streams process data piece by piece instead of
+loading the complete data into memory.
+
+Useful for large files and network communication.
+
+Four types:
+
+1. Readable
+2. Writable
+3. Duplex
+4. Transform
+
+Example:
+
+const fs = require("fs");
+
+const readable = fs.createReadStream("input.txt");
+
+readable.on("data", (chunk) => {
+    console.log(chunk.toString());
+});
+
+readable.on("end", () => {
+    console.log("Reading completed");
+});
+
+Writable stream:
+
+const writable = fs.createWriteStream("output.txt");
+
+writable.write("Hello ");
+writable.write("Node.js");
+writable.end();
+
+Pipe:
+
+const read = fs.createReadStream("input.txt");
+const write = fs.createWriteStream("output.txt");
+
+read.pipe(write);
+
+pipe() connects readable and writable streams.
+
+
+14. BUFFER
+
+Buffer handles binary data directly.
+
+Example:
+
+const buffer = Buffer.from("Hello");
+
+console.log(buffer);
+console.log(buffer.toString());
+console.log(buffer.length);
+
+Used for:
+- File operations
+- Images
+- Videos
+- Network data
+
+
+15. NPM (NODE PACKAGE MANAGER)
+
+NPM manages project dependencies and packages.
+
+Important commands:
+
+npm init
+npm init -y
+npm install express
+npm install nodemon
+npm uninstall express
+npm update
+npm list
+npm run dev
+npm install --save-dev nodemon
+
+package.json:
+- Project information
+- Scripts
+- Dependencies
+- DevDependencies
+
+dependencies:
+Packages required to run the application.
+
+devDependencies:
+Packages mainly required during development.
+
+package-lock.json:
+Locks the dependency versions and dependency tree.
+
+
+16. NODEMON
+
+Nodemon automatically restarts the Node.js server
+when files change.
+
+Install:
+
+npm install --save-dev nodemon
+
+package.json:
+
+"scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+}
+
+Run:
+
+npm run dev
+
+
+17. EVENT LOOP
+
+The Event Loop allows Node.js to handle asynchronous
+operations without blocking JavaScript execution.
+
+Main concepts:
+
+1. Call Stack
+2. Node.js APIs / libuv
+3. Callback queues
+4. Event Loop
+
+Important scheduling concepts:
+
+- process.nextTick()
+- Promise callbacks
+- setTimeout()
+- setImmediate()
+- I/O callbacks
+
+Example:
+
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timeout");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("Promise");
+});
+
+console.log("End");
+
+Typical output:
+
+Start
+End
+Promise
+Timeout
+
+Note:
+Exact ordering involving setTimeout() and
+setImmediate() can depend on execution context.
+
+
+18. ERROR HANDLING IN NODE.JS
+
+A. Try-Catch
+
+try {
+    const result = JSON.parse("invalid json");
+} catch (error) {
+    console.log(error.message);
+}
+
+B. Callback Error Handling
+
+fs.readFile("test.txt", (err, data) => {
+    if (err) {
+        console.log(err);
+        return;
+    }
+
+    console.log(data.toString());
+});
+
+C. Promise Error Handling
+
+somePromise()
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+
+D. Async-Await Error Handling
+
+async function getData() {
+    try {
+        const result = await somePromise();
+        console.log(result);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+
+19. CHILD PROCESS
+
+Used to execute external commands or processes.
+
+const { exec } = require("child_process");
+
+exec("node --version", (error, stdout, stderr) => {
+    if (error) {
+        console.log(error);
+        return;
+    }
+
+    console.log(stdout);
+});
+
+Important methods:
+
+exec()
+spawn()
+fork()
+
+Use caution when passing user-controlled input
+to shell commands.
+
+
+20. WORKER THREADS
+
+Worker Threads allow JavaScript to run in separate
+threads for CPU-intensive tasks.
+
+Useful for:
+- Heavy calculations
+- CPU-intensive processing
+- Parallel JavaScript execution
+
+Not generally needed for ordinary asynchronous
+database or network operations.
+
+========================================================
+                  EXPRESS.JS COMPLETE NOTES
+========================================================
+
+
+21. WHAT IS EXPRESS.JS?
+
+Express.js is a lightweight web framework built on
+top of Node.js.
+
+It simplifies:
+- Creating servers
+- Routing
+- Handling HTTP requests
+- Middleware
+- REST APIs
+- Error handling
+
+Install:
+
+npm install express
+
+
+22. FIRST EXPRESS SERVER
+
+const express = require("express");
+
+const app = express();
+
+app.get("/", (req, res) => {
+    res.send("Hello Express");
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
+Explanation:
+
+express() -> Creates application
+app.get() -> Handles GET request
+req -> Request object
+res -> Response object
+listen() -> Starts server
+
+
+23. HTTP METHODS
+
+GET:
+Fetch data from server.
+
+POST:
+Create new data.
+
+PUT:
+Replace an existing resource.
+
+PATCH:
+Partially update a resource.
+
+DELETE:
+Delete a resource.
+
+Example:
+
+app.get("/users", (req, res) => {
+    res.send("Get users");
+});
+
+app.post("/users", (req, res) => {
+    res.send("Create user");
+});
+
+app.put("/users/:id", (req, res) => {
+    res.send("Replace user");
+});
+
+app.patch("/users/:id", (req, res) => {
+    res.send("Update user");
+});
+
+app.delete("/users/:id", (req, res) => {
+    res.send("Delete user");
+});
+
+
+24. REQUEST AND RESPONSE OBJECT
+
+REQUEST (req):
+
+Contains information sent by the client.
+
+Important properties:
+
+req.params
+req.query
+req.body
+req.headers
+req.method
+req.url
+req.path
+req.cookies (when cookie-parser is installed)
+
+RESPONSE (res):
+
+Used to send a response to the client.
+
+Important methods:
+
+res.send()
+res.json()
+res.status()
+res.sendStatus()
+res.redirect()
+res.set()
+res.cookie()
+res.clearCookie()
+res.end()
+
+
+25. ROUTE PARAMETERS
+
+Route parameters are dynamic values in URL paths.
+
+Example:
+
+app.get("/users/:id", (req, res) => {
+
+    const id = req.params.id;
+
+    res.send(`User ID: ${id}`);
+
+});
+
+URL:
+http://localhost:3000/users/101
+
+Output:
+User ID: 101
+
+Multiple parameters:
+
+app.get("/users/:userId/posts/:postId", (req, res) => {
+
+    res.json(req.params);
+
+});
+
+
+26. QUERY PARAMETERS
+
+Query parameters are passed after ? in a URL.
+
+Example URL:
+
+/users?name=Aman&age=21
+
+Code:
+
+app.get("/users", (req, res) => {
+
+    const name = req.query.name;
+    const age = req.query.age;
+
+    res.json({
+        name,
+        age
+    });
+
+});
+
+Output:
+
+{
+    "name": "Aman",
+    "age": "21"
+}
+
+Difference:
+
+req.params -> URL path values
+req.query  -> Query string values
+req.body   -> Request body data
+
+
+27. REQUEST BODY
+
+Used to receive data sent by the client.
+
+Express JSON middleware:
+
+app.use(express.json());
+
+Example:
+
+app.post("/users", (req, res) => {
+
+    console.log(req.body);
+
+    res.json({
+        message: "User received",
+        user: req.body
+    });
+
+});
+
+Without express.json(), JSON request bodies
+will not automatically be parsed.
+
+
+28. MIDDLEWARE
+
+Middleware is a function that executes during the
+request-response cycle.
+
+It can:
+- Execute code
+- Modify req and res
+- End the request
+- Call next() to continue
+
+Syntax:
+
+function middleware(req, res, next) {
+
+    console.log("Middleware executed");
+
+    next();
+
+}
+
+Register:
+
+app.use(middleware);
+
+Example:
+
+app.use((req, res, next) => {
+
+    console.log(req.method, req.url);
+
+    next();
+
+});
+
+
+29. TYPES OF MIDDLEWARE
+
+1. Application-level middleware
+2. Router-level middleware
+3. Built-in middleware
+4. Third-party middleware
+5. Error-handling middleware
+
+Application-level:
+
+app.use((req, res, next) => {
+    console.log("Application middleware");
+    next();
+});
+
+Router-level:
+
+const router = express.Router();
+
+router.use((req, res, next) => {
+    console.log("Router middleware");
+    next();
+});
+
+Built-in:
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static("public"));
+
+Third-party:
+
+const cors = require("cors");
+app.use(cors());
+
+Error middleware:
+
+app.use((err, req, res, next) => {
+    res.status(500).json({
+        message: err.message
+    });
+});
+
+
+30. NEXT() FUNCTION
+
+next() passes control to the next middleware.
+
+Example:
+
+app.use((req, res, next) => {
+    console.log("First middleware");
+    next();
+});
+
+app.use((req, res, next) => {
+    console.log("Second middleware");
+    next();
+});
+
+If middleware doesn't call next() or send a response,
+the request may remain pending.
+
+next(err) passes an error to error-handling middleware.
+
+
+31. ROUTING
+
+Routing defines how an application responds to
+different URLs and HTTP methods.
+
+Example:
+
+app.get("/about", (req, res) => {
+    res.send("About page");
+});
+
+app.get("/contact", (req, res) => {
+    res.send("Contact page");
+});
+
+app.post("/login", (req, res) => {
+    res.send("Login request");
+});
+
+
+32. EXPRESS ROUTER
+
+Router helps organize routes into separate files.
+
+File: routes/userRoutes.js
+
+const express = require("express");
+
+const router = express.Router();
+
+router.get("/", (req, res) => {
+    res.send("All users");
+});
+
+router.get("/:id", (req, res) => {
+    res.send(`User ${req.params.id}`);
+});
+
+router.post("/", (req, res) => {
+    res.send("Create user");
+});
+
+module.exports = router;
+
+
+File: app.js
+
+const express = require("express");
+const userRoutes = require("./routes/userRoutes");
+
+const app = express();
+
+app.use(express.json());
+
+app.use("/users", userRoutes);
+
+app.listen(3000);
+
+Now:
+
+GET /users
+GET /users/101
+POST /users
+
+
+33. STATUS CODES
+
+Important HTTP status codes:
+
+200 -> OK
+201 -> Created
+204 -> No Content
+400 -> Bad Request
+401 -> Unauthorized
+403 -> Forbidden
+404 -> Not Found
+409 -> Conflict
+422 -> Unprocessable Content
+500 -> Internal Server Error
+503 -> Service Unavailable
+
+Example:
+
+res.status(201).json({
+    message: "User created"
+});
+
+
+34. REST API
+
+REST stands for Representational State Transfer.
+
+A REST API allows clients and servers to
+communicate using HTTP methods.
+
+Example User API:
+
+GET    /users       -> Get all users
+GET    /users/:id   -> Get one user
+POST   /users       -> Create user
+PUT    /users/:id   -> Replace user
+PATCH  /users/:id   -> Update user
+DELETE /users/:id   -> Delete user
+
+REST principles:
+
+- Client-server architecture
+- Stateless communication
+- Cacheable responses
+- Uniform interface
+- Layered system
+
+Stateless:
+Server does not rely on stored client session state
+between independent requests.
+
+
+35. CORS
+
+CORS = Cross-Origin Resource Sharing.
+
+It controls whether a browser allows a frontend
+from one origin to access a backend from another.
+
+Install:
+
+npm install cors
+
+Code:
+
+const cors = require("cors");
+
+app.use(cors());
+
+Specific origin:
+
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
+CORS is a browser security mechanism.
+It is not authentication or authorization.
+
+
+36. STATIC FILES
+
+Used to serve images, CSS, JavaScript and other files.
+
+Example:
+
+app.use(express.static("public"));
+
+If public contains:
+
+public/index.html
+
+Access:
+
+http://localhost:3000/index.html
+
+
+37. ERROR HANDLING IN EXPRESS
+
+Basic error middleware:
+
+app.use((err, req, res, next) => {
+
+    console.error(err.stack);
+
+    res.status(err.status || 500).json({
+        success: false,
+        message: err.message || "Internal Server Error"
+    });
+
+});
+
+Important:
+Error-handling middleware has four parameters.
+
+(err, req, res, next)
+
+Place it after routes and other middleware.
+
+
+38. ASYNC ERROR HANDLING
+
+Example:
+
+app.get("/users", async (req, res, next) => {
+
+    try {
+
+        const users = await User.find();
+
+        res.json(users);
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+});
+
+In Express 5, rejected promises returned by
+route handlers and middleware are automatically
+forwarded to error handling.
+
+In Express 4, use try-catch with next(error),
+or a suitable async wrapper.
+
+
+39. CUSTOM ERROR CLASS
+
+class AppError extends Error {
+
+    constructor(message, statusCode) {
+
+        super(message);
+
+        this.statusCode = statusCode;
+
+        this.status = "fail";
+
+        Error.captureStackTrace(this, this.constructor);
+
+    }
+
+}
+
+Usage:
+
+app.get("/user", (req, res, next) => {
+
+    next(new AppError("User not found", 404));
+
+});
+
+Error middleware:
+
+app.use((err, req, res, next) => {
+
+    res.status(err.statusCode || 500).json({
+        message: err.message
+    });
+
+});
+
+
+40. ENVIRONMENT VARIABLES
+
+Environment variables store configuration separately
+from application code.
+
+Install:
+
+npm install dotenv
+
+.env:
+
+PORT=5000
+DB_URL=mongodb://localhost:27017/mydb
+JWT_SECRET=mysecret
+
+app.js:
+
+require("dotenv").config();
+
+const PORT = process.env.PORT;
+
+app.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
+});
+
+IMPORTANT:
+Never commit real .env secrets to GitHub.
+
+
+41. COOKIE PARSER
+
+Cookies store small pieces of data in the browser.
+
+Install:
+
+npm install cookie-parser
+
+Code:
+
+const cookieParser = require("cookie-parser");
+
+app.use(cookieParser());
+
+Read cookie:
+
+app.get("/", (req, res) => {
+
+    console.log(req.cookies);
+
+    res.send("Cookies checked");
+
+});
+
+Set cookie:
+
+res.cookie("username", "Aman", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax"
+});
+
+Clear cookie:
+
+res.clearCookie("username");
+
+
+42. JWT AUTHENTICATION
+
+JWT = JSON Web Token.
+
+Used for stateless authentication.
+
+Install:
+
+npm install jsonwebtoken
+
+Generate token:
+
+const jwt = require("jsonwebtoken");
+
+const token = jwt.sign(
+    { id: user._id },
+    process.env.JWT_SECRET,
+    { expiresIn: "1h" }
+);
+
+Verify token:
+
+const decoded = jwt.verify(
+    token,
+    process.env.JWT_SECRET
+);
+
+console.log(decoded);
+
+JWT structure:
+
+Header.Payload.Signature
+
+Important:
+- sign() creates token.
+- verify() validates token and signature.
+- decode() only decodes; it does not verify.
+
+Never store sensitive information in JWT payload.
+
+
+43. AUTHENTICATION VS AUTHORIZATION
+
+Authentication:
+Checks who the user is.
+
+Authorization:
+Checks what the user is allowed to access.
+
+Example:
+
+Login -> Authentication
+Admin-only route -> Authorization
+
+
+44. AUTH MIDDLEWARE
+
+Example JWT middleware:
+
+const jwt = require("jsonwebtoken");
+
+function authenticate(req, res, next) {
+
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            message: "Token required"
+        });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
+
+        req.user = decoded;
+
+        next();
+
+    } catch (error) {
+
+        return res.status(401).json({
+            message: "Invalid or expired token"
+        });
+
+    }
+
+}
+
+Protected route:
+
+app.get("/profile", authenticate, (req, res) => {
+
+    res.json({
+        message: "Protected route",
+        user: req.user
+    });
+
+});
+
+
+45. PASSWORD HASHING
+
+Never store plain-text passwords.
+
+Use bcrypt:
+
+npm install bcrypt
+
+Hash password:
+
+const bcrypt = require("bcrypt");
+
+const hashedPassword = await bcrypt.hash(password, 10);
+
+Compare password:
+
+const isMatch = await bcrypt.compare(
+    enteredPassword,
+    hashedPassword
+);
+
+if (isMatch) {
+    console.log("Login successful");
+} else {
+    console.log("Invalid password");
+}
+
+Hashing is one-way; password is not decrypted.
+
+
+46. RATE LIMITING
+
+Limits repeated requests from clients.
+
+Install:
+
+npm install express-rate-limit
+
+Code:
+
+const rateLimit = require("express-rate-limit");
+
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 100,
+    message: "Too many requests"
+});
+
+app.use(limiter);
+
+
+47. HELMET
+
+Helmet helps secure Express applications by
+setting HTTP security headers.
+
+Install:
+
+npm install helmet
+
+Code:
+
+const helmet = require("helmet");
+
+app.use(helmet());
+
+
+48. INPUT VALIDATION
+
+Validation checks whether incoming data is correct.
+
+Example using express-validator:
+
+npm install express-validator
+
+const {
+    body,
+    validationResult
+} = require("express-validator");
+
+app.post(
+    "/register",
+
+    [
+        body("email").isEmail(),
+        body("password").isLength({ min: 8 })
+    ],
+
+    (req, res) => {
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            return res.status(400).json({
+                errors: errors.array()
+            });
+        }
+
+        res.json({
+            message: "Valid input"
+        });
+
+    }
+);
+
+
+49. FILE UPLOAD USING MULTER
+
+Multer handles multipart/form-data uploads.
+
+Install:
+
+npm install multer
+
+Code:
+
+const multer = require("multer");
+
+const upload = multer({
+    dest: "uploads/"
+});
+
+app.post("/upload", upload.single("file"), (req, res) => {
+
+    res.json({
+        message: "File uploaded",
+        file: req.file
+    });
+
+});
+
+Multiple files:
+
+app.post(
+    "/uploads",
+    upload.array("files", 5),
+    (req, res) => {
+        res.json(req.files);
+    }
+);
+
+IMPORTANT:
+Validate file type, size and content.
+Don't blindly trust the file extension.
+
+
+50. MONGODB WITH EXPRESS
+
+Install:
+
+npm install mongoose
+
+Connection:
+
+const mongoose = require("mongoose");
+
+mongoose.connect(process.env.DB_URL)
+    .then(() => console.log("MongoDB connected"))
+    .catch(err => console.log(err));
+
+Create schema:
+
+const userSchema = new mongoose.Schema({
+    name: String,
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    age: Number
+});
+
+const User = mongoose.model("User", userSchema);
+
+
+51. CRUD OPERATIONS USING MONGOOSE
+
+CREATE:
+
+const user = await User.create({
+    name: "Aman",
+    email: "aman@gmail.com",
+    age: 21
+});
+
+READ ALL:
+
+const users = await User.find();
+
+READ ONE:
+
+const user = await User.findById(req.params.id);
+
+UPDATE:
+
+const user = await User.findByIdAndUpdate(
+    req.params.id,
+    { name: "Rahul" },
+    { new: true, runValidators: true }
+);
+
+DELETE:
+
+const user = await User.findByIdAndDelete(req.params.id);
+
+
+52. MVC ARCHITECTURE
+
+MVC = Model View Controller.
+
+Model:
+Handles database structure and data operations.
+
+View:
+Handles UI or presentation.
+
+Controller:
+Handles request logic and responses.
+
+Typical backend structure:
+
+project/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   └── userModel.js
+│
+├── controllers/
+│   └── userController.js
+│
+├── routes/
+│   └── userRoutes.js
+│
+├── middleware/
+│   └── authMiddleware.js
+│
+├── app.js
+├── server.js
+├── .env
+└── package.json
+
+
+53. COMPLETE CRUD API EXAMPLE
+
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+let users = [
+    { id: 1, name: "Aman" },
+    { id: 2, name: "Rahul" }
+];
+
+// GET ALL USERS
+
+app.get("/users", (req, res) => {
+    res.json(users);
+});
+
+// GET SINGLE USER
+
+app.get("/users/:id", (req, res) => {
+
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+
+    if (!user) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    res.json(user);
+
+});
+
+// CREATE USER
+
+app.post("/users", (req, res) => {
+
+    const newUser = {
+        id: Date.now(),
+        name: req.body.name
+    };
+
+    users.push(newUser);
+
+    res.status(201).json(newUser);
+
+});
+
+// UPDATE USER
+
+app.patch("/users/:id", (req, res) => {
+
+    const user = users.find(
+        u => u.id === Number(req.params.id)
+    );
+
+    if (!user) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    user.name = req.body.name ?? user.name;
+
+    res.json(user);
+
+});
+
+// DELETE USER
+
+app.delete("/users/:id", (req, res) => {
+
+    const index = users.findIndex(
+        u => u.id === Number(req.params.id)
+    );
+
+    if (index === -1) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    users.splice(index, 1);
+
+    res.json({
+        message: "User deleted"
+    });
+
+});
+
+app.listen(3000, () => {
+    console.log("Server running");
+});
+
+
+54. IMPORTANT EXPRESS CONCEPTS
+
+1. app.use()
+   Registers middleware.
+
+2. app.get()
+   Handles GET requests.
+
+3. app.post()
+   Handles POST requests.
+
+4. express.json()
+   Parses JSON request bodies.
+
+5. express.Router()
+   Creates modular route handlers.
+
+6. express.static()
+   Serves static files.
+
+7. next()
+   Passes control to next middleware.
+
+8. res.json()
+   Sends JSON response.
+
+9. res.status()
+   Sets HTTP status code.
+
+10. res.send()
+    Sends response.
+
+
+55. COMMON BACKEND SECURITY PRACTICES
+
+- Hash passwords using bcrypt or Argon2.
+- Validate and sanitize incoming input.
+- Use HTTPS in production.
+- Keep secrets in environment variables.
+- Use authentication and authorization.
+- Apply rate limiting.
+- Configure CORS correctly.
+- Use Helmet.
+- Prevent NoSQL injection.
+- Avoid exposing stack traces in production.
+- Restrict file upload types and sizes.
+- Use secure cookie settings.
+- Keep dependencies updated.
+
+
+========================================================
+               INTERVIEW DIFFERENCES
+========================================================
+
+1. Node.js vs Express.js
+
+Node.js:
+JavaScript runtime environment.
+
+Express.js:
+Backend framework built on Node.js.
+
+2. PUT vs PATCH
+
+PUT:
+Replaces the complete resource.
+
+PATCH:
+Updates selected fields.
+
+3. GET vs POST
+
+GET:
+Retrieves data.
+
+POST:
+Submits data, commonly to create a resource.
+
+4. Authentication vs Authorization
+
+Authentication:
+Who are you?
+
+Authorization:
+What can you access?
+
+5. Middleware vs Route Handler
+
+Middleware:
+Runs during request-response cycle.
+
+Route Handler:
+Handles a particular route and HTTP method.
+
+6. require() vs import
+
+require():
+CommonJS module system.
+
+import:
+ES Module system.
+
+7. process.nextTick() vs setTimeout()
+
+process.nextTick():
+Schedules callback in Node's next-tick queue.
+
+setTimeout():
+Schedules callback after a timer threshold.
+
+8. ReadFile vs ReadFileSync
+
+readFile():
+Asynchronous file reading.
+
+readFileSync():
+Synchronous file reading.
+
+9. SQL vs NoSQL
+
+SQL:
+Relational, table-based databases.
+
+NoSQL:
+Non-relational data models such as documents.
+
+10. res.send() vs res.json()
+
+res.send():
+Sends a response; can handle multiple data types.
+
+res.json():
+Serializes data as JSON and sends it.
+
+
+========================================================
+              IMPORTANT INTERVIEW QUESTIONS
+========================================================
+
+Q1. What is Node.js?
+Ans: Node.js is a JavaScript runtime environment
+built on Chrome's V8 engine.
+
+Q2. Is Node.js single-threaded?
+Ans: JavaScript execution is generally single-threaded,
+but Node.js uses libuv and worker threads internally
+for certain operations.
+
+Q3. What is the Event Loop?
+Ans: It manages asynchronous callbacks and allows
+Node.js to handle non-blocking operations.
+
+Q4. What is NPM?
+Ans: Node Package Manager manages dependencies
+and packages.
+
+Q5. What is Express.js?
+Ans: Express is a lightweight Node.js framework
+used to build web applications and REST APIs.
+
+Q6. What is middleware?
+Ans: Middleware is a function that executes during
+the request-response cycle.
+
+Q7. What is next()?
+Ans: It passes control to the next middleware.
+
+Q8. What is REST API?
+Ans: REST API is an architectural style that uses
+HTTP methods to access and manipulate resources.
+
+Q9. What is JWT?
+Ans: JWT is a token format used to securely transmit
+claims between parties.
+
+Q10. What is CORS?
+Ans: CORS is a browser mechanism that controls
+cross-origin requests.
+
+Q11. What is bcrypt?
+Ans: bcrypt is a password-hashing algorithm.
+
+Q12. What is Nodemon?
+Ans: Nodemon automatically restarts the server
+when files change.
+
+Q13. What is MVC?
+Ans: MVC stands for Model View Controller.
+
+Q14. What is a callback?
+Ans: A callback is a function passed to another
+function to execute later.
+
+Q15. What is a Promise?
+Ans: A Promise represents the eventual completion
+or failure of an asynchronous operation.
+
+Q16. What is a stream?
+Ans: A stream processes data in chunks instead of
+loading all data into memory.
+
+Q17. What is Buffer?
+Ans: Buffer handles binary data in Node.js.
+
+Q18. What is the difference between params and query?
+Ans: Params are dynamic URL path values.
+Query parameters are values after ? in the URL.
+
+Q19. What is error-handling middleware?
+Ans: Middleware with four parameters:
+(err, req, res, next).
+
+Q20. Why use environment variables?
+Ans: To store configuration and secrets outside
+the source code.
+
+
+========================================================
+             QUICK REVISION COMMANDS
+========================================================
+
+NODE.JS:
+
+npm init -y
+npm install
+npm install express
+npm install --save-dev nodemon
+npm uninstall package-name
+npm update
+npm run dev
+
+NODE MODULES:
+
+require("fs")
+require("path")
+require("http")
+require("os")
+require("events")
+require("crypto")
+require("stream")
+
+EXPRESS:
+
+express()
+app.listen()
+app.use()
+app.get()
+app.post()
+app.put()
+app.patch()
+app.delete()
+express.json()
+express.Router()
+express.static()
+res.send()
+res.json()
+res.status()
+req.params
+req.query
+req.body
+req.headers
+
+AUTHENTICATION:
+
+bcrypt.hash()
+bcrypt.compare()
+jwt.sign()
+jwt.verify()
+
+DATABASE:
+
+mongoose.connect()
+mongoose.Schema()
+mongoose.model()
+Model.create()
+Model.find()
+Model.findById()
+Model.findByIdAndUpdate()
+Model.findByIdAndDelete()
+
+
+========================================================
+             PREPARATION PRIORITY
+========================================================
+
+HIGH PRIORITY:
+
+1. Node.js architecture
+2. Event Loop
+3. Blocking vs Non-blocking
+4. CommonJS vs ES Modules
+5. fs and path modules
+6. NPM and package.json
+7. Express routing
+8. Middleware and next()
+9. req.params vs req.query vs req.body
+10. REST API and HTTP methods
+11. Status codes
+12. Error handling
+13. JWT authentication
+14. bcrypt password hashing
+15. MongoDB with Express
+16. CRUD operations
+17. MVC architecture
+
+MEDIUM PRIORITY:
+
+1. Streams and Buffers
+2. EventEmitter
+3. CORS
+4. Helmet
+5. Rate limiting
+6. Multer
+7. Validation
+8. Cookies
+9. Child processes
+10. Worker threads
+
+FINAL PRACTICE:
+
+1. Build a CRUD API.
+2. Connect MongoDB using Mongoose.
+3. Implement user registration and login.
+4. Hash passwords using bcrypt.
+5. Generate and verify JWT.
+6. Create protected routes.
+7. Add error-handling middleware.
+8. Organize the project using MVC.
+
+========================================================
+                    END OF NOTES
+========================================================
